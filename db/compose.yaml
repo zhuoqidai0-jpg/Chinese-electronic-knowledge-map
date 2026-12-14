@@ -1,0 +1,30 @@
+name: electrolingua
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: electrolingua
+      POSTGRES_USER: electro
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?missing password}
+    ports: ["127.0.0.1:5432:5432"]
+    volumes: ["pg:/var/lib/postgresql/data"]
+  neo4j:
+    image: neo4j:5.26-community
+    environment:
+      NEO4J_AUTH: neo4j/${NEO4J_PASSWORD:?missing password}
+    ports: ["127.0.0.1:7687:7687", "127.0.0.1:7474:7474"]
+    volumes: ["graph:/data"]
+  milvus:
+    image: milvusdb/milvus:v2.6.6
+    command: ["milvus", "run", "standalone"]
+    environment:
+      ETCD_USE_EMBED: "true"
+      ETCD_DATA_DIR: /var/lib/milvus/etcd
+      COMMON_STORAGETYPE: local
+      MQ_TYPE: woodpecker
+    ports: ["127.0.0.1:19530:19530"]
+    volumes: ["vectors:/var/lib/milvus"]
+volumes:
+  pg:
+  graph:
+  vectors:
