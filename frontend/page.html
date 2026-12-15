@@ -1,0 +1,231 @@
+<header>
+  <b @click="go('home')">ϟ　电语智图 <small>ElectroLingua</small></b>
+  <nav>
+    <button
+      v-for="(name,k) in {home:t('首页','Home'),graph:t('知识图谱','Graph'),ask:t('智能问答','Ask'),admin:'管理'}"
+      :class="{on:k===page}"
+      @click="go(k)"
+    >
+      {{name}}</button
+    ><button @click="en=!en">{{t('EN','中文')}}</button>
+  </nav>
+</header>
+<main>
+  <div class="alert" v-if="error">{{error}}</div>
+  <section v-if="page==='home'" class="hero">
+    <div>ELECTROLINGUA　 /　01</div>
+    <h1>{{t('从一个术语，读懂电路','Explore electrical engineering')}}</h1>
+    <p>
+      {{t('查找中英文术语，沿着概念关系回到教材原文。','Find bilingual terms and trace their connections to the textbook.')}}
+    </p>
+  </section>
+  <section v-if="['home','graph'].includes(page)" :class="{home:page==='home'}">
+    <form @submit.prevent="search">
+      <input
+        v-model="q"
+        :placeholder="t('输入术语或问题，例如 transformer','Search for a term or ask a question')"
+      /><button class="primary">{{t('查图谱','Search')}}</button
+      ><button type="button" class="green" @click="ask" :disabled="busy">
+        {{t('智能问答','Ask')}} ↗
+      </button>
+    </form>
+    <div class="samples">
+      <button
+        v-for="w in ['变压器','transformer','电路','互感','三相电路']"
+        @click="q=w;search()"
+      >
+        {{w}}
+      </button>
+    </div>
+    <div v-if="page==='home'" class="metrics">
+      <div v-for="k in ['原词头','教材命中词形','语段','关系']">
+        <strong>{{stats[k]?.toLocaleString()}}</strong
+        >{{en?({原词头:'Entries',教材命中词形:'Matched terms',语段:'Passages',关系:'Relations'})[k]:k}}
+      </div>
+    </div>
+    <div v-if="results" class="box">
+      <p v-if="!results.length">
+        {{t('没有匹配，请更换拼写或语言。','No matches. Try another spelling.')}}
+      </p>
+      <button v-for="r in results" @click="focus(r.id)">
+        {{r.name}} · {{r.en}} <small>{{r.kind}} {{r.sense}}</small>
+      </button>
+    </div>
+  </section>
+  <section v-show="page==='graph'" class="grid">
+    <div class="box canvas">
+      <div class="row">
+        <button @click="back" :disabled="!history.length">
+          ← {{t('返回','Back')}}</button
+        ><label
+          ><input type="checkbox" v-model="bilingual" @change="relabel" /> 中 /
+          EN</label
+        >
+      </div>
+      <div id="network"></div>
+      <small
+        >{{t('单击查看详情 · 拖动节点 · 滚轮缩放','Select a node · Drag to move · Scroll to zoom')}}</small
+      >
+    </div>
+    <aside class="box" v-if="data">
+      <small
+        >{{data.node.kind}} /
+        {{data.node.verified?t('已核验','Verified'):t('待核验','Unverified')}}</small
+      >
+      <h2>{{data.node.name}}　{{data.node.en}}</h2>
+      <p>{{data.node.pinyin}}</p>
+      <button class="primary" @click="focus(data.node.id)">
+        {{t('设为中心','Center')}}
+      </button>
+      <button
+        @click="detail(data.node.id,true,data.skip+15<data.total?data.skip+15:0)"
+      >
+        {{t('展开关系','Expand')}} ({{data.total}})
+      </button>
+      <h3>{{t('教材证据','Sources')}}</h3>
+      <notes :record="data" /><evidence :items="data.sources" />
+      <p v-if="!data.sources.length">{{t('暂未收录','Unavailable')}}</p>
+      <p v-for="e in data.node.entries">
+        <small>中老电力工程技术应用词典 · PDF {{e.pdf_page}} / #{{e.id}}</small>
+      </p>
+      <details v-for="(f,i) in fields">
+        <summary>{{t(f,labels[i])}}</summary>
+        <p>
+          {{data.node.fields[f] || (i===8?data.node.pinyin:i===10?data.node.en:'') || t('暂未收录','Unavailable')}}
+        </p>
+        <div
+          v-for="e in data.edges.filter(e=>({'包含部件':2,'依据原理':3,'下位于':1,'具有参数':5,'具有功能':4,'可能出现':7})[e.rel]===i)"
+        >
+          {{data.nodes.find(n=>n.id===e.a).name}} → {{e.rel}} →
+          {{data.nodes.find(n=>n.id===e.b).name}} {{e.condition}}
+        </div>
+      </details>
+    </aside>
+  </section>
+  <section v-if="page==='ask'" class="chat">
+    <div class="row">
+      <h2>{{t('教材问答','Textbook Q&A')}}</h2>
+      <button @click="reset">＋ {{t('新对话','New chat')}}</button>
+    </div>
+    <article v-for="r in chats">
+      <h3>{{r.question}}</h3>
+      <div class="box">
+        <small
+          >{{en?r.status:({empty:'未命中教材',matched:'关系命中',partial:'部分依据',clarify:'请明确指代对象',conflict:'证据有分歧'})[r.status]}}
+          · {{r.terms.join(' / ')}}</small
+        >
+        <p v-if="r.vector==='error'">
+          {{t('向量检索不可用，已使用词表和图谱','Vector search offline')}}
+        </p>
+        <p v-if="r.facts.length">
+          <small
+            >{{t('知识库 · 机器提取，待核验','Machine extraction · Unverified')}}</small
+          >
+        </p>
+        <cited-text v-for="parts in r.citations.facts" :parts="parts" :en="en" />
+        <div v-if="r.answer">
+          <h3>{{t('AI 生成 · 请核对原文','AI draft · Check sources')}}</h3>
+          <cited-text :parts="r.citations.answer" :en="en" />
+        </div>
+        <p v-else-if="r.model!=='ok' && r.model!=='retrieval'">
+          {{r.model==='error'?t('模型调用失败','Model failed'):t('生成未启用，仅显示检索结果，译名待核。','Generation offline. Retrieved material only.')}}
+        </p>
+        <chat-sources :references="r.citations.references" :en="en" />
+        <notes :record="r" />
+        <button @click="q=r.question">{{t('重新提问','Retry')}}</button>
+      </div>
+    </article>
+    <div class="composer">
+      <select v-model="language">
+        <option>中文</option>
+        <option>English</option>
+        <option>中英对照</option></select
+      >　<label
+        ><input type="checkbox" v-model="simple" />{{t('简化表达','Simple language')}}</label
+      >
+      <form @submit.prevent="ask">
+        <input
+          v-model="q"
+          :placeholder="t('变压器的工作原理是什么？','How does a transformer work?')"
+        /><button class="primary" :disabled="busy">
+          {{busy?'…':t('发送','Send')}}
+        </button>
+      </form>
+    </div>
+  </section>
+  <section v-if="page==='admin'">
+    <h2>知识管理</h2>
+    <div class="row"><span v-for="(v,k) in stats">{{k}} {{v}}</span></div>
+    <form @submit.prevent="load()">
+      <input type="password" placeholder="管理员密钥" v-model="token" /><select
+        v-model="kind"
+        @change="list=[];edit='';preview=''"
+      >
+        <option
+          v-for="(v,k) in {node:'术语和实体',edge:'关系',source:'来源',candidate:'原词头',audit:'修改记录',usage:'模型用量'}"
+          :value="k"
+        >
+          {{v}}
+        </option></select
+      ><input v-model="filter" placeholder="名称、编号、页码或内容" /><button
+        class="primary"
+      >
+        查询
+      </button>
+    </form>
+    <p>
+      导出有效三元组　<button
+        v-for="f in ['csv','xlsx','json']"
+        @click="download(f)"
+      >
+        {{f}}
+      </button>
+    </p>
+    <div class="grid">
+      <div class="box">
+        <button @click="load(offset-50)" :disabled="!offset">上一页</button
+        ><button @click="load(offset+50)" :disabled="list.length<50">
+          下一页
+        </button>
+        <button
+          class="record"
+          v-for="r in list"
+          @click="edit=JSON.stringify(r,null,2);preview=''"
+        >
+          {{r.name||r.term||r.rel||r.chapter||r.reason}} · {{r.id}}
+          {{r.active===false?'已撤回':''}} {{r.text?.slice(0,35)}}
+        </button>
+      </div>
+      <div class="box">
+        <h3>记录详情 / 批量 JSON</h3>
+        <p>修改 active 为 false 撤回，verified 为 true 核验。新增时省略 id。</p>
+        <label
+          >导入 CSV <input type="file" accept=".csv" @change="csvFile"
+        /></label>
+        <div v-if="kind==='node'">
+          <input placeholder="合并至目标概念编号" v-model="target" /><button
+            @click="merge"
+            :disabled="!reason||!target"
+          >
+            预览合并
+          </button>
+        </div>
+        <textarea v-model="edit" rows="21" @input="preview=''"></textarea>
+        <div v-if="['node','edge','source'].includes(kind)">
+          <input v-model="reason" placeholder="填写修改理由" /><button
+            @click="save(true)"
+          >
+            预览</button
+          ><button
+            class="primary"
+            @click="save(false)"
+            :disabled="!preview.startsWith('{')"
+          >
+            保存
+          </button>
+        </div>
+        <pre>{{preview}}</pre>
+      </div>
+    </div>
+  </section>
+</main>
