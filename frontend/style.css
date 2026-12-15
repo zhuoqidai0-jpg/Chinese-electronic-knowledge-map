@@ -259,3 +259,22 @@ a.citation:hover, a.citation:focus-visible {
   box-shadow: -3px 0 #2763bd;
   padding-inline: 10px;
 }
+
+.graph-tools {
+  justify-content: flex-start;
+  gap: 6px;
+  font-size: 13px;
+}
+.graph-tools button {
+  padding: 5px 10px;
+}
+.graph-tools label {
+  margin-left: auto;
+}
+#network {
+  cursor: grab;
+  touch-action: none;
+}
+#network:active {
+  cursor: grabbing;
+}

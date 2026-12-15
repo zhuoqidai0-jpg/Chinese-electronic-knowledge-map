@@ -1,3 +1,4 @@
+import { graphStyle, networkMotion } from "./network.js";
 import { createApp, ref, nextTick } from "vue/dist/vue.esm-bundler.js";
 import { cite, CitedText, ChatSources } from "./citations.js";
 import cytoscape from "cytoscape";
@@ -14,7 +15,8 @@ createApp({
       results = ref(null),
       data = ref(null),
       center = ref(""),
-      bilingual = ref(true);
+      bilingual = ref(false),
+      animated = ref(!window.matchMedia("(prefers-reduced-motion: reduce)").matches);
     const history = ref([]),
       stats = ref({}),
       error = ref(""),
@@ -56,7 +58,7 @@ createApp({
       "Expressions",
       "English",
     ];
-    let cy,
+    let cy, motion,
       saved,
       session = 0;
     async function api(url, body, blob = false) {
@@ -92,66 +94,43 @@ createApp({
       else if (results.value.length === 1) await focus(results.value[0].id);
     }
     const label = (n) =>
-      n.name + (bilingual.value && n.en ? "\n" + n.en : "") + "\n· " + n.kind;
+      n.name + (bilingual.value && n.en ? "\n" + n.en : "");
     function relabel() {
       cy?.nodes().forEach((n) => n.data("label", label(n.data())));
+      motion?.arrange();
+    }
+    function toggleMotion() {
+      animated.value = !animated.value;
+      if (animated.value) motion?.arrange();
+      else motion?.pause();
+    }
+    function fitGraph() {
+      motion?.fit();
     }
     function draw(snapshot) {
       cy?.destroy();
       cy = cytoscape({
         container: document.querySelector("#network"),
         elements: snapshot?.elements || [],
-        style: [
-          {
-            selector: "node",
-            style: {
-              "background-color": "data(color)",
-              shape: "round-rectangle",
-              width: 145,
-              height: 66,
-              label: "data(label)",
-              "text-wrap": "wrap",
-              "text-valign": "center",
-              color: "#fff",
-              "font-size": 12,
-              "line-height": 1.3,
-            },
-          },
-          {
-            selector: "node:selected",
-            style: { "border-width": 4, "border-color": "#ffa847" },
-          },
-          {
-            selector: "edge",
-            style: {
-              "curve-style": "bezier",
-              "target-arrow-shape": "triangle",
-              "target-arrow-color": "#7293ae",
-              "line-color": "#a1bbce",
-              width: 2,
-              label: "data(rel)",
-              "font-size": 11,
-              "text-background-color": "#fff",
-              "text-background-opacity": 1,
-              "text-background-padding": 4,
-              color: "#29496e",
-            },
-          },
-        ],
+        style: graphStyle,
         layout: { name: "preset", fit: false },
         wheelSensitivity: 0.25,
       });
+      motion = networkMotion(cy, center.value, animated);
       cy.on("tap", "node", (e) =>
         detail(e.target.id()).catch((e) => (error.value = e.message)),
       );
       if (snapshot) {
         cy.zoom(snapshot.zoom);
         cy.pan(snapshot.pan);
-        relabel();
+        motion.sync(center.value, true);
+        cy.nodes().forEach((n) => n.data("label", label(n.data())));
       }
     }
     async function detail(id, expand = false, skip = 0) {
+      const graph = cy;
       const g = await api("graph/" + id + "?offset=" + skip);
+      if (cy !== graph || graph.destroyed()) return;
       data.value = { ...g, skip };
       if (expand) {
         for (const n of g.nodes)
@@ -174,14 +153,7 @@ createApp({
         for (const e of g.edges)
           if (!cy.getElementById(e.id).length)
             cy.add({ data: { ...e, source: e.a, target: e.b } });
-        cy.layout({
-          name: "breadthfirst",
-          roots: [center.value],
-          spacingFactor: 1.45,
-          padding: 36,
-        }).run();
-        if (cy.zoom() > 1.25) cy.zoom(1.25);
-        cy.center();
+        motion.sync(id);
       }
       cy.nodes().unselect();
       cy.getElementById(id).select();
@@ -324,6 +296,9 @@ createApp({
       results,
       data,
       center,
+      animated,
+      toggleMotion,
+      fitGraph,
       bilingual,
       history,
       stats,
