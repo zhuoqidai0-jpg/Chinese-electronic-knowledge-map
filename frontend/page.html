@@ -54,17 +54,21 @@
   </section>
   <section v-show="page==='graph'" class="grid">
     <div class="box canvas">
-      <div class="row">
+      <div class="row graph-tools">
         <button @click="back" :disabled="!history.length">
           ← {{t('返回','Back')}}</button
-        ><label
-          ><input type="checkbox" v-model="bilingual" @change="relabel" /> 中 /
+        >
+        <button @click="toggleMotion" :disabled="!center">
+          {{animated?t('暂停动画','Pause'):t('开启动画','Animate')}}
+        </button>
+        <button @click="fitGraph" :disabled="!center">{{t('适应窗口','Fit view')}}</button>
+        <label><input type="checkbox" v-model="bilingual" @change="relabel" /> 中 /
           EN</label
         >
       </div>
       <div id="network"></div>
       <small
-        >{{t('单击查看详情 · 拖动节点 · 滚轮缩放','Select a node · Drag to move · Scroll to zoom')}}</small
+        >{{t('拖动节点 · 滚轮缩放 · 点击查看关系与详情','Select a node · Drag to move · Scroll to zoom')}}</small
       >
     </div>
     <aside class="box" v-if="data">
