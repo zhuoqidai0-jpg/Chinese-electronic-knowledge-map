@@ -128,7 +128,7 @@
           <h3>{{t('AI 生成 · 请核对原文','AI draft · Check sources')}}</h3>
           <p>{{r.answer}}</p>
         </div>
-        <p v-else-if="r.model!=='ok'">
+        <p v-else-if="r.model!=='ok' && r.model!=='retrieval'">
           {{r.model==='error'?t('模型调用失败','Model failed'):t('生成未启用，仅显示检索结果，译名待核。','Generation offline. Retrieved material only.')}}
         </p>
         <button @click="q=r.question">{{t('重新提问','Retry')}}</button>

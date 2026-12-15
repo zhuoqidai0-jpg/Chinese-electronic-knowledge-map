@@ -1,6 +1,6 @@
 # 电语智图 · ElectroLingua
 
-中文与电气工程术语检索、局部图谱、教材问答与中文维护后台。当前是单教材试运行版，验收差距见 [试运行报告](docs/pilot.md)。
+中文与电气工程术语检索、局部图谱、教材问答与中文维护后台。当前索引涵盖 27 本教材，词头基准为 4,719 条。见 [后端部署与测试](docs/backend-v3.md) 和 [初版单教材试验](docs/pilot.md)。
 
 ## 使用现有部署
 
@@ -14,7 +14,7 @@ uv run --no-project --python 3.12 python connect.py
 - 问答页先选语言和简化模式。使用“它”追问，点新对话清空指代。模型和向量服务断开时仍能查看关键词和图谱结果。机器生成的内容和 OCR 都需要与教材原页核对。
 - 管理页在有权限的终端从服务器项目的私有 .env 读取 ADMIN_TOKEN，粘贴到密码框。选择术语和实体、关系或来源，查询并选中记录，填写理由，预览再保存。active=false 表示撤回，verified=true 表示核验。原文修订采用撤回原语段、补入新语段、替换关系证据的流程。合并时保留目标概念，旧值保存在修改记录中。
 - 批量导入使用 JSON 数组或 UTF-8 CSV，refs 和 fields 列写 JSON，布尔值写 true 或 false。三元组可导出 JSON、CSV、XLSX。上传前检查字段和记录编号，修改前保留 version。后台接口要求 Authorization 请求头，值为 Bearer 加空格和管理员密钥。
-- 页面绑定本机回环地址。请勿将端口直接公开到公网。问答把问题和少量证据转给云服务，密钥保留在 Windows 环境变量中。专用 SSH 套接字连接本地 Ollama 和问答网关。远程服务在 Windows 断线后仍保留业务数据。
+- 页面绑定本机回环地址。请勿将端口直接公开到公网。问答把问题和少量证据转给云服务，密钥保留在 Windows 环境变量中。专用 SSH 套接字连接 Windows 问答网关，向量编码和检索均在 Ubuntu 本地执行。远程服务在 Windows 断线后仍保留业务数据。
 
 ## 独立启动
 
@@ -46,7 +46,7 @@ Invoke-RestMethod "$base/stats"
 
 ## 服务器维护
 
-Ubuntu 用户服务 electro-pg 和 electrolingua 分别运行 PostgreSQL 和 FastAPI。项目位于当前用户 workspace/electrolingua 下，.venv 使用 Python 3.12。运行 systemctl --user status electro-pg electrolingua 检查服务。PostgreSQL 只监听私有 socket 目录，端口号 55478。使用 pgserver 自带的 PostgreSQL 工具。在服务器项目目录运行以下命令，恢复时使用新的数据库名。
+Ubuntu 用户服务 electro-pg、electro-neo 和 electrolingua 分别运行 PostgreSQL、Neo4j 和 FastAPI。项目位于当前用户 workspace/electrolingua 下，.venv 使用 Python 3.12。运行 systemctl --user status electro-pg electrolingua 检查服务。PostgreSQL 只监听私有 socket 目录，端口号 55478。使用 pgserver 自带的 PostgreSQL 工具。在服务器项目目录运行以下命令，恢复时使用新的数据库名。
 
 ```bash
 export PATH="$PWD/.venv/lib/python3.12/site-packages/pgserver/pginstall/bin:$PATH"
@@ -57,4 +57,4 @@ pg_restore --exit-on-error -d electro_recovery data/manual.dump
 psql -d electro_recovery -c 'select kind,count(*) from records group by kind'
 ```
 
-使用 Milvus Lite 时需额外安装 milvus-lite，ELECTRO_VECTOR_URI 指向独立 .db 路径。停止占用索引的服务后，在 backend 运行 python -m app.indexes 并重启。结构化数据来自 PostgreSQL，向量文件来自 app.embed。Neo4j 可用后设置 NEO4J_URI 和 NEO4J_PASSWORD，执行 python -m app.indexes graph 同步副本。当前图谱请求仍由业务库提供邻接关系。
+当前使用 512 维 BGE 模型。索引重建执行 python -m app.bge，图谱同步执行 python -m app.indexes graph。旧版 app.embed 和 app.indexes 默认构建命令只供 1024 维 Ollama 历史模型复现，不能写入 BGE 数据库。详见 [后端维护说明](docs/backend-v3.md)。

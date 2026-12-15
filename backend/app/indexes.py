@@ -26,6 +26,10 @@ def _client():
 
 
 def embed_query(q):
+    if os.getenv("BGE_HOME"):
+        from .bge import query
+
+        return query(q)
     with httpx.Client(
         transport=httpx.HTTPTransport(uds=os.getenv("MODEL_SOCKET")), timeout=8
     ) as c:
@@ -44,7 +48,7 @@ def nearby(q, src):
     result = client().search(
         collection_name="passages",
         data=[embed_query(q)],
-        limit=6,
+        limit=18,
         output_fields=["key", "digest"],
     )
     for r in result[0]:
@@ -55,6 +59,82 @@ def nearby(q, src):
             and r["distance"] > 0.55
         ):
             yield e["key"]
+
+
+@lru_cache(maxsize=1)
+def neo():
+    from neo4j import GraphDatabase
+
+    return GraphDatabase.driver(
+        os.environ["NEO4J_URI"],
+        auth=("neo4j", os.environ["NEO4J_PASSWORD"]),
+        connection_timeout=2,
+        max_transaction_retry_time=0,
+    )
+
+
+def graph_edges(keys):
+    records = (
+        neo()
+        .execute_query(
+            "UNWIND $keys AS k MATCH (a:ElectroConcept{id:k})-[r:ELECTRO_REL]-(b:ElectroConcept) WHERE r.active AND a.active AND b.active RETURN DISTINCT r.id AS id",
+            keys=keys,
+            database_="neo4j",
+        )
+        .records
+    )
+    return {r["id"] for r in records}
+
+
+def diagnostics():
+    import socket
+
+    def connected(path):
+        if not path:
+            return False
+        try:
+            with socket.socket(socket.AF_UNIX) as s:
+                s.settimeout(1)
+                s.connect(path)
+                return True
+        except OSError:
+            return False
+
+    result = dict(
+        status="ok",
+        generation=bool(os.getenv("CHAT_MODEL"))
+        and (
+            connected(os.getenv("CHAT_SOCKET"))
+            if os.getenv("CHAT_SOCKET")
+            else bool(os.getenv("CHAT_URL"))
+        ),
+        vector=False,
+        neo4j=False,
+    )
+    if os.getenv("ELECTRO_VECTOR_URI"):
+        try:
+            db = client()
+            result["vector_count"] = int(
+                db.get_collection_stats("passages")["row_count"]
+            )
+            result["vector"] = bool(
+                db.search(
+                    collection_name="passages", data=[embed_query("三相电路")], limit=1
+                )[0]
+            )
+            result["encoder"] = (
+                "BGE-small-zh-v1.5" if os.getenv("BGE_HOME") else "Ollama"
+            )
+        except Exception as exc:
+            result["vector_error"] = type(exc).__name__
+    if os.getenv("NEO4J_URI"):
+        try:
+            result["neo4j"] = neo().get_server_info().agent
+        except Exception as exc:
+            result["neo4j_error"] = type(exc).__name__
+    if not all((result["generation"], result["vector"], result["neo4j"])):
+        result["status"] = "degraded"
+    return result
 
 
 def build():

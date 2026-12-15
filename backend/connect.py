@@ -32,22 +32,12 @@ def start(args):
 
 
 def main():
-    if available(18765):
-        print("Port 18765 is already active. http://127.0.0.1:18765")
-        return
-    if not available(11576):
-        os.environ["OLLAMA_HOST"] = "127.0.0.1:11576"
-        start(
-            [
-                str(Path(os.environ["LOCALAPPDATA"]) / "Programs/Ollama/ollama.exe"),
-                "serve",
-            ]
-        )
+    web_active = available(18765)
     if os.getenv("DASHSCOPE_API_KEY") and not available(11577):
         start([sys.executable, "-m", "app.gateway"])
     time.sleep(2)
-    flags = ["-L", "127.0.0.1:18765:127.0.0.1:18765"]
-    for name, port in [("model", 11576), ("chat", 11577)]:
+    flags = [] if web_active else ["-L", "127.0.0.1:18765:127.0.0.1:18765"]
+    for name, port in [("chat", 11577)]:
         if not available(port):
             continue
         path = f"{root}/{name}.sock"
@@ -60,7 +50,7 @@ except ConnectionRefusedError:
 except FileNotFoundError:
     pass
 else:
-    exit(10)
+    raise SystemExit(10)
 """
         code = subprocess.run(
             [*ssh, server, "python3 -"], input=probe.encode()
@@ -69,6 +59,9 @@ else:
             flags += ["-R", f"{path}:127.0.0.1:{port}"]
         elif code != 10:
             raise RuntimeError("SSH connection failed")
+    if not flags:
+        print("SSH endpoints already connected.")
+        return
     print("http://127.0.0.1:18765  Keep this terminal open.", flush=True)
     subprocess.run(
         [*ssh, "-N", "-o", "ExitOnForwardFailure=yes", *flags, server], check=True
@@ -77,12 +70,12 @@ else:
 
 if __name__ == "__main__":
     try:
-        for attempt in range(6):
+        for attempt in range(120):
             try:
                 main()
                 break
             except (subprocess.CalledProcessError, RuntimeError):
-                if attempt == 5:
+                if attempt == 119:
                     raise
                 time.sleep(5)
     finally:

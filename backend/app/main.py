@@ -1,9 +1,13 @@
 import csv
+import logging
+import time
+from .exercises import problem
 import io
 import os
 import secrets
 from datetime import datetime, timezone
 from threading import Lock
+from contextlib import asynccontextmanager
 
 import httpx
 from fastapi import FastAPI, HTTPException, Header, Depends, Response
@@ -12,7 +16,18 @@ from fastapi.middleware.gzip import GZipMiddleware
 from pydantic import BaseModel, Field
 from .corpus import ROOT, DATA, connect, fetch, rows, add, dump, uid, json, re
 
-app = FastAPI(title="电语智图", version="0.2")
+
+@asynccontextmanager
+async def lifespan(app):
+    with connect() as run:
+        state(run)
+    from .indexes import diagnostics
+
+    log.info("Ready: %s", diagnostics())
+    yield
+
+
+app = FastAPI(title="电语智图", version="0.3", lifespan=lifespan)
 app.add_middleware(GZipMiddleware, minimum_size=800)
 lock = Lock()
 
@@ -29,8 +44,29 @@ def live(r):
     return r and r.get("active")
 
 
+_snapshot = None
+_revision = None
+_snapshot_lock = Lock()
+log = logging.getLogger("uvicorn.error")
+
+
 def state(run):
+    global _snapshot, _revision
+    key = (
+        run("select max(id) from records where kind='audit'").fetchone()[0],
+        run("select body from records where kind='meta' and id='library'").fetchone(),
+    )
+    with _snapshot_lock:
+        if _snapshot is None or key != _revision:
+            _snapshot = load_state(run)
+            _revision = key
+        return _snapshot
+
+
+def load_state(run):
     sources = {s["id"]: s for s in rows(run, "source") if live(s)}
+    for s in sources.values():
+        s["exercise"] = problem(s)
     nodes = {n["id"]: n for n in rows(run, "node") if live(n)}
     for n in nodes.values():
         n["kind"] = {
@@ -41,8 +77,12 @@ def state(run):
             "方法": "原理",
             "损耗": "物理量",
         }.get(n["kind"], n["kind"])
+        n["_lookup"] = names(n)
         n["refs"] = [k for k in n["refs"] if k in sources]
-        if n.get("definition_ref") and n["definition_ref"] not in sources:
+        if n.get("definition_ref") and (
+            n["definition_ref"] not in sources
+            or sources[n["definition_ref"]]["exercise"]
+        ):
             n["fields"].pop("专业概念", None)
     edges = [
         e
@@ -58,12 +98,26 @@ def state(run):
             concept = nodes[e["b"]]
             for k in ("name", "en", "pinyin", "aliases"):
                 term[k] = concept[k]
-    attached = {e["a"] for e in edges if e["rel"] == "指称"}
+    attached = {e["a"] for e in edges if e.get("original_rel", e["rel"]) == "指称"}
     return (
         {i: n for i, n in nodes.items() if not n.get("lexical") or i in attached},
         edges,
         sources,
     )
+
+
+def adjacent(keys, edges):
+    valid = {e["id"]: e for e in edges if e["a"] in keys or e["b"] in keys}
+    if os.getenv("NEO4J_URI") and keys:
+        try:
+            from .indexes import graph_edges
+
+            ids = graph_edges(keys)
+            if ids == valid.keys():
+                return [valid[k] for k in sorted(ids)]
+        except Exception:
+            log.exception("Neo4j unavailable; using PostgreSQL snapshot")
+    return list(valid.values())
 
 
 def names(n):
@@ -84,7 +138,9 @@ def brief(n):
 def health():
     with connect() as run:
         run("select 1 from records limit 1")
-    return dict(status="ok", generation=bool(os.getenv("CHAT_MODEL")))
+    from .indexes import diagnostics
+
+    return diagnostics()
 
 
 @app.get("/api/search")
@@ -95,7 +151,7 @@ def search(q: str, offset: int = 0):
     with connect() as run:
         found = [
             n
-            for n in rows(run, "node")
+            for n in state(run)[0].values()
             if live(n) and not n.get("lexical") and any(q in s for s in names(n))
         ]
     found.sort(key=lambda n: (q not in names(n), -n["frequency"], len(n["name"])))
@@ -109,11 +165,11 @@ def graph(key: str, offset: int = 0):
     if key not in nodes:
         raise HTTPException(404, "概念已停用或不存在")
     n = nodes[key]
-    adj = [e for e in edges if key in (e["a"], e["b"])]
+    adj = adjacent([key], edges)
     part = adj[offset : offset + 15]
     ids = {key} | {e[k] for e in part for k in ("a", "b")}
     return dict(
-        node=n,
+        node={k: v for k, v in n.items() if k != "_lookup"},
         nodes=[brief(nodes[i]) for i in ids],
         edges=part,
         total=len(adj),
@@ -148,7 +204,8 @@ def stats():
         有英文=sum(bool(n["en"]) for n in core),
         已核验核心=sum(n["verified"] for n in core),
         语段=len(src),
-        专业关系=sum(e["rel"] != "指称" for e in edges),
+        习题关联=sum(e["rel"] == "习题关联" for e in edges),
+        专业关系=sum(e["rel"] not in ("指称", "习题关联") for e in edges),
         指称=sum(e["rel"] == "指称" for e in edges),
         关系=len(edges),
         实体类别=len({n["kind"] for n in hits}),
@@ -165,6 +222,7 @@ class Ask(BaseModel):
 
 
 def retrieve(req):
+    started = time.perf_counter()
     with connect() as run:
         nodes, edges, src = state(run)
     q = req.question.strip().lower()
@@ -172,39 +230,44 @@ def retrieve(req):
     for n in nodes.values():
         if n.get("lexical"):
             continue
-        for name in names(n):
-            if len(name) < 2 or name in {
-                "工作",
-                "知识",
-                "专业",
-                "应用",
-                "问题",
-                "原理",
-                "来源",
-                "组成",
-                "解释",
-                "表达",
-                "技术",
-                "要求",
-                "运行",
-                "使用",
-                "方向",
-                "基本",
-                "结构",
-                "部分",
-                "学习",
-                "分析",
-                "类型",
-                "相关",
-                "电气",
-                "介绍",
-                "条件",
-                "方式",
-                "内容",
-                "活动",
-                "句子",
-                "特点",
-            }:
+        for name in n["_lookup"]:
+            if (
+                len(name) < 2
+                or name not in q
+                or name
+                in {
+                    "工作",
+                    "知识",
+                    "专业",
+                    "应用",
+                    "问题",
+                    "原理",
+                    "来源",
+                    "组成",
+                    "解释",
+                    "表达",
+                    "技术",
+                    "要求",
+                    "运行",
+                    "使用",
+                    "方向",
+                    "基本",
+                    "结构",
+                    "部分",
+                    "学习",
+                    "分析",
+                    "类型",
+                    "相关",
+                    "电气",
+                    "介绍",
+                    "条件",
+                    "方式",
+                    "内容",
+                    "活动",
+                    "句子",
+                    "特点",
+                }
+            ):
                 continue
             m = re.search(
                 r"\b" + re.escape(name) + r"\b" if name.isascii() else re.escape(name),
@@ -232,6 +295,7 @@ def retrieve(req):
             facts=[],
         )
     ids = ids[:4]
+    edges = adjacent(ids, edges)
     facts = []
     refs = []
     if follow and re.search("来源|刚才|出处|哪本|source", q):
@@ -264,7 +328,7 @@ def retrieve(req):
         related = [
             e
             for e in edges
-            if e["rel"] != "指称"
+            if e["rel"] not in ("指称", "习题关联")
             and key in (e["a"], e["b"])
             and (not intent or e["rel"] == intent)
         ]
@@ -287,31 +351,63 @@ def retrieve(req):
 
         refs.extend(sorted(n["refs"], key=rank)[:2])
     if not ids and len(q) >= 2:
-        refs.extend(i for i, s in src.items() if q in s["text"].replace("\n", ""))
+        from itertools import islice
+
+        refs.extend(
+            islice(
+                (
+                    i
+                    for i, s in src.items()
+                    if q in s["text"].replace("\n", "") and not s["exercise"]
+                ),
+                8,
+            )
+        )
     vector = "off"
-    if os.getenv("ELECTRO_VECTOR_URI") and ids and not follow:
+    vec_start = time.perf_counter()
+    if os.getenv("ELECTRO_VECTOR_URI") and not follow and len(q) > 1:
         try:
             from .indexes import nearby
 
             semantic = [
                 i
                 for i in nearby(q, src)
-                if any(
-                    nodes[j]["name"] in src[i]["text"].replace("\n", "") for j in ids
+                if not src[i]["exercise"]
+                and (
+                    (
+                        not ids
+                        and any(
+                            q[x : x + 2] in src[i]["text"] for x in range(len(q) - 1)
+                        )
+                    )
+                    or any(
+                        nodes[j]["name"] in src[i]["text"].replace("\n", "")
+                        for j in ids
+                    )
                 )
             ]
-            refs = refs[:5] + semantic[:2] + refs[5:]
+            refs = semantic[:3] + refs
             vector = "ok"
         except Exception:
+            log.exception("vector retrieval failure")
             vector = "error"
     cited = [i for f in facts for i in re.findall(r"\[([^\]]+)\]", f) if i in src]
-    evidence = [src[i] for i in list(dict.fromkeys(cited + refs))[:10]]
+    evidence = [
+        src[i]
+        for i in dict.fromkeys(cited + refs)
+        if i in src and not src[i]["exercise"]
+    ]
+    evidence = evidence[:8]
     status = "partial" if evidence else "empty"
     if intent and any("→ " + intent in f for f in facts):
         status = "matched"
     if any(s.get("conflict") for s in evidence):
         status = "conflict"
     return dict(
+        timing_ms=dict(
+            vector=round((time.perf_counter() - vec_start) * 1000, 1),
+            retrieval=round((time.perf_counter() - started) * 1000, 1),
+        ),
         vector=vector,
         status=status,
         context=ids,
@@ -321,6 +417,11 @@ def retrieve(req):
     )
 
 
+@app.post("/api/retrieve")
+def retrieval_only(req: Ask):
+    return retrieve(req)
+
+
 @app.post("/api/ask")
 def ask(req: Ask):
     try:
@@ -328,6 +429,15 @@ def ask(req: Ask):
     except Exception as exc:
         raise HTTPException(503, "检索服务异常，请重试") from exc
     result["model"] = "offline"
+    if (
+        req.question.strip() in result["terms"]
+        and req.language == "中文"
+        and not req.simple
+        and any("：" in f for f in result["facts"])
+    ):
+        result["model"] = "retrieval"
+        return result
+    model_start = time.perf_counter()
     if re.search("怎么读|构词|拼音", req.question):
         result["facts"] = [f for f in result["facts"] if " · " in f and "[" not in f]
         result["sources"] = []
@@ -421,6 +531,9 @@ def ask(req: Ask):
             )
     except (KeyError, IndexError, ValueError, TypeError, httpx.HTTPError):
         result["model"] = "error"
+    result.setdefault("timing_ms", {})["generation"] = round(
+        (time.perf_counter() - model_start) * 1000, 1
+    )
     return result
 
 

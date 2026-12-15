@@ -9,7 +9,7 @@ from app.main import app
 
 
 def check():
-    for key in ("DATABASE_URL", "CHAT_MODEL", "ELECTRO_VECTOR_URI"):
+    for key in ("DATABASE_URL", "CHAT_MODEL", "ELECTRO_VECTOR_URI", "NEO4J_URI"):
         os.environ.pop(key, None)
     os.environ["ADMIN_TOKEN"] = "test"
     client = TestClient(app)
@@ -18,6 +18,10 @@ def check():
     from app.merge import load
 
     load()
+    from app.exercises import classify
+
+    classify()
+    classify()
     stats = client.get("/api/stats").json()
     print(stats)
     assert stats["原词头"] == 4719
@@ -30,6 +34,11 @@ def check():
     assert client.get("/api/source/" + ref).json()["page"] == 240
     ask = lambda question: client.post("/api/ask", json={"question": question}).json()
     assert ask("变压器的工作原理是什么？")["status"] == "matched"
+    phase = ask("三相电路")
+    assert phase["model"] == "retrieval"
+    assert not any("154-9" in x or "习题关联" in x for x in phase["facts"])
+    assert not any(x["exercise"] for x in phase["sources"])
+    assert stats["习题关联"] > 0
     assert ask("zzzzz12345")["status"] == "empty"
     assert client.get("/api/admin/edge").status_code == 403
     client.headers.update({"Authorization": "Bearer test"})
@@ -47,7 +56,7 @@ def check():
     assert client.get("/api/source/" + ref).status_code == 404
     assert all(s["id"] != ref for s in ask("变压器的工作原理是什么？")["sources"])
     assert e["id"] not in {x["id"] for x in client.get("/api/export/json").json()}
-    assert len(client.get("/api/admin/audit").json()) == 2
+    assert len(client.get("/api/admin/audit?q=测试").json()) == 2
     print("PASS")
 
 
