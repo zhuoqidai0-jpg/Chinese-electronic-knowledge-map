@@ -13,6 +13,7 @@ dependencies = [
     "pymilvus>=2.6,<2.7",
     "openpyxl>=3.1.5",
     "pypdf>=7.4.0",
+    "httpx>=0.28",
 ]
 
 [dependency-groups]

@@ -4,15 +4,15 @@
 
 - db/ 保存数据库部署定义，PostgreSQL 管业务与来源，Neo4j 管邻接关系，Milvus 管向量。根目录 .env 只用于本机，首次部署参考 .env.example 设置两组不同的随机密码。
 - backend/app/main.py 为 FastAPI 入口。backend/app/pipeline/ 为独立的批处理命令，直接读取原件，数据清洗可离线运行。
-- frontend/ 已准备 Vue 3、TypeScript、Vite、Element Plus、Vue Router、Vue I18n 和 Cytoscape.js 的依赖清单与锁文件。页面入口留待数据核验后开发。
+- frontend/ 使用 Vue 3、Vite 和 Cytoscape.js。启动步骤及用户级部署见根目录 README。
 - data/ 存放本地中间件和结果，Git 忽略此目录。每次换源或调整规则请指定新输出目录，以便复核。
 
 在仓库根目录运行以下 PowerShell 命令。本机通过 Windows Python 启动器调用 uv，项目解释器由 uv 选择 Python 3.12。
 
 ```powershell
-py -3.13 -m uv sync --locked --directory backend
+uv sync --locked --directory backend
 docker compose --env-file .env -f db/compose.yaml up -d
-py -3.13 -m uv run --directory backend uvicorn app.main:app --reload
+uv run --directory backend uvicorn app.main:app --reload
 ```
 
 访问 /api/health 检查进程，/docs 查看 API。数据库连通性需单独测试。前端依赖可在 frontend 目录运行 npm.cmd ci 恢复。
@@ -22,8 +22,8 @@ py -3.13 -m uv run --directory backend uvicorn app.main:app --reload
 在 backend 目录使用以下命令，将路径替换为本地原件。教材识别依赖 Windows PowerShell 和已安装的简体中文 OCR 语言包。词典直接读取 PDF 文本层。
 
 ```powershell
-.venv/Scripts/python -X utf8 -m app.pipeline.circuits 'D:/原件/电路与磁路(第三版).pdf' ../data/result
-.venv/Scripts/python -X utf8 -m app.pipeline.dictionary 'D:/原件/中老电力工程技术应用词典（上册）（出血）.pdf' ../data/result
+.venv/Scripts/python -X utf8 -m app.pipeline.circuits 'D:/原件/电路与磁路(第三版).pdf' ../../data/out
+.venv/Scripts/python -X utf8 -m app.pipeline.dictionary 'D:/原件/中老电力工程技术应用词典（上册）（出血）.pdf' ../../data/out
 ```
 
 - circuits 只适配本次 244 页、单张 JPEG、旋转 90° 的第三版。逐页输出 pages.jsonl 中的原始识别、清洗文本和移除行。clean.txt 供阅读，book.json 记录指纹、耗时和空页。公式、上下标、单位和图中标注须对照原图。保留分页和换行，暂不推定印刷页码。
