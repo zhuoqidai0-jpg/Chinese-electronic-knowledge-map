@@ -83,7 +83,7 @@
         {{t('展开关系','Expand')}} ({{data.total}})
       </button>
       <h3>{{t('教材证据','Sources')}}</h3>
-      <evidence :items="data.sources" />
+      <notes :record="data" /><evidence :items="data.sources" />
       <p v-if="!data.sources.length">{{t('暂未收录','Unavailable')}}</p>
       <p v-for="e in data.node.entries">
         <small>中老电力工程技术应用词典 · PDF {{e.pdf_page}} / #{{e.id}}</small>
@@ -123,7 +123,7 @@
           >
         </p>
         <p v-for="fact in r.facts">{{fact}}</p>
-        <evidence :items="r.sources" />
+        <notes :record="r" /><evidence :items="r.sources" />
         <div v-if="r.answer">
           <h3>{{t('AI 生成 · 请核对原文','AI draft · Check sources')}}</h3>
           <p>{{r.answer}}</p>

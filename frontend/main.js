@@ -357,10 +357,24 @@ createApp({
     };
   },
 })
+  .component("notes", {
+    props:["record"],
+    template:`<section>
+      <details v-for="(p,i) in record.figures" :key="p.slug" :open="i===0">
+        <summary>{{p.title}} · PDF {{p.page}}</summary>
+        <small>{{p.book}} · 原图可点击放大</small>
+        <a :href="p.url" target="_blank" rel="noopener"><img :src="p.url" :alt="p.title" loading="lazy" style="width:100%;display:block"></a>
+        <p>{{p.note}}</p><p v-if="p.extra">{{p.extra}}</p>
+      </details>
+      <details v-if="record.exercises?.length"><summary>附加习题 · 不作为知识结论</summary>
+        <evidence :items="Array.from(new Map(record.exercises.flatMap(x=>x.sources).map(s=>[s.id,s])).values())"/>
+      </details>
+    </section>`
+  })
   .component("evidence", {
     props: ["items"],
     template:
-      '<details v-for="s in items" :key="s.id"><summary>{{s.book}} · PDF {{s.page}} · {{s.chapter}}</summary><small>{{s.id}} · OCR</small><p>{{s.text}}</p></details>',
+      '<details v-for="s in items" :key="s.id"><summary>{{s.book}} · PDF {{s.page}} · {{s.chapter}}</summary><small>{{s.id}} · {{s.presentation||"OCR"}}</small><p>{{s.text}}</p></details>',
   })
   .use({
     install(app) {

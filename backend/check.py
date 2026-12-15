@@ -39,6 +39,18 @@ def check():
     assert not any("154-9" in x or "习题关联" in x for x in phase["facts"])
     assert not any(x["exercise"] for x in phase["sources"])
     assert stats["习题关联"] > 0
+    from app.review import annotation, figures, DEVICES
+
+    assert figures("电力二极管额定电流公式")[0]["slug"] == "current"
+    assert figures("三相电压求和")[0]["page"] == 127
+    assert "五层" in DEVICES["DIAC"]
+    assert "相电流" in client.get("/api/source/3d26e6a3cf-125-11").json()["text"]
+    assert "U1U2" in client.get("/api/source/3d26e6a3cf-125-20").json()["text"]
+    assert phase["exercises"]
+    assert (
+        annotation(dict(id="2b95c6510fa6d916-16-0", page=16, text="品闸管"))["text"]
+        == "晶闸管"
+    )
     assert ask("zzzzz12345")["status"] == "empty"
     assert client.get("/api/admin/edge").status_code == 403
     client.headers.update({"Authorization": "Bearer test"})
