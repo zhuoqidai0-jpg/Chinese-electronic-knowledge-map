@@ -1,4 +1,5 @@
 import { createApp, ref, nextTick } from "vue/dist/vue.esm-bundler.js";
+import { cite, CitedText, ChatSources } from "./citations.js";
 import cytoscape from "cytoscape";
 import "./style.css";
 import template from "./page.html?raw";
@@ -229,7 +230,8 @@ createApp({
           simple: simple.value,
         });
         if (turn === session) {
-          chats.value.push({ ...r, question });
+          const citations = cite(r, `source-${turn}-${chats.value.length}`);
+          chats.value.push({ ...r, question, citations });
           q.value = "";
           await nextTick();
           window.scrollTo(0, document.body.scrollHeight);
@@ -357,6 +359,8 @@ createApp({
     };
   },
 })
+  .component("cited-text", CitedText)
+  .component("chat-sources", ChatSources)
   .component("notes", {
     props:["record"],
     template:`<section>
@@ -374,7 +378,7 @@ createApp({
   .component("evidence", {
     props: ["items"],
     template:
-      '<details v-for="s in items" :key="s.id"><summary>{{s.book}} · PDF {{s.page}} · {{s.chapter}}</summary><small>{{s.id}} · {{s.presentation||"OCR"}}</small><p>{{s.text}}</p></details>',
+      '<details v-for="s in items" :key="s.id"><summary>{{s.book}} · PDF {{s.page}} · {{s.chapter}}</summary><small>{{s.presentation||"OCR"}}</small><p>{{s.text}}</p></details>',
   })
   .use({
     install(app) {

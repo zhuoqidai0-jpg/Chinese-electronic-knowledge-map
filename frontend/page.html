@@ -122,15 +122,16 @@
             >{{t('知识库 · 机器提取，待核验','Machine extraction · Unverified')}}</small
           >
         </p>
-        <p v-for="fact in r.facts">{{fact}}</p>
-        <notes :record="r" /><evidence :items="r.sources" />
+        <cited-text v-for="parts in r.citations.facts" :parts="parts" :en="en" />
         <div v-if="r.answer">
           <h3>{{t('AI 生成 · 请核对原文','AI draft · Check sources')}}</h3>
-          <p>{{r.answer}}</p>
+          <cited-text :parts="r.citations.answer" :en="en" />
         </div>
         <p v-else-if="r.model!=='ok' && r.model!=='retrieval'">
           {{r.model==='error'?t('模型调用失败','Model failed'):t('生成未启用，仅显示检索结果，译名待核。','Generation offline. Retrieved material only.')}}
         </p>
+        <chat-sources :references="r.citations.references" :en="en" />
+        <notes :record="r" />
         <button @click="q=r.question">{{t('重新提问','Retry')}}</button>
       </div>
     </article>

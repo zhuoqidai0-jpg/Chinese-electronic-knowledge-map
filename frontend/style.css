@@ -235,3 +235,27 @@ textarea {
     max-height: none;
   }
 }
+
+.citation {
+  display: inline-block;
+  min-width: 1.65em;
+  margin: 0 .18em;
+  border-radius: .45em;
+  background: #e5efff;
+  color: #174e9b;
+  text-align: center;
+  text-decoration: none;
+  font: 600 12px/1.65 system-ui, sans-serif;
+}
+a.citation {
+  vertical-align: .3em;
+}
+a.citation:hover, a.citation:focus-visible {
+  background: #174e9b;
+  color: white;
+}
+.source:focus-within {
+  background: #f5f8fc;
+  box-shadow: -3px 0 #2763bd;
+  padding-inline: 10px;
+}
