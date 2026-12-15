@@ -5,7 +5,7 @@ export const graphStyle = [
     selector: "node",
     style: {
       "background-color": "data(color)", width: 18, height: 18,
-      label: "data(label)", "text-wrap": "wrap", "text-max-width": 120,
+      label: "data(label)", "text-wrap": "wrap", "text-max-width": 190,
       "text-valign": "bottom", "text-margin-y": 6, "font-size": 14,
       "line-height": 1.25, color: "#223f60",
       "text-outline-color": "#fff", "text-outline-width": 2,
@@ -39,7 +39,7 @@ export const graphStyle = [
 
 export function networkMotion(cy, center, animated) {
   const points = new Map()
-  const links = forceLink().id(p => p.id).distance(145).strength(0.32)
+  const links = forceLink().id(p => p.id).distance(183).strength(0.32)
   const collision = forceCollide().iterations(2)
   const sim = forceSimulation().stop()
     .force("link", links)
@@ -83,7 +83,7 @@ export function networkMotion(cy, center, animated) {
       p.fromX = p.x
       p.fromY = p.y
     }
-    collision.radius(p => Math.min(76, 31 + p.node.data("label").split("\n")[0].length * 5))
+    collision.radius(p => Math.min(100, 46 + Math.max(...p.node.data("label").split("\n").map(s => s.length)) * 2.5))
     sim.alpha(0.95)
     if (!animated.value) return settle()
     sim.tick(2)
@@ -145,6 +145,26 @@ export function networkMotion(cy, center, animated) {
   }
   cy.on("mouseout", "node", highlight)
   cy.on("select unselect", "node", highlight)
-  cy.on("destroy", () => sim.stop())
+  // Normalize pixel, line and page wheel units. Preserve native pinch gestures.
+  const container = cy.container()
+  const surface = container.parentElement
+  function wheel(event) {
+    if (!container.contains(event.target) || event.ctrlKey || !event.deltaY || !points.size) return
+    event.preventDefault()
+    event.stopPropagation()
+    framing = false
+    const unit = [1, 40, 120][event.deltaMode] || 1
+    const steps = Math.max(-2, Math.min(2, event.deltaY * unit / 120))
+    const rect = container.getBoundingClientRect()
+    cy.zoom({
+      level: Math.min(cy.maxZoom(), Math.max(cy.minZoom(), cy.zoom() * 1.22 ** -steps)),
+      renderedPosition: { x: event.clientX - rect.left, y: event.clientY - rect.top },
+    })
+  }
+  surface.addEventListener("wheel", wheel, { capture: true, passive: false })
+  cy.on("destroy", () => {
+    surface.removeEventListener("wheel", wheel, true)
+    sim.stop()
+  })
   return { sync, arrange, fit, pause }
 }

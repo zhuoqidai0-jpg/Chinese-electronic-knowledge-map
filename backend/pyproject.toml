@@ -14,6 +14,7 @@ dependencies = [
     "openpyxl>=3.1.5",
     "pypdf>=7.4.0",
     "httpx>=0.28",
+    "pypinyin>=0.55,<0.56",
 ]
 
 [dependency-groups]
