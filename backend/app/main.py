@@ -487,7 +487,7 @@ def ask(req: Ask):
         and req.language == "中文"
         and not req.simple
         and re.search(
-            "旋转因子|求和公式|额定电流公式|门槛电压|反向恢复时间|最高工作结温|四层三结|^(?:DIAC|TRIAC|GTO|SCR)$",
+            "晶闸管的?阳?极?伏安特性曲线|旋转因子|求和公式|额定电流公式|门槛电压|反向恢复时间|最高工作结温|四层三结|^(?:DIAC|TRIAC|GTO|SCR)$",
             req.question,
         )
         and not re.search("例句|备课|造句|翻译|比较", req.question)
@@ -617,7 +617,7 @@ class ProcessingDecision(BaseModel):
 
 
 @app.get("/api/processing", dependencies=[Depends(admin)])
-def processing_review(state: Literal["pending", "approved", "rejected"] = "pending", offset: int = 0):
+def processing_review(state: Literal["pending", "approved", "corrected", "rejected"] = "pending", offset: int = 0):
     with processing.queue() as db:
         return processing.review(db, state, max(0, offset))
 

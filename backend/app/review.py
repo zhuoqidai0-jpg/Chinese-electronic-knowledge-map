@@ -1,6 +1,7 @@
 """Page-specific errata and figure annotations. Original OCR remains immutable."""
 
 import re
+from . import scr_review
 from .corpus import DATA, uid
 
 A = "3d26e6a3cf"
@@ -123,6 +124,10 @@ NOTES = {
 }
 
 
+FIGURES.extend(scr_review.PLATES)
+NOTES.update(scr_review.NOTES)
+
+
 def figures(q):
     items = [
         dict(
@@ -138,7 +143,13 @@ def figures(q):
         if any(s.lower() in q.lower() for s in terms.split("|"))
     ]
 
+    if re.search("晶闸管|阳极伏安|SCR|U_BO|U_RO",q,re.I) and "二极管" not in q:
+        items = [item for item in items if item["page"] >= 19]
     priorities = [
+        ("管耗|自然冷却|风冷","scr-heat"),
+        ("关断条件|导通试验|灯亮","scr-test"),
+        ("双晶体管|正反馈|晶闸管的?工作原理","scr-model"),
+        ("阳极伏安|晶闸管.*伏安|正向特性|正向转折|U_BO|U_RO","scr-curve"),
         ("额定电流|正向平均电流", "current"),
         ("恢复时间|快恢复|肖特基", "recovery"),
         ("结温", "rating"),
@@ -154,6 +165,7 @@ def figures(q):
 
 
 def annotation(s):
+    s = scr_review.corrected(s)
     k = s["id"]
     if not k.startswith((A + "-", B + "-")):
         return s
@@ -194,6 +206,7 @@ def annotation(s):
 def available_figures(query, sources):
     # Refer only to active records. Each clip is tied to its source page.
     anchors = {
+        **scr_review.ANCHORS,
         "windings": A + "-125-20",
         "phasors": A + "-126-2",
         "rotation": A + "-126-12",
@@ -244,11 +257,11 @@ def publish_definition():
     )["changed"]
 
 
-def render():
+def render(plates=FIGURES):
     import pypdfium2 as pdf
 
     (ROOT / "figures").mkdir(parents=True, exist_ok=True)
-    for slug, num, top, bottom, *_ in FIGURES:
+    for slug, num, top, bottom, *_ in plates:
         book = BOOKS[A if num >= 125 else B]
         doc = pdf.PdfDocument(DATA.parent / "book_pdf" / book)
         page = doc[num - 1]
