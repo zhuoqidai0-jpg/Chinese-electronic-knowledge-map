@@ -1,3 +1,4 @@
+import { Processing } from "./processing.js";
 import { graphStyle, networkMotion } from "./network.js";
 import { createApp, ref, nextTick } from "vue/dist/vue.esm-bundler.js";
 import { cite, CitedText, ChatSources } from "./citations.js";
@@ -94,7 +95,7 @@ createApp({
       else if (results.value.length === 1) await focus(results.value[0].id);
     }
     const label = (n) =>
-      n.name + (bilingual.value && n.en ? "\n" + n.en : "");
+      n.name + (n.pinyin && n.pinyin !== n.name ? "\n" + n.pinyin : "") + (bilingual.value && n.en ? "\n" + n.en : "");
     function relabel() {
       cy?.nodes().forEach((n) => n.data("label", label(n.data())));
       motion?.arrange();
@@ -114,7 +115,8 @@ createApp({
         elements: snapshot?.elements || [],
         style: graphStyle,
         layout: { name: "preset", fit: false },
-        wheelSensitivity: 0.25,
+        minZoom: 0.04,
+        maxZoom: 8,
       });
       motion = networkMotion(cy, center.value, animated);
       cy.on("tap", "node", (e) =>
@@ -289,6 +291,7 @@ createApp({
       setTimeout(() => URL.revokeObjectURL(link.href), 5000);
     }
     return {
+      api,
       page,
       en,
       t,
@@ -334,6 +337,7 @@ createApp({
     };
   },
 })
+  .component("processing", Processing)
   .component("cited-text", CitedText)
   .component("chat-sources", ChatSources)
   .component("notes", {

@@ -181,7 +181,7 @@ def graph_sync():
                 "MATCH (:ElectroConcept)-[r:ELECTRO_REL]->(:ElectroConcept) SET r.active=false"
             )
             tx.run(
-                "UNWIND $batch AS n MERGE (v:ElectroConcept{id:n.id}) SET v.active=true,v.name=n.name,v.en=n.en,v.kind=n.kind,v.refs=n.refs",
+                "UNWIND $batch AS n MERGE (v:ElectroConcept{id:n.id}) SET v.active=true,v.name=n.name,v.en=n.en,v.pinyin=n.pinyin,v.kind=n.kind,v.refs=n.refs",
                 batch=nodes,
             )
             tx.run(

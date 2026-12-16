@@ -2,6 +2,9 @@ import csv
 import logging
 import time
 from .exercises import problem
+from .pronunciation import fill
+from . import data_processing as processing
+from typing import Literal
 from .review import available_figures, annotation, ROOT as REVIEW, FIGURES
 from fastapi.responses import FileResponse
 import io
@@ -79,6 +82,7 @@ def load_state(run):
             "方法": "原理",
             "损耗": "物理量",
         }.get(n["kind"], n["kind"])
+        fill(n)
         n["_lookup"] = names(n)
         n["refs"] = [k for k in n["refs"] if k in sources]
         if n.get("definition_ref") and (
@@ -132,7 +136,7 @@ def names(n):
 
 def brief(n):
     return {
-        k: n.get(k) for k in ("id", "name", "en", "kind", "sense", "frequency", "core")
+        k: n.get(k) for k in ("id", "name", "en", "pinyin", "kind", "sense", "frequency", "core")
     }
 
 
@@ -483,7 +487,7 @@ def ask(req: Ask):
         and req.language == "中文"
         and not req.simple
         and re.search(
-            "旋转因子|求和公式|额定电流公式|门槛电压|反向恢复时间|最高工作结温|四层三结|^(?:DIAC|TRIAC|GTO|SCR)$",
+            "晶闸管的?阳?极?伏安特性曲线|旋转因子|求和公式|额定电流公式|门槛电压|反向恢复时间|最高工作结温|四层三结|^(?:DIAC|TRIAC|GTO|SCR)$",
             req.question,
         )
         and not re.search("例句|备课|造句|翻译|比较", req.question)
@@ -604,6 +608,28 @@ def ask(req: Ask):
         (time.perf_counter() - model_start) * 1000, 1
     )
     return result
+
+
+class ProcessingDecision(BaseModel):
+    key: str = Field(pattern="^[0-9a-f]{64}$")
+    state: Literal["approved", "rejected"]
+    note: str = Field(min_length=1, max_length=500)
+
+
+@app.get("/api/processing", dependencies=[Depends(admin)])
+def processing_review(state: Literal["pending", "approved", "corrected", "rejected"] = "pending", offset: int = 0):
+    with processing.queue() as db:
+        return processing.review(db, state, max(0, offset))
+
+
+@app.post("/api/processing/decision", dependencies=[Depends(admin)])
+def processing_decision(change: ProcessingDecision):
+    try:
+        with processing.queue() as db:
+            processing.decide(db, change.key, change.state, change.note)
+    except ValueError as exc:
+        raise HTTPException(409, "请填写理由并刷新审核队列，确认该项仍待处理") from exc
+    return {"saved": True}
 
 
 @app.get("/api/admin/{kind}", dependencies=[Depends(admin)])
@@ -803,6 +829,12 @@ def change(c: Change):
                             or not isinstance(n["fields"], dict)
                         ):
                             raise ValueError()
+                        if old and old.get("pinyin_source") in ("auto", "symbol"):
+                            if n["pinyin"] != old.get("pinyin"):
+                                n.pop("pinyin_source", None)
+                            elif n["name"] != old["name"]:
+                                n["pinyin"] = ""
+                        fill(n)
                     elif n["active"]:
                         n.setdefault("condition", "")
                         t = (n["a"], n["rel"], n["b"], n["condition"])

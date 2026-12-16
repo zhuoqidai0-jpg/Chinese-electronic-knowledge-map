@@ -177,6 +177,7 @@
         查询
       </button>
     </form>
+    <processing :api="api" :token="token" />
     <p>
       导出有效三元组　<button
         v-for="f in ['csv','xlsx','json']"
