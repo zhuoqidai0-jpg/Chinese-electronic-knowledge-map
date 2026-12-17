@@ -86,6 +86,14 @@
       >
         {{t('展开关系','Expand')}} ({{data.total}})
       </button>
+      <details v-if="data.knowledge?.length">
+        <summary>{{t('提及该词的复核语句','Reviewed mentions')}} · {{data.knowledge.length}}</summary>
+        <article v-for="k in data.knowledge" :key="k.id">
+          <small>{{k.label}}</small>
+          <p>{{k.text}}</p>
+          <evidence :items="[k.source]" />
+        </article>
+      </details>
       <h3>{{t('教材证据','Sources')}}</h3>
       <notes :record="data" /><evidence :items="data.sources" />
       <p v-if="!data.sources.length">{{t('暂未收录','Unavailable')}}</p>
@@ -123,7 +131,7 @@
         </p>
         <p v-if="r.facts.length">
           <small
-            >{{t('知识库 · 机器提取，待核验','Machine extraction · Unverified')}}</small
+            >{{t('知识库 · 复核状态见各条标注，未标注内容待核验','Knowledge base · Unmarked facts are unverified')}}</small
           >
         </p>
         <cited-text v-for="parts in r.citations.facts" :parts="parts" :en="en" />

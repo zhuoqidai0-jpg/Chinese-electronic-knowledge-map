@@ -163,11 +163,14 @@ def build():
 
 
 def graph_sync():
+    from .publication import catalog
     from neo4j import GraphDatabase
 
     with connect() as run:
         nodes = [n for n in rows(run, "node") if n["active"]]
         edges = [e for e in rows(run, "edge") if e["active"]]
+        statements = catalog(run, {s["id"]: s for s in rows(run, "source")},
+                             {n["id"]: n for n in nodes})
     with GraphDatabase.driver(
         os.environ["NEO4J_URI"], auth=("neo4j", os.environ["NEO4J_PASSWORD"])
     ) as d:
@@ -175,7 +178,10 @@ def graph_sync():
             "CREATE CONSTRAINT electro_id IF NOT EXISTS FOR (n:ElectroConcept) REQUIRE n.id IS UNIQUE"
         )
 
+        d.execute_query("CREATE CONSTRAINT textbook_id IF NOT EXISTS FOR (n:TextbookKnowledge) REQUIRE n.id IS UNIQUE")
+
         def sync(tx):
+            tx.run("MATCH (k:TextbookKnowledge {owner:'electrolingua'}) DETACH DELETE k")
             tx.run("MATCH (n:ElectroConcept) SET n.active=false")
             tx.run(
                 "MATCH (:ElectroConcept)-[r:ELECTRO_REL]->(:ElectroConcept) SET r.active=false"
@@ -188,6 +194,14 @@ def graph_sync():
                 "UNWIND $batch AS e MATCH (a:ElectroConcept{id:e.a,active:true}),(b:ElectroConcept{id:e.b,active:true}) MERGE (a)-[r:ELECTRO_REL{id:e.id}]->(b) SET r.active=true,r.rel=e.rel,r.refs=e.refs,r.condition=e.condition",
                 batch=edges,
             )
+            tx.run("""
+                UNWIND $batch AS k
+                CREATE (v:TextbookKnowledge {id:k.id,owner:'electrolingua',text:k.text,
+                        ref:k.ref,book:k.book,page:k.page,label:k.label})
+                WITH v,k UNWIND k.mentions AS id
+                MATCH (a:ElectroConcept {id:id})
+                CREATE (v)-[:MENTIONS]->(a)
+            """, batch=statements)
 
         with d.session() as session:
             session.execute_write(sync)

@@ -1,7 +1,7 @@
 export const Processing = {
   props: ["api", "token"],
   data() {
-    return { result: null, offset: 0, state: "pending", busy: false, message: "" }
+    return { result: null, offset: 0, state: "unclear", busy: false, message: "" }
   },
   watch: {
     token() { this.result = null; this.offset = 0 },
@@ -40,7 +40,7 @@ export const Processing = {
         <small>审核仅记录字段决定，需另行发布才会进入正式图谱。</small>
         <div class="row">
           <select v-model="state" @change="load()" :disabled="busy">
-            <option v-for="(name,k) in {pending:'待审核',approved:'已通过',corrected:'已校正',rejected:'已驳回'}" :value="k">{{name}} ({{p.items[k]||0}})</option>
+            <option v-for="(name,k) in {unclear:'请你判断',suggest_keep:'机器建议保留',suggest_edit:'机器建议校正',suggest_skip:'机器建议排除',pending:'尚未复核',approved:'已通过',corrected:'已校正',rejected:'已驳回'}" :value="k">{{name}} ({{p.items[k]||0}})</option>
           </select>
           <button :disabled="!offset||busy" @click="load(offset-20)">上一页</button>
           <button :disabled="offset+20>=(p.items[state]||0)||busy" @click="load(offset+20)">下一页</button>
@@ -48,16 +48,20 @@ export const Processing = {
       </div>
       <article v-for="x in result.items" :key="x.id">
         <small>{{x.kind}} · {{x.pinyin}} · {{x.model}}</small>
-        <p v-if="state!=='pending' && x.note"><strong>审核记录　</strong>{{x.note}}</p>
-        <p><small v-if="state==='corrected'">原始候选　</small><b>{{x.subject}}</b>　{{x.predicate}}　{{x.value}}</p>
+        <div v-if="x.machine">
+          <p><strong>机器复核 · {{x.machine.verdict}}</strong>　{{x.machine.statement}}</p>
+          <small>依据　{{x.machine.basis}}</small>
+        </div>
+        <p v-if="['approved','rejected','corrected'].includes(state) && x.note"><strong>审核记录　</strong>{{x.note}}</p>
+        <p><small v-if="x.machine || state==='corrected'">原始候选　</small><b>{{x.subject}}</b>　{{x.predicate}}　{{x.value}}</p>
         <p v-if="x.condition">条件　{{x.condition}}</p>
         <a v-if="x.subject==='阳极伏安特性' && x.sources.some(s=>s.id==='2b95c6510fa6d916-20-280')" href="/api/figures/scr-curve.jpg" target="_blank" rel="noopener">
           <img loading="lazy" style="max-width:100%;width:680px" src="/api/figures/scr-curve.jpg" alt="图 1-9 晶闸管阳极伏安特性曲线">
         </a>
         <blockquote v-for="s in x.sources"><small>原始 OCR　</small>{{s.quote}}<br><small>{{s.book}} · PDF {{s.page}}</small></blockquote>
-        <div v-if="state==='pending'" class="row">
+        <div v-if="!['corrected','approved','rejected'].includes(state)" class="row">
           <input v-model.trim="x.note" placeholder="审核理由或修订建议" maxlength="500">
-          <button v-for="(name,k) in {approved:'通过',rejected:'驳回'}"
+          <button v-for="(name,k) in {approved:'通过原候选',rejected:'驳回原候选'}"
             :disabled="busy||!x.note" @click="load(result.items.length===1?Math.max(0,offset-20):offset,{key:x.id,state:k,note:x.note})">{{name}}</button>
         </div>
 

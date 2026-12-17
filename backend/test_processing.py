@@ -59,6 +59,28 @@ class Pipeline(unittest.TestCase):
             self.assertEqual(dp.status(db)["jobs"],{"failed":1})
             self.assertFalse(dp.review(db)["items"])
 
+    def test_machine_review_does_not_approve(self):
+        with dp.queue(self.path) as db:
+            dp.sync(db,[source("x")])
+            batch=dp.claim(db)
+            dp.finish(db,batch["token"],output(batch))
+            key=dp.review(db)["items"][0]["id"]
+            row=dict(item=key,verdict="待定",statement="确认译名",basis="原图",
+                     source="x",evidence_hash=dp.evidence_hash(db,key))
+            dp.import_reviews(db,[row])
+            self.assertEqual(dp.status(db)["items"],{"unclear":1})
+            self.assertEqual(dp.review(db,"unclear")["items"][0]["machine"]["basis"],"原图")
+            dp.sync(db,[source("x"),source("y")])
+            self.assertEqual(dp.status(db)["items"],{"pending":1})
+            with self.assertRaises(ValueError):
+                dp.import_reviews(db,[row])
+            row.update(evidence_hash=dp.evidence_hash(db,key),verdict="校正")
+            dp.import_reviews(db,[row])
+            dp.decide(db,key,"rejected","修订")
+            self.assertEqual(dp.status(db)["items"],{"rejected":1})
+            with self.assertRaises(ValueError):
+                dp.import_reviews(db,[row])
+
     def test_pinyin(self):
         self.assertEqual(reading("三相负载"),"sān xiàng fù zài")
         self.assertEqual(reading("相电压"),"xiàng diàn yā")
