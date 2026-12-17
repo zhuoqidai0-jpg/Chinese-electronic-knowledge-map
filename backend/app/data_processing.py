@@ -29,6 +29,10 @@ create table if not exists items (
 create table if not exists evidence (
  item text, job text, quote text, primary key(item,job,quote));
 create index if not exists evidence_idx on evidence(job);
+create table if not exists machine_reviews (
+ item text primary key, verdict text not null, statement text not null,
+ basis text not null, source text not null, evidence_hash text not null,
+ reviewed_at real not null);
 create table if not exists decisions (
  item text, state text, note text, at real);
 """
@@ -64,6 +68,11 @@ def sync(db, records):
             db.execute("insert or ignore into jobs(id,passage) values(?,?)", (job, text))
         db.execute("insert into sources values(?,?,?,?,?)",
                    (s["id"], s["book"], s["page"], job, exercise))
+
+
+    for row in list(db.execute("select item,evidence_hash from machine_reviews")):
+        if evidence_hash(db,row["item"])!=row["evidence_hash"]:
+            db.execute("delete from machine_reviews where item=?",(row["item"],))
 
 
 def reclaim(db):
@@ -127,7 +136,8 @@ def finish(db, token, results, error=""):
             continue
         for key, body, quote in candidates:
             db.execute("insert or ignore into items(id,body) values(?,?)",(key,dump(body)))
-            db.execute("insert or ignore into evidence values(?,?,?)",(key,r["id"],quote))
+            if db.execute("insert or ignore into evidence values(?,?,?)",(key,r["id"],quote)).rowcount:
+                db.execute("delete from machine_reviews where item=?", (key,))
         db.execute("update jobs set state='done',token=null,error=null,finished=? where id=?",
                    (time.time(),r["id"]))
 
@@ -135,11 +145,48 @@ def finish(db, token, results, error=""):
 ACTIVE = "exists(select 1 from evidence e join sources s on e.job=s.job where e.item=i.id)"
 
 
+# Project model recommendations over the human queue without mutating decisions.
+REVIEW_JOIN = """from items i left join machine_reviews m on i.id=m.item
+    and exists(select 1 from evidence e join sources s on e.job=s.job
+               where e.item=i.id and s.id=m.source)"""
+BUCKET = """case when i.state!='pending' then i.state
+                 when m.verdict='待定' then 'unclear'
+                 when m.verdict='校正' then 'suggest_edit'
+                 when m.verdict='保留' then 'suggest_keep'
+                 when m.verdict='排除' then 'suggest_skip'
+                 else 'pending' end"""
+
+
+def evidence_hash(db,key):
+    return digest(dump([list(row) for row in db.execute(
+        """select s.id,s.job,e.quote from evidence e join sources s on s.job=e.job
+           where e.item=? order by s.id,e.quote""",(key,))]))
+
+
+def import_reviews(db, records):
+    for row in records:
+        key=row["item"]
+        if row["verdict"] not in ("校正","保留","排除","待定") or not all(
+            row[k].strip() for k in ("basis","statement","source")
+        ):
+            raise ValueError("invalid machine review")
+        if not db.execute("""select 1 from items i join evidence e on i.id=e.item
+            join sources s on s.job=e.job where i.id=? and i.state='pending' and s.id=?""",
+            (key,row["source"])).fetchone() or evidence_hash(db,key)!=row["evidence_hash"]:
+            raise ValueError("outdated evidence or human decision: "+key)
+        db.execute("""insert into machine_reviews values(?,?,?,?,?,?,?)
+            on conflict(item) do update set verdict=excluded.verdict,
+            statement=excluded.statement,basis=excluded.basis,source=excluded.source,
+            evidence_hash=excluded.evidence_hash,reviewed_at=excluded.reviewed_at""",
+            (key,row["verdict"],row["statement"],row["basis"],row["source"],
+             row["evidence_hash"],time.time()))
+
+
 def status(db):
     reclaim(db)
     jobs = dict(db.execute("""select state,count(*) from jobs where id in
         (select job from sources) group by state"""))
-    items = dict(db.execute(f"select state,count(*) from items i where {ACTIVE} group by state"))
+    items = dict(db.execute(f"select {BUCKET},count(*) {REVIEW_JOIN} where {ACTIVE} group by 1"))
     n, practice = db.execute("select count(*),coalesce(sum(exercise),0) from sources").fetchone()
     total = sum(jobs.values())
     return dict(sources=n, exercises=practice, duplicates=n-practice-total, total=total,
@@ -148,11 +195,12 @@ def status(db):
 
 def review(db, state="pending", offset=0):
     items = []
-    for r in db.execute(f"select * from items i where state=? and {ACTIVE} order by rowid limit 20 offset ?",
+    for r in db.execute(f"select i.*,m.verdict,m.statement,m.basis,m.source {REVIEW_JOIN} where ({BUCKET})=? and {ACTIVE} order by i.rowid limit 20 offset ?",
                         (state,offset)):
         sources = db.execute("""select s.id,s.book,s.page,e.quote from evidence e join sources s
             on s.job=e.job where e.item=? order by s.book,s.page""",(r["id"],))
         items.append(dict(id=r["id"], **json.loads(r["body"]), note=r["note"],
+                          machine={k:r[k] for k in ("verdict","statement","basis","source")} if r["verdict"] else None,
                           sources=[dict(s) for s in sources]))
     return dict(progress=status(db), items=items)
 

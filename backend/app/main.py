@@ -617,7 +617,7 @@ class ProcessingDecision(BaseModel):
 
 
 @app.get("/api/processing", dependencies=[Depends(admin)])
-def processing_review(state: Literal["pending", "approved", "corrected", "rejected"] = "pending", offset: int = 0):
+def processing_review(state: Literal["pending", "unclear", "suggest_keep", "suggest_edit", "suggest_skip", "approved", "corrected", "rejected"] = "pending", offset: int = 0):
     with processing.queue() as db:
         return processing.review(db, state, max(0, offset))
 
