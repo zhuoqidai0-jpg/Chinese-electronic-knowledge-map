@@ -4,6 +4,14 @@ from app.review import annotation, figures, B
 
 
 class SCRReview(unittest.TestCase):
+    def test_reviewed_clauses(self):
+        row = dict(id=B+"-110-840", page=110, text="前文。再将旋钮拨至一处，余下是T2极。后文。")
+        fixed = annotation(row)
+        self.assertTrue(fixed["conflict"])
+        self.assertNotIn("旋钮", fixed["text"])
+        self.assertTrue(fixed["text"].endswith("后文。"))
+        self.assertIn("旋钮", row["text"])
+
     def test_device_specific_curve(self):
         for query in ("晶闸管的阳极伏安特性曲线", "阳极伏安特性"):
             names = [x["slug"] for x in figures(query)]

@@ -164,6 +164,15 @@ def figures(q):
     return items
 
 
+# Replace only the disputed clause in views. Other evidence on the same page stays available.
+REVIEWED_CLAUSES = {
+    B + "-110-280": ("读数相对较小", "控制极G。", "本页两处阻值判据矛盾，不能据此确定第一阳极和门极。"),
+    B + "-110-840": ("再将旋钮拨至", "余下是T2极。", "本页两处阻值判据矛盾，不能据此确定第一阳极和门极。"),
+    B + "-179-0": ("对于大功率电路", "短路限流电阻的目的。", "在所述大功率电路中，启动时由电阻限制浪涌电流。滤波器完成充电后，旁路开关导通，使电流绕过启动限流电阻。"),
+    B + "-190-840": ("另外，在运行时", "使效率有所降低。", "有环流方式下，环流会造成额外损耗，降低运行效率。"),
+}
+
+
 def annotation(s):
     s = scr_review.corrected(s)
     k = s["id"]
@@ -171,6 +180,13 @@ def annotation(s):
         return s
     text = s["text"]
     page = s["page"]
+    if k in REVIEWED_CLAUSES:
+        start, end, replacement = REVIEWED_CLAUSES[k]
+        corrected, count = re.subn(re.escape(start) + ".*?" + re.escape(end),
+                                   "【复核】" + replacement, text.replace("\n", ""), count=1)
+        if count:
+            return {**s, "text": corrected, "presentation": "教材语段（含审核校注）",
+                    "conflict": page == 110}
     if k.startswith(A + "-") and page == 125:
         text = re.sub(r"相电\s*回\s*回\s*流", "相电流", text)
         text = re.sub(r"([UVW])I", r"\g<1>1", text).replace("120。", "120°")
