@@ -2,7 +2,7 @@
   <img src="docs/assets/logo.svg" width="108" alt="电语智图 Logo">
   <h1>电语智图 · ElectroLingua</h1>
   <p><strong>从一个电气术语出发，读懂概念、关系和教材原文。</strong></p>
-  <p><a href="#本地安装">本地安装</a>　·　<a href="docs/deploy.md">Ubuntu 部署</a>　·　<a href="docs/architecture/README.md">代码架构</a>　·　<a href="docs/data_processing.md">批处理与审核</a></p>
+  <p><a href="#本地安装">本地安装</a>　·　<a href="README.macos.md">macOS 指南</a>　·　<a href="docs/deploy.md">Ubuntu 部署</a>　·　<a href="docs/architecture/README.md">代码架构</a>　·　<a href="docs/data_processing.md">批处理与审核</a></p>
   <p>Python 3.12　 /　 FastAPI　 /　 Vue 3　 /　 Neo4j　 /　 Milvus</p>
 </div>
 
