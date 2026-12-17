@@ -85,7 +85,7 @@ uv run uvicorn app.main:app --host 127.0.0.1 --port 18765
 
 ## 接入教材
 
-仓库不包含私有教材和数据库。先准备一个独立的数据目录，例如 `$HOME/Documents/ElectroLingua/data/out`。在该目录中放入有权使用的文件。
+已获授权的合作者可优先使用[加密数据包](datasets/README.md)，在仓库根目录运行恢复和启动脚本，需先安装 GnuPG（`brew install gnupg`）。以下步骤适用于自行建库。先准备一个独立的数据目录，例如 `$HOME/Documents/ElectroLingua/data/out`。在该目录中放入有权使用的文件。
 
 | 文件 | 用途 |
 | --- | --- |

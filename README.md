@@ -20,6 +20,16 @@
 
 **私有部署快照 · 2026-12-17**　27 本教材已切分为 24,892 段，词典保留 4,719 条原词头。《电力电子技术》已发布 2,144 条复核记录，含建议译名。教材可检索与整本完成知识抽取是两个进度，实时数量见 `/api/stats`。
 
+## 合作者使用已提取数据
+
+已获授权的合作者可按[加密数据包恢复指南](datasets/README.md)直接启动项目。口令通过私下渠道交付。无需重新识别教材、抽取知识或调用云端模型。
+
+```bash
+# 在仓库根目录运行，需要 GnuPG、uv、Node.js 22.12+ 和 npm
+bash datasets/restore.sh
+bash datasets/start.sh
+```
+
 ## 本地安装
 
 准备 Git、[uv](https://docs.astral.sh/uv/)、Node.js 22.12+ 和 npm。下面使用 Windows PowerShell。Linux 有准备好的语料时也可运行，将 `npm.cmd` 改为 `npm`。
@@ -35,7 +45,7 @@ Set-Location ../backend
 uv run python -m unittest test_processing test_scr_review test_publication
 ```
 
-**准备数据。** 仓库只含代码和文档。把有权使用的 `terms.csv`、`pages.jsonl`、`book.json` 放入仓库同级的 `data/out`，或通过 `ELECTRO_DATA` 指定绝对路径。只有 PDF 时，先按[词典与教材处理](docs/architecture/ingestion.md)生成这三个文件。没有语料也可运行上面的测试。
+**准备数据。** 自行从语料建库时，把有权使用的 `terms.csv`、`pages.jsonl`、`book.json` 放入仓库同级的 `data/out`，或通过 `ELECTRO_DATA` 指定绝对路径。只有 PDF 时，先按[词典与教材处理](docs/architecture/ingestion.md)生成这三个文件。没有语料也可运行上面的测试。
 
 **初始化并启动。** 继续在 `backend` 运行，默认使用 SQLite。已有正式库可跳过建库步骤。
 
@@ -58,7 +68,7 @@ Invoke-RestMethod "$api/retrieve" -Method Post -ContentType 'application/json; c
 
 - **服务器**　按 [Ubuntu 部署手册](docs/deploy.md)构建前端、配置 PostgreSQL、启动用户服务，再按需启用图数据库、向量库和模型。
 - **数据维护**　先读[增量抽取](docs/data_processing.md)和[复核发布流程](docs/architecture/publication.md)。习题只作关联，建议译名保留标记，机器复核与人工决定分别记录。
-- **隐私与费用**　PDF、数据库、模型、审核材料和密钥留在私有环境。云端问答会发送问题及选中证据，Astra 抽取消耗 Codex 额度。仅需本地检索时可关闭两者。
+- **隐私与费用**　仅共享加密的数据快照。PDF 原件、解密结果、模型和密钥留在私有环境。云端问答会发送问题及选中证据，Astra 抽取消耗 Codex 额度。仅需本地检索时可关闭两者。
 
 ## 代码架构
 
