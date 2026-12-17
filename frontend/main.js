@@ -1,3 +1,4 @@
+import { apiHeaders } from "./headers.js";
 import { Processing } from "./processing.js";
 import { graphStyle, networkMotion } from "./network.js";
 import { createApp, ref, nextTick } from "vue/dist/vue.esm-bundler.js";
@@ -66,10 +67,7 @@ createApp({
       error.value = "";
       const res = await fetch("/api/" + url, {
         method: body ? "POST" : "GET",
-        headers: {
-          Authorization: "Bearer " + token.value,
-          "Content-Type": "application/json",
-        },
+        headers: apiHeaders(url, token.value),
         body: body ? JSON.stringify(body) : undefined,
       });
       if (!res.ok) throw Error((await res.json()).detail || res.statusText);
