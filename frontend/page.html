@@ -139,8 +139,11 @@
           <h3>{{t('AI 生成 · 请核对原文','AI draft · Check sources')}}</h3>
           <cited-text :parts="r.citations.answer" :en="en" />
         </div>
-        <p v-else-if="r.model!=='ok' && r.model!=='retrieval'">
-          {{r.model==='error'?t('模型调用失败','Model failed'):t('生成未启用，仅显示检索结果，译名待核。','Generation offline. Retrieved material only.')}}
+        <p v-else-if="r.model==='error'">
+          {{t('模型调用失败，仍可查看检索结果。','Generation failed. Retrieved material is still available.')}}
+        </p>
+        <p v-else-if="r.model==='offline' && r.status!=='clarify'">
+          {{t('生成未启用，仅显示检索结果。','Generation offline. Retrieved material only.')}}
         </p>
         <chat-sources :references="r.citations.references" :en="en" />
         <notes :record="r" />
