@@ -1,5 +1,7 @@
 # 图谱与混合检索
 
+[查看完整问答流程图、教材覆盖统计和跨书概念处理](qa-flow.md)
+
 [retrieve()](../../backend/app/main.py)接收 `question`、`context`、`previous`、`language` 和 `simple`。追问可以携带上一轮实体与语段编号。指代不清时返回 `clarify`，由用户指定对象。
 
 1. 扫描活动概念的名称、英文和别名，按位置和匹配长度消除重叠，最多保留四个实体。

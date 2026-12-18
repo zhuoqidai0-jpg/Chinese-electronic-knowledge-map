@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="1350" viewBox="0 0 1120 1350" role="img" aria-labelledby="title desc">
+<title id="title">电语智图教材问答流程</title>
+<desc id="desc">从教材入库、问题理解、四路检索，到规则融合、直接回答或生成及引用校验。</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0 0L8 4L0 8Z" fill="#456981"/></marker></defs>
+<rect width="1120" height="1350" fill="white"/>
+<g font-family="Microsoft YaHei, PingFang SC, Noto Sans CJK SC, sans-serif" text-anchor="middle">
+<text x="34" y="51" font-size="32" fill="#133553" font-weight="700" text-anchor="start">电语智图  /  教材问答流程</text>
+<text x="1086" y="50" font-size="17" fill="#486379" font-weight="400" text-anchor="end">腾讯云部署版   ·   2026-12-18</text>
+<text x="34" y="98" font-size="19" fill="#086b65" font-weight="700" text-anchor="start">01   离线数据准备</text>
+<path d="M240 92H1086" stroke="#cbdde6" stroke-width="1.5"/>
+<rect x="34" y="119" width="310" height="102" rx="12" fill="#eef5fc" stroke="#a1bbd3" stroke-width="1.6"/>
+<text x="189" y="162" font-size="22" fill="#163c62" font-weight="700" text-anchor="middle">词典与专业关系</text>
+<text x="189" y="194" font-size="18" fill="#29485b" font-weight="400" text-anchor="middle">4,719 条词头 · 831 条专业关系</text>
+<rect x="405" y="119" width="310" height="102" rx="12" fill="#eef5fc" stroke="#a1bbd3" stroke-width="1.6"/>
+<text x="560" y="162" font-size="22" fill="#163c62" font-weight="700" text-anchor="middle">教材切分与编码</text>
+<text x="560" y="194" font-size="18" fill="#29485b" font-weight="400" text-anchor="middle">27 本教材 · 24,892 个语段</text>
+<rect x="776" y="119" width="310" height="102" rx="12" fill="#eef5fc" stroke="#a1bbd3" stroke-width="1.6"/>
+<text x="931" y="162" font-size="22" fill="#163c62" font-weight="700" text-anchor="middle">Astra 抽取与复核</text>
+<text x="931" y="194" font-size="18" fill="#29485b" font-weight="400" text-anchor="middle">2,144 条已发布知识</text>
+<path d="M189 221v30" fill="none" stroke="#456981" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M560 221v30" fill="none" stroke="#456981" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M931 221v30" fill="none" stroke="#456981" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="34" y="253" width="1052" height="61" rx="12" fill="#163c62" stroke="#163c62" stroke-width="1.6"/>
+<text x="560" y="290.5" font-size="22" fill="#fff" font-weight="700" text-anchor="middle">SQLite 业务库  ·  Milvus Lite 向量索引  ·  教材图注</text>
+<text x="34" y="356" font-size="19" fill="#086b65" font-weight="700" text-anchor="start">02   在线问题理解</text>
+<path d="M240 350H1086" stroke="#cbdde6" stroke-width="1.5"/>
+<rect x="34" y="378" width="235" height="100" rx="12" fill="#eef5fc" stroke="#a1bbd3" stroke-width="1.6"/>
+<text x="151.5" y="420" font-size="22" fill="#163c62" font-weight="700" text-anchor="middle">用户提问</text>
+<text x="151.5" y="452" font-size="18" fill="#29485b" font-weight="400" text-anchor="middle">问题、上下文、语言</text>
+<path d="M269 428H315" fill="none" stroke="#456981" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="317" y="378" width="483" height="100" rx="12" fill="#eef5fc" stroke="#a1bbd3" stroke-width="1.6"/>
+<text x="558.5" y="420" font-size="22" fill="#163c62" font-weight="700" text-anchor="middle">词典匹配与意图识别</text>
+<text x="558.5" y="452" font-size="18" fill="#29485b" font-weight="400" text-anchor="middle">同位置长词优先 · 最多 4 个实体 · 追问复用上下文</text>
+<path d="M800 428H848" fill="none" stroke="#456981" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="850" y="378" width="236" height="100" rx="12" fill="#fff6e6" stroke="#d9b574" stroke-width="1.6"/>
+<text x="968" y="420" font-size="22" fill="#824507" font-weight="700" text-anchor="middle">指代有歧义</text>
+<text x="968" y="452" font-size="18" fill="#29485b" font-weight="400" text-anchor="middle">请用户明确所指实体</text>
+<path d="M560 478V513M162 513H958" fill="none" stroke="#456981" stroke-width="2"/>
+<path d="M162 513V542" fill="none" stroke="#456981" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M427 513V542" fill="none" stroke="#456981" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M693 513V542" fill="none" stroke="#456981" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M958 513V542" fill="none" stroke="#456981" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="34" y="544" width="256" height="155" rx="12" fill="#eef5fc" stroke="#a1bbd3" stroke-width="1.6"/>
+<text x="162" y="583.5" font-size="22" fill="#163c62" font-weight="700" text-anchor="middle">术语与教材</text>
+<text x="162" y="615.5" font-size="18" fill="#29485b" font-weight="400" text-anchor="middle">中英文名、别名</text>
+<text x="162" y="645.5" font-size="18" fill="#29485b" font-weight="400" text-anchor="middle">定义和语段引用</text>
+<text x="162" y="675.5" font-size="18" fill="#29485b" font-weight="400" text-anchor="middle">未识别实体时查原文</text>
+<rect x="299" y="544" width="256" height="155" rx="12" fill="#eef5fc" stroke="#a1bbd3" stroke-width="1.6"/>
+<text x="427" y="583.5" font-size="22" fill="#163c62" font-weight="700" text-anchor="middle">一跳图谱</text>
+<text x="427" y="615.5" font-size="18" fill="#29485b" font-weight="400" text-anchor="middle">读取相邻关系</text>
+<text x="427" y="645.5" font-size="18" fill="#29485b" font-weight="400" text-anchor="middle">按意图筛选关系</text>
+<text x="427" y="675.5" font-size="18" fill="#29485b" font-weight="400" text-anchor="middle">习题只作附加项</text>
+<rect x="565" y="544" width="256" height="155" rx="12" fill="#e7f7f4" stroke="#71b7ab" stroke-width="1.6"/>
+<text x="693" y="583.5" font-size="22" fill="#075e55" font-weight="700" text-anchor="middle">复核语句</text>
+<text x="693" y="615.5" font-size="18" fill="#29485b" font-weight="400" text-anchor="middle">完整匹配或字符二元组</text>
+<text x="693" y="645.5" font-size="18" fill="#29485b" font-weight="400" text-anchor="middle">结合实体与意图筛选</text>
+<text x="693" y="675.5" font-size="18" fill="#29485b" font-weight="400" text-anchor="middle">最多 3 条</text>
+<rect x="830" y="544" width="256" height="155" rx="12" fill="#e7f7f4" stroke="#71b7ab" stroke-width="1.6"/>
+<text x="958" y="583.5" font-size="22" fill="#075e55" font-weight="700" text-anchor="middle">向量语义检索</text>
+<text x="958" y="615.5" font-size="18" fill="#29485b" font-weight="400" text-anchor="middle">BGE · 512 维 · 余弦</text>
+<text x="958" y="645.5" font-size="18" fill="#29485b" font-weight="400" text-anchor="middle">召回 18 条，分数 &gt; 0.55</text>
+<text x="958" y="675.5" font-size="18" fill="#29485b" font-weight="400" text-anchor="middle">过滤后最多 3 条</text>
+<path d="M162 699V723" fill="none" stroke="#456981" stroke-width="2"/>
+<path d="M427 699V723" fill="none" stroke="#456981" stroke-width="2"/>
+<path d="M693 699V723" fill="none" stroke="#456981" stroke-width="2"/>
+<path d="M958 699V723" fill="none" stroke="#456981" stroke-width="2"/>
+<path d="M162 723H958M560 723V757" fill="none" stroke="#456981" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="139" y="759" width="842" height="94" rx="12" fill="#163c62" stroke="#163c62" stroke-width="1.6"/>
+<text x="560" y="798" font-size="22" fill="#fff" font-weight="700" text-anchor="middle">按优先级合并证据</text>
+<text x="560" y="830" font-size="18" fill="#edf7ff" font-weight="400" text-anchor="middle">事实引文优先 · 补入图注 · 检查出处与冲突 · 去重后最多 10 段</text>
+<text x="560" y="885" font-size="18" fill="#486379" font-weight="400" text-anchor="middle">四路按逻辑分组，实际按条件顺序执行。识别为追问时跳过复核语句和向量召回。</text>
+<text x="34" y="930" font-size="19" fill="#086b65" font-weight="700" text-anchor="start">03   回答与溯源</text>
+<path d="M240 924H1086" stroke="#cbdde6" stroke-width="1.5"/>
+<path d="M139 806H20V959H1086" fill="none" stroke="#456981" stroke-width="2"/>
+<path d="M189 959V987" fill="none" stroke="#456981" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M560 959V987" fill="none" stroke="#456981" stroke-width="2" marker-end="url(#arrow)"/>
+<path d="M931 959V987" fill="none" stroke="#456981" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="34" y="989" width="310" height="130" rx="12" fill="#e7f7f4" stroke="#71b7ab" stroke-width="1.6"/>
+<text x="189" y="1031" font-size="22" fill="#075e55" font-weight="700" text-anchor="middle">直接回答</text>
+<text x="189" y="1063" font-size="18" fill="#29485b" font-weight="400" text-anchor="middle">符合条件的中文术语</text>
+<text x="189" y="1093" font-size="18" fill="#29485b" font-weight="400" text-anchor="middle">或已有教材图注</text>
+<rect x="405" y="989" width="310" height="130" rx="12" fill="#e7f7f4" stroke="#71b7ab" stroke-width="1.6"/>
+<text x="560" y="1031" font-size="22" fill="#075e55" font-weight="700" text-anchor="middle">生成式回答</text>
+<text x="560" y="1063" font-size="18" fill="#29485b" font-weight="400" text-anchor="middle">Qwen-Flash 根据证据生成</text>
+<text x="560" y="1093" font-size="18" fill="#29485b" font-weight="400" text-anchor="middle">检查引用编号是否在证据中</text>
+<rect x="776" y="989" width="310" height="130" rx="12" fill="#fff6e6" stroke="#d9b574" stroke-width="1.6"/>
+<text x="931" y="1031" font-size="22" fill="#824507" font-weight="700" text-anchor="middle">保留检索结果</text>
+<text x="931" y="1063" font-size="18" fill="#29485b" font-weight="400" text-anchor="middle">未开启生成、调用失败</text>
+<text x="931" y="1093" font-size="18" fill="#29485b" font-weight="400" text-anchor="middle">或引用编号校验失败</text>
+<path d="M189 1119V1152" fill="none" stroke="#456981" stroke-width="2"/>
+<path d="M560 1119V1152" fill="none" stroke="#456981" stroke-width="2"/>
+<path d="M931 1119V1152" fill="none" stroke="#456981" stroke-width="2"/>
+<path d="M189 1152H931M560 1152V1184" fill="none" stroke="#456981" stroke-width="2" marker-end="url(#arrow)"/>
+<rect x="139" y="1186" width="842" height="92" rx="12" fill="#163c62" stroke="#163c62" stroke-width="1.6"/>
+<text x="560" y="1224" font-size="22" fill="#fff" font-weight="700" text-anchor="middle">前端呈现与下一轮追问</text>
+<text x="560" y="1256" font-size="18" fill="#edf7ff" font-weight="400" text-anchor="middle">展示事实、回答和可点击引用 · 查看教材页序与原文 · 保留上下文</text>
+<text x="560" y="1320" font-size="18" fill="#486379" font-weight="400" text-anchor="middle">引用编号校验只确认出处在候选证据内，专业结论仍需对照原文。</text>
+</g></svg>
