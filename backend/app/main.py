@@ -776,6 +776,12 @@ def change(c: Change):
                     raise HTTPException(422, "请通过指称关系的目标概念维护术语")
                 if old and all(old.get(k) == v for k, v in r.items()):
                     continue
+                # A replay of an unversioned import may predate later citations.
+                if (c.kind == "edge" and old and live(old) and "version" not in r
+                        and isinstance(r.get("refs"), list) and r["refs"]
+                        and all(i in old["refs"] for i in r["refs"])
+                        and all(old.get(k) == v for k, v in r.items() if k != "refs")):
+                    continue
                 if old and old.get("version", 0) != r.get("version", 0):
                     raise HTTPException(409, "版本已变更，请重新载入")
                 n = {**(old or {}), **r}
@@ -857,6 +863,8 @@ def change(c: Change):
                         if old and signature(old) != t:
                             triples.pop(signature(old), None)
                         triples[t] = n
+                    elif old and live(old):
+                        triples.pop(signature(old), None)
                 if old == n:
                     continue
                 n["version"] = n.get("version", 0) + 1

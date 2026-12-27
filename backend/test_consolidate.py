@@ -79,6 +79,8 @@ class EvidenceTests(unittest.TestCase):
         main.change(req)
         self.assertEqual(self.get("a")["refs"],list("abc"))
         self.assertEqual(len(corpus.rows(self.run,"edge")),1)
+        self.assertEqual(main.change(req)["changed"], 0)
+        self.assertEqual(self.get("a")["refs"],list("abc"))
 
     def test_all_passages(self):
         link_terms(self.run)
@@ -88,4 +90,3 @@ class EvidenceTests(unittest.TestCase):
         self.assertEqual(before["frequency"],2)
         link_terms(self.run)
         self.assertEqual(self.get("a","node"),before)
-
