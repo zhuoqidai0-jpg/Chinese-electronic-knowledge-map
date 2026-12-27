@@ -81,8 +81,9 @@ def link_terms(run):
         n["id"]: n for n in rows(run, "node") if n["active"] and not n.get("lexical")
     }
     for n in nodes.values():
-        if len(n["name"]) >= 2:
-            words[n["name"][:2]].append(n)
+        for term in dict.fromkeys([n["name"], *n.get("aliases", "").split("|")]):
+            if len(term) >= 2:
+                words[term[:2]].append((term, n["id"]))
     spans = defaultdict(set)
     refs = defaultdict(dict)
     for s in rows(run, "source"):
@@ -92,24 +93,27 @@ def link_terms(run):
         flat = text.replace("\n", "")
         positions = [i for i, c in enumerate(text) if c != "\n"]
         for pos in range(len(flat) - 1):
-            for n in words.get(flat[pos : pos + 2], ()):
-                if not flat.startswith(n["name"], pos):
+            for term, key in words.get(flat[pos : pos + 2], ()):
+                if not flat.startswith(term, pos):
                     continue
-                key = n["id"]
+                if term.isascii() and re.search(r"[a-zA-Z0-9_]", (flat[pos-1:pos] if pos else "") + flat[pos+len(term):pos+len(term)+1]):
+                    continue
                 loc = (s["book"], s["page"], s["offset"] + positions[pos])
                 spans[key].add(loc)
-                refs[key].setdefault(s["book"], s["id"])
+                refs[key][s["id"]] = s["book"]
     for key, hits in refs.items():
         n = nodes[key]
-        previous = set(n.get("library_refs", []))
-        n["refs"] = [r for r in n["refs"] if r not in previous]
-        n["library_refs"] = list(hits.values())
-        n["refs"].extend(n["library_refs"])
+        before = dump(n)
+        n["library_refs"] = list(dict.fromkeys(n.get("library_refs", []) + list(hits)))
+        n["refs"] = list(dict.fromkeys(n["refs"] + n["library_refs"]))
         n["frequency"] = (
             n["frequency"] - n.get("library_frequency", 0) + len(spans[key])
         )
         n["library_frequency"] = len(spans[key])
-        n["library_book_count"] = len(hits)
+        n["library_book_count"] = len(set(hits.values()))
+        if dump(n) == before:
+            continue
+        n["version"] = n.get("version", 0) + 1
         run("update records set body=? where kind='node' and id=?", (dump(n), key))
     print("linked", len(refs))
 
