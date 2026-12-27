@@ -35,7 +35,7 @@ def extract(passages):
     string = {"type":"string"}
     item = obj(kind=dict(type="string",enum=["定义","译名","关系","疑点"]),
                subject=string,predicate=string,value=string,condition=string,quote=string)
-    schema = obj(**{str(i):dict(type="array",items=item) for i in range(len(passages))})
+    schema = obj(**{str(i):dict(type="array",items=item,maxItems=5) for i in range(len(passages))})
     prompt = PROMPT + json.dumps({i:p["passage"] for i,p in enumerate(passages)},ensure_ascii=False)
     with tempfile.TemporaryDirectory() as tmp:
         folder = Path(tmp)

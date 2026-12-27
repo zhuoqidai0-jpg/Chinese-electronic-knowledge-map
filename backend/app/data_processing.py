@@ -127,8 +127,8 @@ def finish(db, token, results, error=""):
             if error:
                 raise ValueError(error[:160])
             group = results[r["id"]]
-            if not isinstance(group,list):
-                raise ValueError("missing items")
+            if not isinstance(group,list) or len(group) > 5:
+                raise ValueError("expected 0 to 5 items")
             candidates = [validated(item,r["passage"]) for item in group]
         except (ValueError, KeyError, TypeError, IndexError, AttributeError) as exc:
             db.execute("""update jobs set state=?,token=null,error=? where id=?""",
