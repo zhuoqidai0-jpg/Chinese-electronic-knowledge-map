@@ -11,3 +11,11 @@
 每次领取至多八段，每段最多五项。相同文本共用任务，所有来源从 evidence 和 sources 联查。工作端先保存结果再提交，回执按租约去重。审核疑点和校验失败进入 review，触顶段落进入 capped，均按批保存在私有目录。写入 PAUSE 文件可在当前批结束后暂停，移走该文件后重跑命令可续接。网络或模型故障请先查运行日志和 status.json，已失效的租约需核查 pending.json 后再处理。结果只入候选队列，禁止把疑点自动发布。
 
 回归测试在 backend 执行 python -m unittest test_consolidate test_processing test_publication test_scr_review。
+
+## 疑点初核与专业复核
+
+在本地抽取环境安装 pypdfium2 和 Pillow，将 ELECTRO_PDFS 指向按队列书名存放教材的私有目录。启用后，单路 Astra 先核查 review 中未处理的批次，此后每批提交后核查。会发送涉及疑点的教材原页，缺少上下文时再带上前后各一页。原图仅在临时目录渲染。未配置目录时只做文本抽取。
+
+screened 保存初核结果。专家复核.md 只列仍有技术争议的项目，包含书名、PDF 页码、原图依据、初核意见和待答问题。补证和校验失败留在内部，deferred.log 记录核查失败的批次，下次启动重试。原始 review 和触顶清单保持独立。resolved.json 可按 job、subject、quote 和非空 reason 记录已解决问题。清单只是初筛结果，不自动批准、合并或发布知识。请保留私有目录，不提交教材和审核内容。
+
+在 backend 运行 python -m unittest test_triage 验证分流和租约超时处理。
