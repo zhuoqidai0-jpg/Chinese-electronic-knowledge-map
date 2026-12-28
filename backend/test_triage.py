@@ -40,3 +40,10 @@ class TriageTests(unittest.TestCase):
             write(root/"resolved.json",[dict(job="a",quote="text",subject="c",reason="checked")])
             self.assertEqual(triage.report(root),1)
             self.assertNotIn("c?",(root/"专家复核.md").read_text("utf8"))
+            # Replaying a batch must not duplicate expert requests or restore resolved ones.
+            batch = json.loads((root/"screened"/src.name).read_text("utf8"))
+            write(root/"screened"/"retry.json", batch)
+            snapshot = triage.expert_snapshot(root)
+            self.assertEqual(snapshot["issues"], [
+                dict(book="A.pdf",page=1,subject="d",quote="text",question="d?",answer="x",basis="y")
+            ])
