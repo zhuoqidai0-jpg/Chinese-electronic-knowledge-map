@@ -74,8 +74,9 @@ def screen(root, path, write):
     write(target, dict(book=book, model=MODEL, entries=out))
 
 
-def report(root):
-    lines = ["# 待专家复核", "", "仅含经原图核查后仍有专业争议的条目。原图确认、缺页及校验失败另存。", ""]
+def expert_snapshot(root):
+    """Read only completed review batches. Both exports share the same decisions."""
+    issues = []
     seen = set()
     resolved = root/"resolved.json"
     decisions = json.loads(resolved.read_text("utf8")) if resolved.exists() else []
@@ -90,14 +91,40 @@ def report(root):
             if r["status"] != "专家复核" or key in seen or key in cleared:
                 continue
             seen.add(key)
-            lines.extend([f"## {data['book']} · PDF 第 {e['page']} 页 · {key[1]}",
-                          "", r["question"], "", "初核意见　"+r["answer"],
-                          "", "原图依据　"+r["basis"], "", "OCR 定位片段　"+key[2], ""])
-    lines.insert(2, f"已核查 {count} 条，待专家复核 {len(seen)} 条。")
-    if not seen:
+            issues.append(dict(book=data["book"], page=e["page"], subject=key[1],
+                               question=r["question"], answer=r["answer"], basis=r["basis"],
+                               quote=key[2]))
+    return dict(screened=count, issues=issues)
+
+
+def report(root):
+    snapshot = expert_snapshot(root)
+    count = len(snapshot["issues"])
+    lines = ["# 待专家复核", "", f"已核查 {snapshot['screened']} 条，待专家复核 {count} 条。",
+             "仅含经原图核查后仍有专业争议的条目。原图确认、缺页及校验失败另存。", ""]
+    for e in snapshot["issues"]:
+        lines.extend([f"## {e['book']} · PDF 第 {e['page']} 页 · {e['subject']}",
+                      "", e["question"], "", "初核意见　"+e["answer"],
+                      "", "原图依据　"+e["basis"], "", "OCR 定位片段　"+e["quote"], ""])
+    if not count:
         lines.append("当前已核查部分暂无需转交专家的问题。")
     dest = root/"专家复核.md"
     tmp = dest.with_suffix(".tmp")
     tmp.write_text("\n".join(lines),"utf8")
     tmp.replace(dest)
-    return len(seen)
+    return count
+
+
+if __name__ == "__main__":
+    import argparse
+    from datetime import datetime
+    parser = argparse.ArgumentParser(description="导出未解决的专家复核问题，供制表使用")
+    parser.add_argument("directory", type=Path)
+    parser.add_argument("output", type=Path)
+    args = parser.parse_args()
+    if not (args.directory/"screened").is_dir():
+        parser.error("missing screened directory")
+    snapshot = expert_snapshot(args.directory)
+    snapshot["as_of"] = datetime.now().astimezone().isoformat(timespec="minutes")
+    with args.output.open("x", encoding="utf8") as f:
+        json.dump(snapshot, f, ensure_ascii=False, indent=2)
