@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="365" viewBox="0 0 1000 365" role="img"><title>复核语句的发布与撤回</title><rect width="100%" height="100%" fill="white"/>
+<rect x="12" y="6" width="475" height="84" rx="9" fill="#EAF2F9" stroke="#96B4CB" stroke-width="1.6"/>
+<text x="249.5" y="40.94" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#17334C">人工已有决定</text>
+<text x="249.5" y="70.73" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19.5" font-weight="400" text-anchor="middle" fill="#273E52">批准须有明确终稿，或已校正</text>
+<rect x="512" y="6" width="475" height="84" rx="9" fill="#E2F4EF" stroke="#6CAFA1" stroke-width="1.6"/>
+<text x="749.5" y="40.94" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#006D66">人工仍未决定</text>
+<text x="749.5" y="70.73" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19.5" font-weight="400" text-anchor="middle" fill="#273E52">机器保留或校正，证据指纹有效</text>
+<polyline points="250,90 250,112 500,112" fill="none" stroke="#557389" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="750,90 750,112 500,112" fill="none" stroke="#557389" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="500,112 500,135" fill="none" stroke="#557389" stroke-width="2.6" stroke-linejoin="round"/>
+<polygon points="500.00,135.00 494.25,124.47 505.75,124.47" fill="#557389"/>
+<rect x="57" y="136" width="886" height="82" rx="9" fill="#17334C" stroke="#17334C" stroke-width="1.6"/>
+<text x="500.0" y="169.94" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#FFFFFF">复查终稿和原始出处</text>
+<text x="500.0" y="199.73" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19.5" font-weight="400" text-anchor="middle" fill="#DFEDF6">文本非空，来源活动且非习题，书名、页序和文本指纹均相符</text>
+<polyline points="500,218 500,236 160,236 160,264" fill="none" stroke="#557389" stroke-width="2.6" stroke-linejoin="round"/>
+<polygon points="160.00,264.00 154.25,253.47 165.75,253.47" fill="#557389"/>
+<rect x="10.0" y="265" width="297.3333333333333" height="85" rx="9" fill="#EAF2F9" stroke="#96B4CB" stroke-width="1.6"/>
+<text x="158.66666666666666" y="300.44" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#17334C">预览和确认</text>
+<text x="158.66666666666666" y="330.23" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19.5" font-weight="400" text-anchor="middle" fill="#273E52">非空批次且摘要相同</text>
+<rect x="351.3333333333333" y="265" width="297.3333333333333" height="85" rx="9" fill="#E2F4EF" stroke="#6CAFA1" stroke-width="1.6"/>
+<text x="500.0" y="300.44" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#006D66">写入独立语句层</text>
+<text x="500.0" y="330.23" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19.5" font-weight="400" text-anchor="middle" fill="#273E52">读取时复验来源</text>
+<polyline points="307.3333333333333,307.5 349.3333333333333,307.5" fill="none" stroke="#557389" stroke-width="2.6" stroke-linejoin="round"/>
+<polygon points="349.33,307.50 338.80,313.25 338.80,301.75" fill="#557389"/>
+<rect x="692.6666666666666" y="265" width="297.3333333333333" height="85" rx="9" fill="#FFF2DE" stroke="#DAB37B" stroke-width="1.6"/>
+<text x="841.3333333333333" y="300.44" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#985018">按批撤回</text>
+<text x="841.3333333333333" y="330.23" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19.5" font-weight="400" text-anchor="middle" fill="#273E52">保留审计记录</text>
+<polyline points="648.6666666666666,307.5 690.6666666666666,307.5" fill="none" stroke="#557389" stroke-width="2.6" stroke-linejoin="round"/>
+<polygon points="690.67,307.50 680.14,313.25 680.14,301.75" fill="#557389"/>
+</svg>

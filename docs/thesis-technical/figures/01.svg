@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="286" viewBox="0 0 1000 286" role="img"><title>研究问题与验证路径</title><rect width="100%" height="100%" fill="white"/>
+<rect x="8" y="6" width="154" height="78" rx="9" fill="#EAF2F9" stroke="#96B4CB" stroke-width="1.6"/>
+<text x="85.0" y="52.94" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#17334C">语料构建</text>
+<rect x="195" y="6" width="244" height="78" rx="9" fill="#F4F6F8" stroke="#B7C5CF" stroke-width="1.6"/>
+<text x="317.0" y="52.94" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#273E52">重叠窗口重复计数</text>
+<polyline points="165,45 193,45" fill="none" stroke="#557389" stroke-width="2.6" stroke-linejoin="round"/>
+<polygon points="193.00,45.00 182.47,50.75 182.47,39.25" fill="#557389"/>
+<rect x="469" y="6" width="244" height="78" rx="9" fill="#F4F6F8" stroke="#B7C5CF" stroke-width="1.6"/>
+<text x="591.0" y="52.94" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#273E52">按页内位置还原</text>
+<polyline points="439,45 467,45" fill="none" stroke="#557389" stroke-width="2.6" stroke-linejoin="round"/>
+<polygon points="467.00,45.00 456.47,50.75 456.47,39.25" fill="#557389"/>
+<rect x="743" y="6" width="244" height="78" rx="9" fill="#EAF2F9" stroke="#96B4CB" stroke-width="1.6"/>
+<text x="865.0" y="52.94" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#17334C">词频差与出处保留</text>
+<polyline points="713,45 741,45" fill="none" stroke="#557389" stroke-width="2.6" stroke-linejoin="round"/>
+<polygon points="741.00,45.00 730.47,50.75 730.47,39.25" fill="#557389"/>
+<rect x="8" y="101" width="154" height="78" rx="9" fill="#E2F4EF" stroke="#6CAFA1" stroke-width="1.6"/>
+<text x="85.0" y="147.94" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#006D66">数据复核</text>
+<rect x="195" y="101" width="244" height="78" rx="9" fill="#F4F6F8" stroke="#B7C5CF" stroke-width="1.6"/>
+<text x="317.0" y="147.94" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#273E52">专业疑点如何筛选</text>
+<polyline points="165,140 193,140" fill="none" stroke="#557389" stroke-width="2.6" stroke-linejoin="round"/>
+<polygon points="193.00,140.00 182.47,145.75 182.47,134.25" fill="#557389"/>
+<rect x="469" y="101" width="244" height="78" rx="9" fill="#F4F6F8" stroke="#B7C5CF" stroke-width="1.6"/>
+<text x="591.0" y="147.94" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#273E52">原页核实与人工裁决</text>
+<polyline points="439,140 467,140" fill="none" stroke="#557389" stroke-width="2.6" stroke-linejoin="round"/>
+<polygon points="467.00,140.00 456.47,145.75 456.47,134.25" fill="#557389"/>
+<rect x="743" y="101" width="244" height="78" rx="9" fill="#E2F4EF" stroke="#6CAFA1" stroke-width="1.6"/>
+<text x="865.0" y="147.94" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#006D66">漏转率与专家工时</text>
+<polyline points="713,140 741,140" fill="none" stroke="#557389" stroke-width="2.6" stroke-linejoin="round"/>
+<polygon points="741.00,140.00 730.47,145.75 730.47,134.25" fill="#557389"/>
+<rect x="8" y="196" width="154" height="78" rx="9" fill="#FFF2DE" stroke="#DAB37B" stroke-width="1.6"/>
+<text x="85.0" y="242.94" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#985018">问答检索</text>
+<rect x="195" y="196" width="244" height="78" rx="9" fill="#F4F6F8" stroke="#B7C5CF" stroke-width="1.6"/>
+<text x="317.0" y="242.94" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#273E52">首条证据是否有用</text>
+<polyline points="165,235 193,235" fill="none" stroke="#557389" stroke-width="2.6" stroke-linejoin="round"/>
+<polygon points="193.00,235.00 182.47,240.75 182.47,229.25" fill="#557389"/>
+<rect x="469" y="196" width="244" height="78" rx="9" fill="#F4F6F8" stroke="#B7C5CF" stroke-width="1.6"/>
+<text x="591.0" y="242.94" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#273E52">图谱与复核分开消融</text>
+<polyline points="439,235 467,235" fill="none" stroke="#557389" stroke-width="2.6" stroke-linejoin="round"/>
+<polygon points="467.00,235.00 456.47,240.75 456.47,229.25" fill="#557389"/>
+<rect x="743" y="196" width="244" height="78" rx="9" fill="#FFF2DE" stroke="#DAB37B" stroke-width="1.6"/>
+<text x="865.0" y="242.94" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#985018">排名与论断支持率</text>
+<polyline points="713,235 741,235" fill="none" stroke="#557389" stroke-width="2.6" stroke-linejoin="round"/>
+<polygon points="741.00,235.00 730.47,240.75 730.47,229.25" fill="#557389"/>
+</svg>

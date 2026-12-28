@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="360" viewBox="0 0 1000 360" role="img"><title>同题配对的消融实验</title><rect width="100%" height="100%" fill="white"/>
+<rect x="208" y="6" width="584" height="67" rx="9" fill="#17334C" stroke="#17334C" stroke-width="1.6"/>
+<text x="500.0" y="47.44" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#FFFFFF">固定问题、语料、上下文预算与生成配置</text>
+<polyline points="500,73 500,94" fill="none" stroke="#557389" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="128.75,94 871.25,94" fill="none" stroke="#557389" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="128.75,94 128.75,117" fill="none" stroke="#557389" stroke-width="2.6" stroke-linejoin="round"/>
+<polygon points="128.75,117.00 123.00,106.47 134.50,106.47" fill="#557389"/>
+<rect x="12.0" y="118" width="233.5" height="86" rx="9" fill="#F4F6F8" stroke="#B7C5CF" stroke-width="1.6"/>
+<text x="128.75" y="153.94" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#273E52">基础检索</text>
+<text x="128.75" y="183.73" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19.5" font-weight="400" text-anchor="middle" fill="#273E52">词面与向量</text>
+<polyline points="128.75,204 128.75,228" fill="none" stroke="#557389" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="376.25,94 376.25,117" fill="none" stroke="#557389" stroke-width="2.6" stroke-linejoin="round"/>
+<polygon points="376.25,117.00 370.50,106.47 382.00,106.47" fill="#557389"/>
+<rect x="259.5" y="118" width="233.5" height="86" rx="9" fill="#EAF2F9" stroke="#96B4CB" stroke-width="1.6"/>
+<text x="376.25" y="153.94" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#17334C">增加图谱</text>
+<text x="376.25" y="183.73" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19.5" font-weight="400" text-anchor="middle" fill="#273E52">基础 + 一跳关系</text>
+<polyline points="376.25,204 376.25,228" fill="none" stroke="#557389" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="623.75,94 623.75,117" fill="none" stroke="#557389" stroke-width="2.6" stroke-linejoin="round"/>
+<polygon points="623.75,117.00 618.00,106.47 629.50,106.47" fill="#557389"/>
+<rect x="507.0" y="118" width="233.5" height="86" rx="9" fill="#E2F4EF" stroke="#6CAFA1" stroke-width="1.6"/>
+<text x="623.75" y="153.94" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#006D66">增加复核</text>
+<text x="623.75" y="183.73" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19.5" font-weight="400" text-anchor="middle" fill="#273E52">基础 + 复核语句</text>
+<polyline points="623.75,204 623.75,228" fill="none" stroke="#557389" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="871.25,94 871.25,117" fill="none" stroke="#557389" stroke-width="2.6" stroke-linejoin="round"/>
+<polygon points="871.25,117.00 865.50,106.47 877.00,106.47" fill="#557389"/>
+<rect x="754.5" y="118" width="233.5" height="86" rx="9" fill="#17334C" stroke="#17334C" stroke-width="1.6"/>
+<text x="871.25" y="153.94" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#FFFFFF">完整系统</text>
+<text x="871.25" y="183.73" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19.5" font-weight="400" text-anchor="middle" fill="#DFEDF6">基础 + 两项</text>
+<polyline points="871.25,204 871.25,228" fill="none" stroke="#557389" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="128.75,228 871.25,228" fill="none" stroke="#557389" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="500,228 500,249" fill="none" stroke="#557389" stroke-width="2.6" stroke-linejoin="round"/>
+<polygon points="500.00,249.00 494.25,238.47 505.75,238.47" fill="#557389"/>
+<rect x="72" y="250" width="856" height="86" rx="9" fill="#E2F4EF" stroke="#6CAFA1" stroke-width="1.6"/>
+<text x="500.0" y="285.94" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#006D66">按同一问题计算配对差异</text>
+<text x="500.0" y="315.73" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19.5" font-weight="400" text-anchor="middle" fill="#273E52">按概念族重采样，分别报告排名、论断支持率与用时</text>
+</svg>

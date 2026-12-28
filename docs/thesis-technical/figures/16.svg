@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="465" viewBox="0 0 1000 465" role="img"><title>变压器概念真实一跳邻域</title><rect width="100%" height="100%" fill="white"/>
+<rect x="375" y="187" width="250" height="90" rx="9" fill="#17334C" stroke="#17334C" stroke-width="1.6"/>
+<text x="500.0" y="224.94" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#FFFFFF">变压器</text>
+<text x="500.0" y="254.73" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19.5" font-weight="400" text-anchor="middle" fill="#DFEDF6">中心概念</text>
+<rect x="9" y="13" width="240" height="86" rx="9" fill="#E2F4EF" stroke="#6CAFA1" stroke-width="1.6"/>
+<text x="129.0" y="48.94" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#006D66">硅钢</text>
+<text x="129.0" y="78.73" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19.5" font-weight="400" text-anchor="middle" fill="#273E52">PDF 第 217 页</text>
+<rect x="9" y="188" width="240" height="86" rx="9" fill="#E2F4EF" stroke="#6CAFA1" stroke-width="1.6"/>
+<text x="129.0" y="223.94" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#006D66">互感</text>
+<text x="129.0" y="253.73" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19.5" font-weight="400" text-anchor="middle" fill="#273E52">PDF 第 240 页</text>
+<rect x="9" y="362" width="240" height="86" rx="9" fill="#E2F4EF" stroke="#6CAFA1" stroke-width="1.6"/>
+<text x="129.0" y="397.94" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#006D66">铁心</text>
+<text x="129.0" y="427.73" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19.5" font-weight="400" text-anchor="middle" fill="#273E52">PDF 第 200 页</text>
+<rect x="751" y="13" width="240" height="86" rx="9" fill="#EAF2F9" stroke="#96B4CB" stroke-width="1.6"/>
+<text x="871.0" y="48.94" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#17334C">额定电流</text>
+<text x="871.0" y="78.73" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19.5" font-weight="400" text-anchor="middle" fill="#273E52">PDF 第 102 页</text>
+<rect x="751" y="188" width="240" height="86" rx="9" fill="#EAF2F9" stroke="#96B4CB" stroke-width="1.6"/>
+<text x="871.0" y="223.94" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#17334C">容量</text>
+<text x="871.0" y="253.73" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19.5" font-weight="400" text-anchor="middle" fill="#273E52">PDF 第 106 页</text>
+<rect x="751" y="362" width="240" height="86" rx="9" fill="#EAF2F9" stroke="#96B4CB" stroke-width="1.6"/>
+<text x="871.0" y="397.94" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#17334C">额定电压</text>
+<text x="871.0" y="427.73" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19.5" font-weight="400" text-anchor="middle" fill="#273E52">PDF 第 102 页</text>
+<polyline points="249,56 455,56 455,186" fill="none" stroke="#006D66" stroke-width="3.1" stroke-linejoin="round"/>
+<polygon points="455.00,186.00 449.25,175.47 460.75,175.47" fill="#006D66"/>
+<text x="345" y="40.90" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#006D66">应用于</text>
+<polyline points="375,231 251,231" fill="none" stroke="#006D66" stroke-width="3.1" stroke-linejoin="round"/>
+<polygon points="251.00,231.00 261.53,225.25 261.53,236.75" fill="#006D66"/>
+<text x="313" y="209.90" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#006D66">依据原理</text>
+<polyline points="455,277 455,405 251,405" fill="none" stroke="#006D66" stroke-width="3.1" stroke-linejoin="round"/>
+<polygon points="251.00,405.00 261.53,399.25 261.53,410.75" fill="#006D66"/>
+<text x="350" y="384.90" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#006D66">包含部件</text>
+<polyline points="545,187 545,56 749,56" fill="none" stroke="#557389" stroke-width="3.1" stroke-linejoin="round"/>
+<polygon points="749.00,56.00 738.47,61.75 738.47,50.25" fill="#557389"/>
+<text x="648" y="40.90" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#273E52">具有参数</text>
+<polyline points="625,231 749,231" fill="none" stroke="#557389" stroke-width="3.1" stroke-linejoin="round"/>
+<polygon points="749.00,231.00 738.47,236.75 738.47,225.25" fill="#557389"/>
+<text x="689" y="209.90" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#273E52">具有参数</text>
+<polyline points="545,277 545,405 749,405" fill="none" stroke="#557389" stroke-width="3.1" stroke-linejoin="round"/>
+<polygon points="749.00,405.00 738.47,410.75 738.47,399.25" fill="#557389"/>
+<text x="647" y="384.90" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#273E52">具有参数</text>
+</svg>

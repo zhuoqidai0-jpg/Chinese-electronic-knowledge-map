@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="336" viewBox="0 0 1000 336" role="img"><title>力导向布局的初始化与碰撞约束示意</title><rect width="100%" height="100%" fill="white"/>
+<text x="228" y="30.59" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#17334C">以展开节点为中心初始化</text>
+<text x="746" y="30.59" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#006D66">迭代连边、排斥与碰撞力</text>
+<polyline points="225,183 164.83087757179217,238.12020234196655" fill="none" stroke="#ABC1D1" stroke-width="2" stroke-linejoin="round"/>
+<rect x="145.83087757179217" y="219.12020234196655" width="38" height="38" rx="19" fill="#EAF2F9" stroke="#8CAFC4" stroke-width="1.6"/>
+<text x="164.83087757179217" y="243.99" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#17334C">1</text>
+<polyline points="225,183 232.7797671244126,94.34699094359077" fill="none" stroke="#ABC1D1" stroke-width="2" stroke-linejoin="round"/>
+<rect x="213.7797671244126" y="75.34699094359077" width="38" height="38" rx="19" fill="#EAF2F9" stroke="#8CAFC4" stroke-width="1.6"/>
+<text x="232.7797671244126" y="100.21" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#17334C">2</text>
+<polyline points="225,183 282.5998746289561,258.1273290780682" fill="none" stroke="#ABC1D1" stroke-width="2" stroke-linejoin="round"/>
+<rect x="263.5998746289561" y="239.12732907806821" width="38" height="38" rx="19" fill="#EAF2F9" stroke="#8CAFC4" stroke-width="1.6"/>
+<text x="282.5998746289561" y="263.99" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#17334C">3</text>
+<polyline points="225,183 127.07002010701136,165.67887018238017" fill="none" stroke="#ABC1D1" stroke-width="2" stroke-linejoin="round"/>
+<rect x="108.07002010701136" y="146.67887018238017" width="38" height="38" rx="19" fill="#EAF2F9" stroke="#8CAFC4" stroke-width="1.6"/>
+<text x="127.07002010701136" y="171.54" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#17334C">4</text>
+<polyline points="225,183 312.4659929250845,127.35931084250123" fill="none" stroke="#ABC1D1" stroke-width="2" stroke-linejoin="round"/>
+<rect x="293.4659929250845" y="108.35931084250123" width="38" height="38" rx="19" fill="#EAF2F9" stroke="#8CAFC4" stroke-width="1.6"/>
+<text x="312.4659929250845" y="133.22" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#17334C">5</text>
+<polyline points="225,183 197.10145605891876,286.7892153083557" fill="none" stroke="#ABC1D1" stroke-width="2" stroke-linejoin="round"/>
+<rect x="178.10145605891876" y="267.7892153083557" width="38" height="38" rx="19" fill="#EAF2F9" stroke="#8CAFC4" stroke-width="1.6"/>
+<text x="197.10145605891876" y="292.65" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#17334C">6</text>
+<polyline points="225,183 173.8478508410488,84.51509302695396" fill="none" stroke="#ABC1D1" stroke-width="2" stroke-linejoin="round"/>
+<rect x="154.8478508410488" y="65.51509302695396" width="38" height="38" rx="19" fill="#EAF2F9" stroke="#8CAFC4" stroke-width="1.6"/>
+<text x="173.8478508410488" y="90.38" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#17334C">7</text>
+<polyline points="225,183 332.30665785955114,222.1850770261457" fill="none" stroke="#ABC1D1" stroke-width="2" stroke-linejoin="round"/>
+<rect x="313.30665785955114" y="203.1850770261457" width="38" height="38" rx="19" fill="#EAF2F9" stroke="#8CAFC4" stroke-width="1.6"/>
+<text x="332.30665785955114" y="228.05" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="17" font-weight="700" text-anchor="middle" fill="#17334C">8</text>
+<rect x="189" y="147" width="72" height="72" rx="36" fill="#17334C" stroke="#17334C" stroke-width="1.6"/>
+<text x="225" y="189.90" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="white">中心</text>
+<polyline points="403,183 553,183" fill="none" stroke="#557389" stroke-width="2.6" stroke-linejoin="round"/>
+<polygon points="553.00,183.00 542.47,188.75 542.47,177.25" fill="#557389"/>
+<text x="478" y="157.90" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#526879">迭代更新</text>
+<polyline points="746,193 635,118" fill="none" stroke="#8EADBF" stroke-width="3" stroke-linejoin="round"/>
+<rect x="574" y="57" width="122" height="122" rx="61" fill="#E2F4EF" stroke="#6CAFA1" stroke-width="1.6"/>
+<text x="635" y="125.25" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#006D66">术语甲</text>
+<polyline points="746,193 903,121" fill="none" stroke="#8EADBF" stroke-width="3" stroke-linejoin="round"/>
+<rect x="842" y="60" width="122" height="122" rx="61" fill="#E2F4EF" stroke="#6CAFA1" stroke-width="1.6"/>
+<text x="903" y="128.25" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#006D66">术语乙</text>
+<polyline points="746,193 843,270" fill="none" stroke="#8EADBF" stroke-width="3" stroke-linejoin="round"/>
+<rect x="791" y="218" width="104" height="104" rx="52" fill="#E2F4EF" stroke="#6CAFA1" stroke-width="1.6"/>
+<text x="843" y="277.25" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#006D66">丙</text>
+<rect x="690" y="137" width="112" height="112" rx="56" fill="#17334C" stroke="#17334C" stroke-width="1.6"/>
+<text x="746" y="200.25" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="white">中心</text>
+</svg>

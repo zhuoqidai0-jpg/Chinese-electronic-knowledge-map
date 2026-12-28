@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="272" viewBox="0 0 1000 272" role="img"><title>词面计数去重前后的实测差异</title><rect width="100%" height="100%" fill="white"/>
+<text x="104" y="55.59" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#273E52">按窗口计数</text>
+<rect x="220" y="22" width="556.62607" height="54" rx="3" fill="#17334C" stroke="#17334C" stroke-width="1.6"/>
+<text x="853.62607" y="57.62" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="700" text-anchor="middle" fill="#17334C">467,753</text>
+<text x="104" y="148.59" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="22" font-weight="700" text-anchor="middle" fill="#273E52">按页内位置计数</text>
+<rect x="220" y="115" width="502.07052" height="54" rx="3" fill="#006D66" stroke="#006D66" stroke-width="1.6"/>
+<text x="799.07052" y="150.62" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="25" font-weight="700" text-anchor="middle" fill="#006D66">421,908</text>
+<polyline points="220,190 220,201" fill="none" stroke="#557389" stroke-width="2" stroke-linejoin="round"/>
+<text x="220" y="228.56" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400" text-anchor="middle" fill="#526879">0</text>
+<polyline points="339,190 339,201" fill="none" stroke="#557389" stroke-width="2" stroke-linejoin="round"/>
+<text x="339" y="228.56" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400" text-anchor="middle" fill="#526879">10</text>
+<polyline points="458,190 458,201" fill="none" stroke="#557389" stroke-width="2" stroke-linejoin="round"/>
+<text x="458" y="228.56" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400" text-anchor="middle" fill="#526879">20</text>
+<polyline points="577,190 577,201" fill="none" stroke="#557389" stroke-width="2" stroke-linejoin="round"/>
+<text x="577" y="228.56" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400" text-anchor="middle" fill="#526879">30</text>
+<polyline points="696,190 696,201" fill="none" stroke="#557389" stroke-width="2" stroke-linejoin="round"/>
+<text x="696" y="228.56" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400" text-anchor="middle" fill="#526879">40</text>
+<polyline points="815,190 815,201" fill="none" stroke="#557389" stroke-width="2" stroke-linejoin="round"/>
+<text x="815" y="228.56" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="400" text-anchor="middle" fill="#526879">50</text>
+<polyline points="220,190 815,190" fill="none" stroke="#557389" stroke-width="2" stroke-linejoin="round"/>
+<text x="910" y="227.56" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#526879">万次</text>
+</svg>

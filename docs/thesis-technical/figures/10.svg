@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="426" viewBox="0 0 1000 426" role="img"><title>原图复核与专家清单生成</title><rect width="100%" height="100%" fill="white"/>
+<rect x="245" y="5" width="510" height="76" rx="9" fill="#17334C" stroke="#17334C" stroke-width="1.6"/>
+<text x="500.0" y="35.94" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#FFFFFF">原页核查</text>
+<text x="500.0" y="65.73" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19.5" font-weight="400" text-anchor="middle" fill="#DFEDF6">每组最多 8 条，图高 1,650 像素</text>
+<polyline points="500,81 500,102" fill="none" stroke="#557389" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="128.75,102 871.25,102" fill="none" stroke="#557389" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="128.75,102 128.75,125" fill="none" stroke="#557389" stroke-width="2.6" stroke-linejoin="round"/>
+<polygon points="128.75,125.00 123.00,114.47 134.50,114.47" fill="#557389"/>
+<rect x="12.0" y="126" width="233.5" height="85" rx="9" fill="#E2F4EF" stroke="#6CAFA1" stroke-width="1.6"/>
+<text x="128.75" y="161.44" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#006D66">原图确认</text>
+<text x="128.75" y="191.23" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19.5" font-weight="400" text-anchor="middle" fill="#273E52">能由原页判定</text>
+<polyline points="376.25,102 376.25,125" fill="none" stroke="#557389" stroke-width="2.6" stroke-linejoin="round"/>
+<polygon points="376.25,125.00 370.50,114.47 382.00,114.47" fill="#557389"/>
+<rect x="259.5" y="126" width="233.5" height="85" rx="9" fill="#F4F6F8" stroke="#B7C5CF" stroke-width="1.6"/>
+<text x="376.25" y="161.44" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#273E52">无需采纳</text>
+<text x="376.25" y="191.23" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19.5" font-weight="400" text-anchor="middle" fill="#273E52">目录或无效碎片</text>
+<polyline points="623.75,102 623.75,125" fill="none" stroke="#557389" stroke-width="2.6" stroke-linejoin="round"/>
+<polygon points="623.75,125.00 618.00,114.47 629.50,114.47" fill="#557389"/>
+<rect x="507.0" y="126" width="233.5" height="85" rx="9" fill="#FFF2DE" stroke="#DAB37B" stroke-width="1.6"/>
+<text x="623.75" y="161.44" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#985018">补证</text>
+<text x="623.75" y="191.23" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19.5" font-weight="400" text-anchor="middle" fill="#273E52">相邻页再查一次</text>
+<polyline points="871.25,102 871.25,125" fill="none" stroke="#557389" stroke-width="2.6" stroke-linejoin="round"/>
+<polygon points="871.25,125.00 865.50,114.47 877.00,114.47" fill="#557389"/>
+<rect x="754.5" y="126" width="233.5" height="85" rx="9" fill="#EAF2F9" stroke="#96B4CB" stroke-width="1.6"/>
+<text x="871.25" y="161.44" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#17334C">专家复核</text>
+<text x="871.25" y="191.23" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19.5" font-weight="400" text-anchor="middle" fill="#273E52">仍有技术歧义</text>
+<polyline points="128.75,211 128.75,250" fill="none" stroke="#557389" stroke-width="2.6" stroke-linejoin="round"/>
+<polygon points="128.75,250.00 123.00,239.47 134.50,239.47" fill="#557389"/>
+<polyline points="376.25,211 376.25,250" fill="none" stroke="#557389" stroke-width="2.6" stroke-linejoin="round"/>
+<polygon points="376.25,250.00 370.50,239.47 382.00,239.47" fill="#557389"/>
+<polyline points="623.75,211 623.75,250" fill="none" stroke="#557389" stroke-width="2.6" stroke-linejoin="round"/>
+<polygon points="623.75,250.00 618.00,239.47 629.50,239.47" fill="#557389"/>
+<polyline points="871.25,211 871.25,250" fill="none" stroke="#557389" stroke-width="2.6" stroke-linejoin="round"/>
+<polygon points="871.25,250.00 865.50,239.47 877.00,239.47" fill="#557389"/>
+<rect x="12" y="252" width="481" height="74" rx="9" fill="#F4F6F8" stroke="#B7C5CF" stroke-width="1.6"/>
+<text x="252.5" y="281.94" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#273E52">保存依据与初核意见</text>
+<text x="252.5" y="311.73" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19.5" font-weight="400" text-anchor="middle" fill="#273E52">不进入待专家清单</text>
+<rect x="507" y="252" width="216" height="74" rx="9" fill="#FFF2DE" stroke="#DAB37B" stroke-width="1.6"/>
+<text x="615.0" y="281.94" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#985018">更新最终分类</text>
+<text x="615.0" y="311.73" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19.5" font-weight="400" text-anchor="middle" fill="#273E52">仍缺资料则内部留存</text>
+<rect x="754" y="252" width="233" height="74" rx="9" fill="#EAF2F9" stroke="#96B4CB" stroke-width="1.6"/>
+<text x="870.5" y="281.94" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#17334C">按键去重</text>
+<text x="870.5" y="311.73" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19.5" font-weight="400" text-anchor="middle" fill="#273E52">排除已解决条目</text>
+<polyline points="723,289 752,289" fill="none" stroke="#006D66" stroke-width="2.6" stroke-linejoin="round"/>
+<polygon points="752.00,289.00 741.47,294.75 741.47,283.25" fill="#006D66"/>
+<text x="453" y="388.38" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18.5" font-weight="700" text-anchor="middle" fill="#006D66">补证后若仍有技术歧义，同样先去重并排除已解决条目。</text>
+<polyline points="870,326 870,351" fill="none" stroke="#557389" stroke-width="2.6" stroke-linejoin="round"/>
+<polygon points="870.00,351.00 864.25,340.47 875.75,340.47" fill="#557389"/>
+<rect x="748" y="352" width="242" height="66" rx="9" fill="#17334C" stroke="#17334C" stroke-width="1.6"/>
+<text x="869.0" y="392.94" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#FFFFFF">未解决专家清单</text>
+</svg>

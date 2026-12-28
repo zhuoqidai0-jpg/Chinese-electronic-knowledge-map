@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="306" viewBox="0 0 1000 306" role="img"><title>变压器案例的在线回查链</title><rect width="100%" height="100%" fill="white"/>
+<rect x="10.0" y="7" width="297.3333333333333" height="84" rx="9" fill="#EAF2F9" stroke="#96B4CB" stroke-width="1.6"/>
+<text x="158.66666666666666" y="41.94" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#17334C">问题</text>
+<text x="158.66666666666666" y="71.73" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19.5" font-weight="400" text-anchor="middle" fill="#273E52">变压器的工作原理是什么？</text>
+<rect x="351.3333333333333" y="7" width="297.3333333333333" height="84" rx="9" fill="#E2F4EF" stroke="#6CAFA1" stroke-width="1.6"/>
+<text x="500.0" y="41.94" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#006D66">一跳关系</text>
+<text x="500.0" y="71.73" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19.5" font-weight="400" text-anchor="middle" fill="#273E52">变压器 → 依据原理 → 互感</text>
+<polyline points="307.3333333333333,49.0 349.3333333333333,49.0" fill="none" stroke="#557389" stroke-width="2.6" stroke-linejoin="round"/>
+<polygon points="349.33,49.00 338.80,54.75 338.80,43.25" fill="#557389"/>
+<rect x="692.6666666666666" y="7" width="297.3333333333333" height="84" rx="9" fill="#17334C" stroke="#17334C" stroke-width="1.6"/>
+<text x="841.3333333333333" y="41.94" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#FFFFFF">来源编号</text>
+<text x="841.3333333333333" y="71.73" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19.5" font-weight="400" text-anchor="middle" fill="#DFEDF6">3d26e6a3cf-240-12</text>
+<polyline points="648.6666666666666,49.0 690.6666666666666,49.0" fill="none" stroke="#557389" stroke-width="2.6" stroke-linejoin="round"/>
+<polygon points="690.67,49.00 680.14,54.75 680.14,43.25" fill="#557389"/>
+<polyline points="841,91 841,140 500,140 500,187" fill="none" stroke="#557389" stroke-width="2.6" stroke-linejoin="round"/>
+<polygon points="500.00,187.00 494.25,176.47 505.75,176.47" fill="#557389"/>
+<rect x="164" y="188" width="672" height="95" rx="9" fill="#E2F4EF" stroke="#6CAFA1" stroke-width="1.6"/>
+<text x="500.0" y="228.44" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#006D66">《电路与磁路》第三版  ·  PDF 第 240 页</text>
+<text x="500.0" y="258.23" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19.5" font-weight="400" text-anchor="middle" fill="#273E52">第 1 条返回证据。仍需核对语段是否支持回答的每个要点。</text>
+</svg>

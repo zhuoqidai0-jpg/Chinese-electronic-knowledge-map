@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="424" viewBox="0 0 1000 424" role="img"><title>从词典和两类教材形成可追溯语段</title><rect width="100%" height="100%" fill="white"/>
+<rect x="10.0" y="6" width="297.3333333333333" height="82" rx="9" fill="#EAF2F9" stroke="#96B4CB" stroke-width="1.6"/>
+<text x="158.66666666666666" y="39.94" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#17334C">词典上册</text>
+<text x="158.66666666666666" y="69.73" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19.5" font-weight="400" text-anchor="middle" fill="#273E52">607 页文本层</text>
+<rect x="351.3333333333333" y="6" width="297.3333333333333" height="82" rx="9" fill="#EAF2F9" stroke="#96B4CB" stroke-width="1.6"/>
+<text x="500.0" y="39.94" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#17334C">正文与索引</text>
+<text x="500.0" y="69.73" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19.5" font-weight="400" text-anchor="middle" fill="#273E52">按词头和印刷页核对</text>
+<polyline points="307.3333333333333,47.0 349.3333333333333,47.0" fill="none" stroke="#557389" stroke-width="2.6" stroke-linejoin="round"/>
+<polygon points="349.33,47.00 338.80,52.75 338.80,41.25" fill="#557389"/>
+<rect x="692.6666666666666" y="6" width="297.3333333333333" height="82" rx="9" fill="#E2F4EF" stroke="#6CAFA1" stroke-width="1.6"/>
+<text x="841.3333333333333" y="39.94" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#006D66">原词头</text>
+<text x="841.3333333333333" y="69.73" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19.5" font-weight="400" text-anchor="middle" fill="#273E52">异页同名保留</text>
+<polyline points="648.6666666666666,47.0 690.6666666666666,47.0" fill="none" stroke="#557389" stroke-width="2.6" stroke-linejoin="round"/>
+<polygon points="690.67,47.00 680.14,52.75 680.14,41.25" fill="#557389"/>
+<rect x="10.0" y="116" width="297.3333333333333" height="82" rx="9" fill="#EAF2F9" stroke="#96B4CB" stroke-width="1.6"/>
+<text x="158.66666666666666" y="149.94" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#17334C">基准教材</text>
+<text x="158.66666666666666" y="179.73" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19.5" font-weight="400" text-anchor="middle" fill="#273E52">244 页扫描件</text>
+<rect x="351.3333333333333" y="116" width="297.3333333333333" height="82" rx="9" fill="#EAF2F9" stroke="#96B4CB" stroke-width="1.6"/>
+<text x="500.0" y="149.94" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#17334C">定向 OCR</text>
+<text x="500.0" y="179.73" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19.5" font-weight="400" text-anchor="middle" fill="#273E52">旋转并清除页眉噪声</text>
+<polyline points="307.3333333333333,157.0 349.3333333333333,157.0" fill="none" stroke="#557389" stroke-width="2.6" stroke-linejoin="round"/>
+<polygon points="349.33,157.00 338.80,162.75 338.80,151.25" fill="#557389"/>
+<rect x="692.6666666666666" y="116" width="297.3333333333333" height="82" rx="9" fill="#E2F4EF" stroke="#6CAFA1" stroke-width="1.6"/>
+<text x="841.3333333333333" y="149.94" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#006D66">句级语段</text>
+<text x="841.3333333333333" y="179.73" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19.5" font-weight="400" text-anchor="middle" fill="#273E52">章节表与 PDF 页序</text>
+<polyline points="648.6666666666666,157.0 690.6666666666666,157.0" fill="none" stroke="#557389" stroke-width="2.6" stroke-linejoin="round"/>
+<polygon points="690.67,157.00 680.14,162.75 680.14,151.25" fill="#557389"/>
+<rect x="10.0" y="226" width="297.3333333333333" height="82" rx="9" fill="#EAF2F9" stroke="#96B4CB" stroke-width="1.6"/>
+<text x="158.66666666666666" y="259.94" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#17334C">追加教材</text>
+<text x="158.66666666666666" y="289.73" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19.5" font-weight="400" text-anchor="middle" fill="#273E52">26 本独立版本</text>
+<rect x="351.3333333333333" y="226" width="297.3333333333333" height="82" rx="9" fill="#EAF2F9" stroke="#96B4CB" stroke-width="1.6"/>
+<text x="500.0" y="259.94" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#17334C">逐页 OCR</text>
+<text x="500.0" y="289.73" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19.5" font-weight="400" text-anchor="middle" fill="#273E52">缓存清洗文本与页号</text>
+<polyline points="307.3333333333333,267.0 349.3333333333333,267.0" fill="none" stroke="#557389" stroke-width="2.6" stroke-linejoin="round"/>
+<polygon points="349.33,267.00 338.80,272.75 338.80,261.25" fill="#557389"/>
+<rect x="692.6666666666666" y="226" width="297.3333333333333" height="82" rx="9" fill="#E2F4EF" stroke="#6CAFA1" stroke-width="1.6"/>
+<text x="841.3333333333333" y="259.94" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#006D66">重叠窗口</text>
+<text x="841.3333333333333" y="289.73" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19.5" font-weight="400" text-anchor="middle" fill="#273E52">页内位置与版本</text>
+<polyline points="648.6666666666666,267.0 690.6666666666666,267.0" fill="none" stroke="#557389" stroke-width="2.6" stroke-linejoin="round"/>
+<polygon points="690.67,267.00 680.14,272.75 680.14,261.25" fill="#557389"/>
+<polyline points="992,47 998,47 998,315 500,315 500,336" fill="none" stroke="#557389" stroke-width="2" stroke-linejoin="round"/>
+<polygon points="500.00,336.00 494.25,325.47 505.75,325.47" fill="#557389"/>
+<polyline points="990,157 998,157" fill="none" stroke="#557389" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="990,267 998,267" fill="none" stroke="#557389" stroke-width="2.6" stroke-linejoin="round"/>
+<rect x="68" y="337" width="864" height="78" rx="9" fill="#17334C" stroke="#17334C" stroke-width="1.6"/>
+<text x="500.0" y="368.94" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#FFFFFF">定位名称与别名并保留来源</text>
+<text x="500.0" y="398.73" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19.5" font-weight="400" text-anchor="middle" fill="#DFEDF6">同一词可以出现在多本书中，专业关系仍需独立证据</text>
+</svg>
