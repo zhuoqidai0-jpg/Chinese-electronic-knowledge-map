@@ -81,6 +81,21 @@ def run(root):
         complete(root, root/"results"/read(pending))
         pending.unlink()
     log(MODEL, server("status",books=books))
+    def screen_one(path):
+        from triage import screen, report
+        try:
+            screen(root,path,write)
+            log("screened",path.name,"expert total",report(root))
+        except Exception as exc:
+            log("screening deferred",path.name,type(exc).__name__,str(exc)[-200:])
+            with (root/"deferred.log").open("a",encoding="utf8") as f:
+                print(path.name,type(exc).__name__,file=f)
+    if os.getenv("ELECTRO_PDFS"):
+        for path in sorted((root/"review").glob("*.json"),key=lambda p:p.stat().st_mtime):
+            if (root/"PAUSE").exists():
+                return
+            if not (root/"screened"/path.name).exists():
+                screen_one(path)
     for book in books:
         while not (root/"PAUSE").exists():
             lease = server("claim",book=book)
@@ -95,7 +110,10 @@ def run(root):
             try:
                 results = extract(group)
             except Exception as exc:
-                server("finish", token=lease["token"], error=type(exc).__name__)
+                receipt = server("finish", token=lease["token"], error=type(exc).__name__)
+                if receipt.get("expired") and isinstance(exc,subprocess.TimeoutExpired):
+                    log("expired during timeout; resuming from queue")
+                    continue
                 raise
             path = root/"results"/(lease["token"]+".json")
             write(path, dict(lease=lease,results=results))
@@ -103,6 +121,9 @@ def run(root):
             complete(root, path)
             pending.unlink()
             write(root/"status.json",dict(book=book,updated=time.time(),jobs=server("status",books=books)))
+            review = root/"review"/path.name
+            if os.getenv("ELECTRO_PDFS") and review.exists():
+                screen_one(review)
         if (root/"PAUSE").exists():
             log("paused")
             return

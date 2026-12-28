@@ -37,6 +37,10 @@ def dispatch(db, action, args):
             return json.loads(old[0])
         leased = [r[0] for r in db.execute("select id from jobs where token=?", (token,))]
         if not leased:
+            if args.get("error"):
+                # A sleeping client may wake after its jobs have been reclaimed.
+                # Never touch a newer lease or acknowledge unsaved model output.
+                return dict(expired=True)
             raise ValueError("expired lease")
         if args.get("error"):
             # Transport/model outages are not evidence failures. Do not burn an attempt.
