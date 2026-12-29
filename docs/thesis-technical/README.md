@@ -2,6 +2,8 @@
 
 **电气工程专业中文问答的知识图谱构建与证据复核研究**
 
+模型调用、实体合并、图注裁切、语言教学和器件过滤的代码依据见[五项实现核验记录](implementation-notes.md)。
+
 本稿基于 [feat/expert-review-export 的指定提交](https://github.com/zhuoqidai0-jpg/Chinese-electronic-knowledge-map/tree/9543037d2ac3edc994c71e9f8a0d1d5f86cbfd3b)。[词频复算脚本](window_audit.py) 仅使用已有授权导出。
 
 研究目标是让学习者在获得专业回答后，能够沿着引用找到教材原页，判断结论在什么条件下成立。论文以“变压器的工作原理是什么”为贯穿案例，研究语料加工、争议处理和证据排序怎样共同影响回答质量。
