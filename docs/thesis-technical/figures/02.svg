@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="496" viewBox="0 0 1000 496" role="img"><title>电语智图开发架构与数据边界</title><rect width="100%" height="100%" fill="white"/>
+<rect x="8" y="8" width="163" height="88" rx="9" fill="#17334C" stroke="#17334C" stroke-width="1.6"/>
+<text x="89.5" y="44.94" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#FFFFFF">交互层</text>
+<text x="89.5" y="74.73" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19.5" font-weight="400" text-anchor="middle" fill="#DFEDF6">Vue 3</text>
+<rect x="188" y="8" width="258" height="88" rx="9" fill="#EAF2F9" stroke="#96B4CB" stroke-width="1.6"/>
+<text x="317.0" y="44.94" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#17334C">图谱浏览</text>
+<text x="317.0" y="74.73" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19.5" font-weight="400" text-anchor="middle" fill="#273E52">Cytoscape.js</text>
+<rect x="459" y="8" width="258" height="88" rx="9" fill="#EAF2F9" stroke="#96B4CB" stroke-width="1.6"/>
+<text x="588.0" y="44.94" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#17334C">双语问答</text>
+<text x="588.0" y="74.73" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19.5" font-weight="400" text-anchor="middle" fill="#273E52">提问与上文</text>
+<rect x="730" y="8" width="258" height="88" rx="9" fill="#EAF2F9" stroke="#96B4CB" stroke-width="1.6"/>
+<text x="859.0" y="44.94" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#17334C">来源核对</text>
+<text x="859.0" y="74.73" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19.5" font-weight="400" text-anchor="middle" fill="#273E52">语段与图注</text>
+<polyline points="317,96 317,138" fill="none" stroke="#557389" stroke-width="2.6" stroke-linejoin="round"/>
+<polygon points="317.00,138.00 311.25,127.47 322.75,127.47" fill="#557389"/>
+<polyline points="588,96 588,138" fill="none" stroke="#557389" stroke-width="2.6" stroke-linejoin="round"/>
+<polygon points="588.00,138.00 582.25,127.47 593.75,127.47" fill="#557389"/>
+<polyline points="859,96 859,138" fill="none" stroke="#557389" stroke-width="2.6" stroke-linejoin="round"/>
+<polygon points="859.00,138.00 853.25,127.47 864.75,127.47" fill="#557389"/>
+<rect x="8" y="140" width="163" height="88" rx="9" fill="#17334C" stroke="#17334C" stroke-width="1.6"/>
+<text x="89.5" y="176.94" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#FFFFFF">服务层</text>
+<text x="89.5" y="206.73" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19.5" font-weight="400" text-anchor="middle" fill="#DFEDF6">FastAPI</text>
+<rect x="188" y="140" width="258" height="88" rx="9" fill="#EAF2F9" stroke="#96B4CB" stroke-width="1.6"/>
+<text x="317.0" y="176.94" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#17334C">邻域与检索</text>
+<text x="317.0" y="206.73" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19.5" font-weight="400" text-anchor="middle" fill="#273E52">graph / retrieve</text>
+<rect x="459" y="140" width="258" height="88" rx="9" fill="#EAF2F9" stroke="#96B4CB" stroke-width="1.6"/>
+<text x="588.0" y="176.94" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#17334C">生成与澄清</text>
+<text x="588.0" y="206.73" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19.5" font-weight="400" text-anchor="middle" fill="#273E52">ask / 模型网关</text>
+<rect x="730" y="140" width="258" height="88" rx="9" fill="#EAF2F9" stroke="#96B4CB" stroke-width="1.6"/>
+<text x="859.0" y="176.94" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#17334C">管理接口</text>
+<text x="859.0" y="206.73" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19.5" font-weight="400" text-anchor="middle" fill="#273E52">审核 / 预览 / 合并</text>
+<polyline points="317,228 317,270" fill="none" stroke="#557389" stroke-width="2.6" stroke-linejoin="round"/>
+<polygon points="317.00,270.00 311.25,259.47 322.75,259.47" fill="#557389"/>
+<polyline points="588,228 588,270" fill="none" stroke="#557389" stroke-width="2.6" stroke-linejoin="round"/>
+<polygon points="588.00,270.00 582.25,259.47 593.75,259.47" fill="#557389"/>
+<polyline points="859,228 859,270" fill="none" stroke="#557389" stroke-width="2.6" stroke-linejoin="round"/>
+<polygon points="859.00,270.00 853.25,259.47 864.75,259.47" fill="#557389"/>
+<rect x="8" y="272" width="163" height="88" rx="9" fill="#17334C" stroke="#17334C" stroke-width="1.6"/>
+<text x="89.5" y="308.94" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#FFFFFF">数据层</text>
+<text x="89.5" y="338.73" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19.5" font-weight="400" text-anchor="middle" fill="#DFEDF6">在线读取</text>
+<rect x="188" y="272" width="258" height="88" rx="9" fill="#E2F4EF" stroke="#6CAFA1" stroke-width="1.6"/>
+<text x="317.0" y="308.94" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#006D66">业务库</text>
+<text x="317.0" y="338.73" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19.5" font-weight="400" text-anchor="middle" fill="#273E52">SQLite / 可选 PG</text>
+<rect x="459" y="272" width="258" height="88" rx="9" fill="#E2F4EF" stroke="#6CAFA1" stroke-width="1.6"/>
+<text x="588.0" y="308.94" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#006D66">检索索引</text>
+<text x="588.0" y="338.73" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19.5" font-weight="400" text-anchor="middle" fill="#273E52">Milvus / 可选 Neo4j</text>
+<rect x="730" y="272" width="258" height="88" rx="9" fill="#E2F4EF" stroke="#6CAFA1" stroke-width="1.6"/>
+<text x="859.0" y="308.94" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#006D66">审核队列</text>
+<text x="859.0" y="338.73" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19.5" font-weight="400" text-anchor="middle" fill="#273E52">processing.sqlite</text>
+<polyline points="317,404 317,361" fill="none" stroke="#557389" stroke-width="2.6" stroke-linejoin="round"/>
+<polygon points="317.00,361.00 322.75,371.53 311.25,371.53" fill="#557389"/>
+<polyline points="588,404 588,361" fill="none" stroke="#557389" stroke-width="2.6" stroke-linejoin="round"/>
+<polygon points="588.00,361.00 593.75,371.53 582.25,371.53" fill="#557389"/>
+<polyline points="859,404 859,361" fill="none" stroke="#557389" stroke-width="2.6" stroke-linejoin="round"/>
+<polygon points="859.00,361.00 864.75,371.53 853.25,371.53" fill="#557389"/>
+<rect x="8" y="404" width="163" height="88" rx="9" fill="#17334C" stroke="#17334C" stroke-width="1.6"/>
+<text x="89.5" y="440.94" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#FFFFFF">离线层</text>
+<text x="89.5" y="470.73" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19.5" font-weight="400" text-anchor="middle" fill="#DFEDF6">工作进程</text>
+<rect x="188" y="404" width="258" height="88" rx="9" fill="#F4F6F8" stroke="#B7C5CF" stroke-width="1.6"/>
+<text x="317.0" y="440.94" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#273E52">词典及教材</text>
+<text x="317.0" y="470.73" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19.5" font-weight="400" text-anchor="middle" fill="#273E52">OCR / 切分 / 定位</text>
+<rect x="459" y="404" width="258" height="88" rx="9" fill="#F4F6F8" stroke="#B7C5CF" stroke-width="1.6"/>
+<text x="588.0" y="440.94" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#273E52">图谱与向量</text>
+<text x="588.0" y="470.73" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19.5" font-weight="400" text-anchor="middle" fill="#273E52">对齐 / 合并 / BGE</text>
+<rect x="730" y="404" width="258" height="88" rx="9" fill="#F4F6F8" stroke="#B7C5CF" stroke-width="1.6"/>
+<text x="859.0" y="440.94" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#273E52">Astra 与复核</text>
+<text x="859.0" y="470.73" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19.5" font-weight="400" text-anchor="middle" fill="#273E52">抽取 / 初核 / 发布</text>
+</svg>

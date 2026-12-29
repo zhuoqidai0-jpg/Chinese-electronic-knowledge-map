@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="485" viewBox="0 0 1000 485" role="img"><title>候选审核与疑点初核的两个处理路径</title><rect width="100%" height="100%" fill="white"/>
+<rect x="237" y="5" width="526" height="70" rx="9" fill="#17334C" stroke="#17334C" stroke-width="1.6"/>
+<text x="500.0" y="32.94" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#FFFFFF">Astra 已提交的有效候选</text>
+<text x="500.0" y="62.73" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19.5" font-weight="400" text-anchor="middle" fill="#DFEDF6">定义、译名、关系、疑点</text>
+<polyline points="500,75 500,96" fill="none" stroke="#557389" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="252.5,96 747.5,96" fill="none" stroke="#557389" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="252.5,96 252.5,119" fill="none" stroke="#557389" stroke-width="2.6" stroke-linejoin="round"/>
+<polygon points="252.50,119.00 246.75,108.47 258.25,108.47" fill="#557389"/>
+<rect x="12.0" y="120" width="481.0" height="76" rx="9" fill="#EAF2F9" stroke="#96B4CB" stroke-width="1.6"/>
+<text x="252.5" y="150.94" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#17334C">候选库 items</text>
+<text x="252.5" y="180.73" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19.5" font-weight="400" text-anchor="middle" fill="#273E52">全部有效候选</text>
+<polyline points="747.5,96 747.5,119" fill="none" stroke="#557389" stroke-width="2.6" stroke-linejoin="round"/>
+<polygon points="747.50,119.00 741.75,108.47 753.25,108.47" fill="#557389"/>
+<rect x="507.0" y="120" width="481.0" height="76" rx="9" fill="#E2F4EF" stroke="#6CAFA1" stroke-width="1.6"/>
+<text x="747.5" y="150.94" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#006D66">私有疑点清单 review</text>
+<text x="747.5" y="180.73" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19.5" font-weight="400" text-anchor="middle" fill="#273E52">仅含可校验的疑点条目</text>
+<polyline points="252,196 252,232" fill="none" stroke="#557389" stroke-width="2.6" stroke-linejoin="round"/>
+<polygon points="252.00,232.00 246.25,221.47 257.75,221.47" fill="#557389"/>
+<polyline points="252,324 252,369" fill="none" stroke="#557389" stroke-width="2.6" stroke-linejoin="round"/>
+<polygon points="252.00,369.00 246.25,358.47 257.75,358.47" fill="#557389"/>
+<polyline points="748,196 748,232" fill="none" stroke="#557389" stroke-width="2.6" stroke-linejoin="round"/>
+<polygon points="748.00,232.00 742.25,221.47 753.75,221.47" fill="#557389"/>
+<polyline points="748,324 748,369" fill="none" stroke="#557389" stroke-width="2.6" stroke-linejoin="round"/>
+<polygon points="748.00,369.00 742.25,358.47 753.75,358.47" fill="#557389"/>
+<rect x="12" y="233" width="481" height="91" rx="9" fill="#EAF2F9" stroke="#96B4CB" stroke-width="1.6"/>
+<text x="252.5" y="271.44" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#17334C">人工状态优先</text>
+<text x="252.5" y="301.23" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19.5" font-weight="400" text-anchor="middle" fill="#273E52">未决时可显示机器复核意见</text>
+<rect x="507" y="233" width="481" height="91" rx="9" fill="#E2F4EF" stroke="#6CAFA1" stroke-width="1.6"/>
+<text x="747.5" y="271.44" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#006D66">核对原页与必要的相邻页</text>
+<text x="747.5" y="301.23" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19.5" font-weight="400" text-anchor="middle" fill="#273E52">保留依据、初核意见与待答问题</text>
+<rect x="12" y="370" width="481" height="86" rx="9" fill="#17334C" stroke="#17334C" stroke-width="1.6"/>
+<text x="252.5" y="405.94" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#FFFFFF">终稿与来源检查</text>
+<text x="252.5" y="435.73" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19.5" font-weight="400" text-anchor="middle" fill="#DFEDF6">通过批次预览后显式发布</text>
+<rect x="507" y="370" width="481" height="86" rx="9" fill="#FFF2DE" stroke="#DAB37B" stroke-width="1.6"/>
+<text x="747.5" y="405.94" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#985018">输出剩余专业争议</text>
+<text x="747.5" y="435.73" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19.5" font-weight="400" text-anchor="middle" fill="#273E52">独立交专家处理，不自动回写</text>
+</svg>

@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="363" viewBox="0 0 1000 363" role="img"><title>任务领取和逐段提交状态机</title><rect width="100%" height="100%" fill="white"/>
+<rect x="10.0" y="10" width="297.3333333333333" height="81" rx="9" fill="#F4F6F8" stroke="#B7C5CF" stroke-width="1.6"/>
+<text x="158.66666666666666" y="43.44" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#273E52">等待领取</text>
+<text x="158.66666666666666" y="73.23" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19.5" font-weight="400" text-anchor="middle" fill="#273E52">queued</text>
+<rect x="351.3333333333333" y="10" width="297.3333333333333" height="81" rx="9" fill="#EAF2F9" stroke="#96B4CB" stroke-width="1.6"/>
+<text x="500.0" y="43.44" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#17334C">持有租约</text>
+<text x="500.0" y="73.23" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19.5" font-weight="400" text-anchor="middle" fill="#273E52">running · 900 秒</text>
+<polyline points="307.3333333333333,50.5 349.3333333333333,50.5" fill="none" stroke="#557389" stroke-width="2.6" stroke-linejoin="round"/>
+<polygon points="349.33,50.50 338.80,56.25 338.80,44.75" fill="#557389"/>
+<rect x="692.6666666666666" y="10" width="297.3333333333333" height="81" rx="9" fill="#E2F4EF" stroke="#6CAFA1" stroke-width="1.6"/>
+<text x="841.3333333333333" y="43.44" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#006D66">整段校验通过</text>
+<text x="841.3333333333333" y="73.23" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19.5" font-weight="400" text-anchor="middle" fill="#273E52">done</text>
+<polyline points="648.6666666666666,50.5 690.6666666666666,50.5" fill="none" stroke="#557389" stroke-width="2.6" stroke-linejoin="round"/>
+<polygon points="690.67,50.50 680.14,56.25 680.14,44.75" fill="#557389"/>
+<polyline points="500,91 500,142" fill="none" stroke="#557389" stroke-width="2.6" stroke-linejoin="round"/>
+<polygon points="500.00,142.00 494.25,131.47 505.75,131.47" fill="#557389"/>
+<rect x="341" y="143" width="318" height="83" rx="9" fill="#FFF2DE" stroke="#DAB37B" stroke-width="1.6"/>
+<text x="500.0" y="177.44" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#985018">超时或校验失败</text>
+<text x="500.0" y="207.23" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19.5" font-weight="400" text-anchor="middle" fill="#273E52">按本任务累计尝试次数</text>
+<polyline points="341,185 158,185 158,93" fill="none" stroke="#557389" stroke-width="2.6" stroke-linejoin="round"/>
+<polygon points="158.00,93.00 163.75,103.53 152.25,103.53" fill="#557389"/>
+<text x="248" y="170.56" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#526879">不足 3 次</text>
+<polyline points="659,185 837,185 837,251" fill="none" stroke="#557389" stroke-width="2.6" stroke-linejoin="round"/>
+<polygon points="837.00,251.00 831.25,240.47 842.75,240.47" fill="#557389"/>
+<text x="752" y="170.56" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#526879">达到 3 次</text>
+<rect x="691" y="252" width="298" height="90" rx="9" fill="#FFF2DE" stroke="#DAB37B" stroke-width="1.6"/>
+<text x="840.0" y="289.94" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#985018">失败待处理</text>
+<text x="840.0" y="319.73" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19.5" font-weight="400" text-anchor="middle" fill="#273E52">failed</text>
+<polyline points="691,298 49,298 49,93" fill="none" stroke="#006D66" stroke-width="2.6" stroke-linejoin="round"/>
+<polygon points="49.00,93.00 54.75,103.53 43.25,103.53" fill="#006D66"/>
+<text x="359" y="278.90" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="20" font-weight="700" text-anchor="middle" fill="#006D66">修复原因后执行 retry 并重置尝试次数</text>
+</svg>

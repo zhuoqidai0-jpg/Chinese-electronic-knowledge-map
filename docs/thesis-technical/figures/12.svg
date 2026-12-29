@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="398" viewBox="0 0 1000 398" role="img"><title>查询消歧和各路径的召回预算</title><rect width="100%" height="100%" fill="white"/>
+<rect x="190" y="6" width="620" height="74" rx="9" fill="#17334C" stroke="#17334C" stroke-width="1.6"/>
+<text x="500.0" y="35.94" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#FFFFFF">问题清洗与实体选择</text>
+<text x="500.0" y="65.73" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19.5" font-weight="400" text-anchor="middle" fill="#DFEDF6">同位置长词优先，最多 4 个概念</text>
+<polyline points="500,80 500,101" fill="none" stroke="#557389" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="128.75,101 871.25,101" fill="none" stroke="#557389" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="128.75,101 128.75,124" fill="none" stroke="#557389" stroke-width="2.6" stroke-linejoin="round"/>
+<polygon points="128.75,124.00 123.00,113.47 134.50,113.47" fill="#557389"/>
+<rect x="12.0" y="125" width="233.5" height="83" rx="9" fill="#EAF2F9" stroke="#96B4CB" stroke-width="1.6"/>
+<text x="128.75" y="159.44" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#17334C">概念与关系</text>
+<text x="128.75" y="189.23" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19.5" font-weight="400" text-anchor="middle" fill="#273E52">一跳邻域和原文</text>
+<polyline points="376.25,101 376.25,124" fill="none" stroke="#557389" stroke-width="2.6" stroke-linejoin="round"/>
+<polygon points="376.25,124.00 370.50,113.47 382.00,113.47" fill="#557389"/>
+<rect x="259.5" y="125" width="233.5" height="83" rx="9" fill="#E2F4EF" stroke="#6CAFA1" stroke-width="1.6"/>
+<text x="376.25" y="159.44" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#006D66">复核语句</text>
+<text x="376.25" y="189.23" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19.5" font-weight="400" text-anchor="middle" fill="#273E52">精确或二元组命中</text>
+<polyline points="623.75,101 623.75,124" fill="none" stroke="#557389" stroke-width="2.6" stroke-linejoin="round"/>
+<polygon points="623.75,124.00 618.00,113.47 629.50,113.47" fill="#557389"/>
+<rect x="507.0" y="125" width="233.5" height="83" rx="9" fill="#EAF2F9" stroke="#96B4CB" stroke-width="1.6"/>
+<text x="623.75" y="159.44" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#17334C">向量语段</text>
+<text x="623.75" y="189.23" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19.5" font-weight="400" text-anchor="middle" fill="#273E52">取前 18 条再过滤</text>
+<polyline points="871.25,101 871.25,124" fill="none" stroke="#557389" stroke-width="2.6" stroke-linejoin="round"/>
+<polygon points="871.25,124.00 865.50,113.47 877.00,113.47" fill="#557389"/>
+<rect x="754.5" y="125" width="233.5" height="83" rx="9" fill="#F4F6F8" stroke="#B7C5CF" stroke-width="1.6"/>
+<text x="871.25" y="159.44" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#273E52">无实体回退</text>
+<text x="871.25" y="189.23" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19.5" font-weight="400" text-anchor="middle" fill="#273E52">扫描原文整串命中</text>
+<polyline points="128.75,208 128.75,247" fill="none" stroke="#557389" stroke-width="2.6" stroke-linejoin="round"/>
+<polygon points="128.75,247.00 123.00,236.47 134.50,236.47" fill="#557389"/>
+<rect x="12.75" y="248" width="232" height="82" rx="9" fill="#F4F6F8" stroke="#B7C5CF" stroke-width="1.6"/>
+<text x="128.75" y="281.94" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#273E52">每概念 2 段</text>
+<text x="128.75" y="311.73" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19.5" font-weight="400" text-anchor="middle" fill="#273E52">另加关系的首条出处</text>
+<polyline points="376.25,208 376.25,247" fill="none" stroke="#557389" stroke-width="2.6" stroke-linejoin="round"/>
+<polygon points="376.25,247.00 370.50,236.47 382.00,236.47" fill="#557389"/>
+<rect x="260.25" y="248" width="232" height="82" rx="9" fill="#F4F6F8" stroke="#B7C5CF" stroke-width="1.6"/>
+<text x="376.25" y="281.94" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#273E52">最多 3 条</text>
+<text x="376.25" y="311.73" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19.5" font-weight="400" text-anchor="middle" fill="#273E52">仅非追问</text>
+<polyline points="623.75,208 623.75,247" fill="none" stroke="#557389" stroke-width="2.6" stroke-linejoin="round"/>
+<polygon points="623.75,247.00 618.00,236.47 629.50,236.47" fill="#557389"/>
+<rect x="507.75" y="248" width="232" height="82" rx="9" fill="#F4F6F8" stroke="#B7C5CF" stroke-width="1.6"/>
+<text x="623.75" y="281.94" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#273E52">最多 3 段</text>
+<text x="623.75" y="311.73" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19.5" font-weight="400" text-anchor="middle" fill="#273E52">已配置且非追问</text>
+<polyline points="871.25,208 871.25,247" fill="none" stroke="#557389" stroke-width="2.6" stroke-linejoin="round"/>
+<polygon points="871.25,247.00 865.50,236.47 877.00,236.47" fill="#557389"/>
+<rect x="755.25" y="248" width="232" height="82" rx="9" fill="#F4F6F8" stroke="#B7C5CF" stroke-width="1.6"/>
+<text x="871.25" y="281.94" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#273E52">最多 8 段</text>
+<text x="871.25" y="311.73" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19.5" font-weight="400" text-anchor="middle" fill="#273E52">长度至少 2 字符</text>
+<text x="500" y="376.25" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="21" font-weight="700" text-anchor="middle" fill="#273E52">来源编号合并后，再处理图注、校注与同文重复，最终最多保留 10 段。</text>
+</svg>

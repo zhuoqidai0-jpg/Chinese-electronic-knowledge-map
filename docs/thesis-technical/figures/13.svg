@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="388" viewBox="0 0 1000 388" role="img"><title>检索证据融合与回答路径</title><rect width="100%" height="100%" fill="white"/>
+<rect x="10.0" y="6" width="297.3333333333333" height="80" rx="9" fill="#EAF2F9" stroke="#96B4CB" stroke-width="1.6"/>
+<text x="158.66666666666666" y="38.94" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#17334C">事实所引出处</text>
+<text x="158.66666666666666" y="68.73" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19.5" font-weight="400" text-anchor="middle" fill="#273E52">复核语句与图谱事实</text>
+<rect x="351.3333333333333" y="6" width="297.3333333333333" height="80" rx="9" fill="#EAF2F9" stroke="#96B4CB" stroke-width="1.6"/>
+<text x="500.0" y="38.94" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#17334C">追加向量结果</text>
+<text x="500.0" y="68.73" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19.5" font-weight="400" text-anchor="middle" fill="#273E52">至多 3 个来源</text>
+<polyline points="307.3333333333333,46.0 349.3333333333333,46.0" fill="none" stroke="#557389" stroke-width="2.6" stroke-linejoin="round"/>
+<polygon points="349.33,46.00 338.80,51.75 338.80,40.25" fill="#557389"/>
+<rect x="692.6666666666666" y="6" width="297.3333333333333" height="80" rx="9" fill="#EAF2F9" stroke="#96B4CB" stroke-width="1.6"/>
+<text x="841.3333333333333" y="38.94" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#17334C">其余原文</text>
+<text x="841.3333333333333" y="68.73" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19.5" font-weight="400" text-anchor="middle" fill="#273E52">按来源编号保序去重</text>
+<polyline points="648.6666666666666,46.0 690.6666666666666,46.0" fill="none" stroke="#557389" stroke-width="2.6" stroke-linejoin="round"/>
+<polygon points="690.67,46.00 680.14,51.75 680.14,40.25" fill="#557389"/>
+<polyline points="842,86 842,107 500,107 500,131" fill="none" stroke="#557389" stroke-width="2.6" stroke-linejoin="round"/>
+<polygon points="500.00,131.00 494.25,120.47 505.75,120.47" fill="#557389"/>
+<rect x="108" y="132" width="784" height="76" rx="9" fill="#17334C" stroke="#17334C" stroke-width="1.6"/>
+<text x="500.0" y="162.94" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#FFFFFF">补入图注并按显示文本去重</text>
+<text x="500.0" y="192.73" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19.5" font-weight="400" text-anchor="middle" fill="#DFEDF6">应用特定器件过滤和校注，取前 10 段</text>
+<polyline points="500,208 500,229" fill="none" stroke="#557389" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="170.0,229 830.0,229" fill="none" stroke="#557389" stroke-width="2.6" stroke-linejoin="round"/>
+<polyline points="170.0,229 170.0,252" fill="none" stroke="#557389" stroke-width="2.6" stroke-linejoin="round"/>
+<polygon points="170.00,252.00 164.25,241.47 175.75,241.47" fill="#557389"/>
+<rect x="12.0" y="253" width="316.0" height="91" rx="9" fill="#E2F4EF" stroke="#6CAFA1" stroke-width="1.6"/>
+<text x="170.0" y="291.44" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#006D66">直接返回</text>
+<text x="170.0" y="321.23" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19.5" font-weight="400" text-anchor="middle" fill="#273E52">满足指定图注或定义规则</text>
+<polyline points="500.0,229 500.0,252" fill="none" stroke="#557389" stroke-width="2.6" stroke-linejoin="round"/>
+<polygon points="500.00,252.00 494.25,241.47 505.75,241.47" fill="#557389"/>
+<rect x="342.0" y="253" width="316.0" height="91" rx="9" fill="#F4F6F8" stroke="#B7C5CF" stroke-width="1.6"/>
+<text x="500.0" y="291.44" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#273E52">离线或需澄清</text>
+<text x="500.0" y="321.23" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19.5" font-weight="400" text-anchor="middle" fill="#273E52">保留检索状态和可用材料</text>
+<polyline points="830.0,229 830.0,252" fill="none" stroke="#557389" stroke-width="2.6" stroke-linejoin="round"/>
+<polygon points="830.00,252.00 824.25,241.47 835.75,241.47" fill="#557389"/>
+<rect x="672.0" y="253" width="316.0" height="91" rx="9" fill="#EAF2F9" stroke="#96B4CB" stroke-width="1.6"/>
+<text x="830.0" y="291.44" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#17334C">调用问答模型</text>
+<text x="830.0" y="321.23" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19.5" font-weight="400" text-anchor="middle" fill="#273E52">限定引用编号与回答语种</text>
+</svg>

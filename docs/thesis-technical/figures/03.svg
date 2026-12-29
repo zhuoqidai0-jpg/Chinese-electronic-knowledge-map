@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="354" viewBox="0 0 1000 354" role="img"><title>关系与复核语句共享证据的逻辑模型</title><rect width="100%" height="100%" fill="white"/>
+<rect x="9" y="14" width="228" height="85" rx="9" fill="#F4F6F8" stroke="#B7C5CF" stroke-width="1.6"/>
+<text x="123.0" y="49.44" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#273E52">词汇节点</text>
+<text x="123.0" y="79.23" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19.5" font-weight="400" text-anchor="middle" fill="#273E52">中文名与读音</text>
+<rect x="374" y="14" width="237" height="85" rx="9" fill="#EAF2F9" stroke="#96B4CB" stroke-width="1.6"/>
+<text x="492.5" y="49.44" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#17334C">概念 A</text>
+<text x="492.5" y="79.23" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19.5" font-weight="400" text-anchor="middle" fill="#273E52">变压器</text>
+<rect x="761" y="14" width="230" height="85" rx="9" fill="#EAF2F9" stroke="#96B4CB" stroke-width="1.6"/>
+<text x="876.0" y="49.44" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#17334C">概念 B</text>
+<text x="876.0" y="79.23" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19.5" font-weight="400" text-anchor="middle" fill="#273E52">互感</text>
+<polyline points="237,57 371,57" fill="none" stroke="#557389" stroke-width="2.6" stroke-linejoin="round"/>
+<polygon points="371.00,57.00 360.47,62.75 360.47,51.25" fill="#557389"/>
+<text x="303" y="41.55" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#526879">指称</text>
+<polyline points="611,57 758,57" fill="none" stroke="#557389" stroke-width="2.6" stroke-linejoin="round"/>
+<polygon points="758.00,57.00 747.47,62.75 747.47,51.25" fill="#557389"/>
+<text x="685" y="40.55" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#006D66">依据原理</text>
+<rect x="12" y="245" width="286" height="92" rx="9" fill="#E2F4EF" stroke="#6CAFA1" stroke-width="1.6"/>
+<text x="155.0" y="283.94" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#006D66">已发布语句</text>
+<text x="155.0" y="313.73" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19.5" font-weight="400" text-anchor="middle" fill="#273E52">终稿 / 复核类型 / 批次</text>
+<rect x="365" y="245" width="255" height="92" rx="9" fill="#17334C" stroke="#17334C" stroke-width="1.6"/>
+<text x="492.5" y="283.94" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#FFFFFF">原始语段</text>
+<text x="492.5" y="313.73" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19.5" font-weight="400" text-anchor="middle" fill="#DFEDF6">书名 / 页序 / 位置</text>
+<rect x="735" y="245" width="255" height="92" rx="9" fill="#F4F6F8" stroke="#B7C5CF" stroke-width="1.6"/>
+<text x="862.5" y="283.94" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="23" font-weight="700" text-anchor="middle" fill="#273E52">PDF 原页</text>
+<text x="862.5" y="313.73" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19.5" font-weight="400" text-anchor="middle" fill="#273E52">按版本与页序核对</text>
+<polyline points="684,58 684,172 492,172 492,243" fill="none" stroke="#557389" stroke-width="2.6" stroke-linejoin="round"/>
+<polygon points="492.00,243.00 486.25,232.47 497.75,232.47" fill="#557389"/>
+<text x="590" y="155.56" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#526879">关系的引用集合</text>
+<polyline points="154,245 154,173 411,173 411,100" fill="none" stroke="#006D66" stroke-width="2.6" stroke-linejoin="round"/>
+<polygon points="411.00,100.00 416.75,110.53 405.25,110.53" fill="#006D66"/>
+<text x="258" y="156.56" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#006D66">唯一名称提及</text>
+<polyline points="298,291 363,291" fill="none" stroke="#557389" stroke-width="2.6" stroke-linejoin="round"/>
+<polygon points="363.00,291.00 352.47,296.75 352.47,285.25" fill="#557389"/>
+<text x="330" y="274.21" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="18" font-weight="700" text-anchor="middle" fill="#526879">ref</text>
+<polyline points="620,291 733,291" fill="none" stroke="#557389" stroke-width="2.6" stroke-linejoin="round"/>
+<polygon points="733.00,291.00 722.47,296.75 722.47,285.25" fill="#557389"/>
+<text x="677" y="272.56" font-family="Microsoft YaHei, Noto Sans CJK SC, sans-serif" font-size="19" font-weight="700" text-anchor="middle" fill="#526879">定位</text>
+</svg>
