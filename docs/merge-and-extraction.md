@@ -20,6 +20,20 @@ screened 保存初核结果。专家复核.md 只列仍有技术争议的项目�
 
 在 backend 运行 python -m unittest test_triage 验证分流和租约超时处理。
 
+### 续跑与在线转交
+
+在原来的私有目录保留 books.json、results、pending.json、review 和 screened。配置 ELECTRO_SSH 和 ELECTRO_PDFS，使用 Python 3.12 和原有的单路登录环境。若个人配置中的桌面工具使客户端初始化失败，可将 ELECTRO_ISOLATED_CLI 设为 1，仅在此进程忽略用户配置。
+
+```powershell
+python run_campaign.py 私有工作目录 --include-baseline --resume
+```
+
+原清单包含 25 册。上述命令将基准教材《电路与磁路》追加在末尾，保留另一本已抽取教材的结果。先补交本地回执、补做中断的原图初核，再从云端领取未完成语段。通信故障时递增重试间隔，最长 30 分钟。放置 PAUSE 文件可在批次间暂停。进程退出后移走 PAUSE，再执行原命令续跑，同一目录只运行一个进程。
+
+部署[专家工作台](architecture/publication.md)后，可先用 `python run_campaign.py 私有工作目录 --sync-experts` 重放所有未解决的转交记录。确认接收后在私有目录创建空文件 SYNC_EXPERT，后续批次会自动同步。服务器按已完成任务、原文引文与候选编号匹配，不覆盖人工结论。配置 PDF 目录时，程序还会单独上传涉及的原页到服务器私有目录，核对指纹通过才会保存。问题及原页都接收成功后才更新 expert-sync.json。传输失败会记录延迟同步，下次同步重试。书目原文件名与队列名不同时，用指向同一原件的硬链接。
+
+本地清单只反映初核分流和本地 resolved.json。实际待办、复核人、终稿和发布情况以在线记录为准。
+
 ### 导出专家复核清单
 
 在 backend 目录执行 `python triage.py 私有工作目录 新文件.json`。只读导出当前已完成初核的批次，按语段、主题和引文去重，与专家复核清单共用筛选逻辑。已有文件不会被覆盖。每项包含教材名、PDF 页码、主题、待答问题、初核意见、原图依据及 OCR 定位片段。制表时请将初核意见与专家答复分开，原始 OCR 仅供定位。导出文件和填写后的表格应保存在私有目录。

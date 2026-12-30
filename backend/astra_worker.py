@@ -48,7 +48,9 @@ def invoke(schema, prompt, images=()):
         binary = shutil.which("codex.exe" if os.name=="nt" else "codex")
         if not binary:
             raise FileNotFoundError("Codex CLI")
-        run = subprocess.run([binary,"exec","--ephemeral","--skip-git-repo-check",
+        # The unattended, schema-only worker does not need desktop MCP servers.
+        isolated = ["--ignore-user-config"] if os.getenv("ELECTRO_ISOLATED_CLI") == "1" else []
+        run = subprocess.run([binary,"exec","--ephemeral",*isolated,"--skip-git-repo-check",
                               "--sandbox","read-only","-m",MODEL,"--output-schema","schema.json",
                               "--output-last-message","result.json",
                               *(arg for path in images for arg in ("-i",path)), "--", "-"],cwd=folder,

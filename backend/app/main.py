@@ -4,6 +4,7 @@ import time
 from .exercises import problem
 from .pronunciation import fill
 from .publication import catalog, select
+from .expert import expert_router
 from . import data_processing as processing
 from typing import Literal
 from .review import available_figures, annotation, ROOT as REVIEW, FIGURES
@@ -44,6 +45,9 @@ def admin(authorization: str = Header("")):
         authorization.encode(), f"Bearer {key}".encode()
     ):
         raise HTTPException(403, "请检查管理员密钥")
+
+
+app.include_router(expert_router(admin, lock))
 
 
 def live(r):
@@ -255,6 +259,9 @@ def stats():
         有英文=sum(bool(n["en"]) for n in core),
         已核验核心=sum(n["verified"] for n in core),
         语段=len(src),
+        有章节出处=sum(bool(s.get("chapter")) and "待核" not in s["chapter"] and
+                 s.get("chapter_verified", True) for s in src.values()),
+        版次待核=sum(not s.get("edition") or "待核" in s["edition"] for s in src.values()),
         习题关联=sum(e["rel"] == "习题关联" for e in edges),
         专业关系=sum(e["rel"] not in ("指称", "习题关联") for e in edges),
         指称=sum(e["rel"] == "指称" for e in edges),
@@ -649,7 +656,20 @@ class ProcessingDecision(BaseModel):
 @app.get("/api/processing", dependencies=[Depends(admin)])
 def processing_review(state: Literal["pending", "unclear", "suggest_keep", "suggest_edit", "suggest_skip", "approved", "corrected", "rejected"] = "pending", offset: int = 0):
     with processing.queue() as db:
-        return processing.review(db, state, max(0, offset))
+        result = processing.review(db, state, max(0, offset))
+    add_source_metadata(result["items"])
+    return result
+
+
+def add_source_metadata(items):
+    with connect() as run:
+        sources = state(run)[2]
+    for item in items:
+        for ref in item["sources"]:
+            source = sources.get(ref["id"], {})
+            ref.update({k: source[k] for k in ("title", "edition", "chapter", "printed_page",
+                        "authors", "publisher", "year", "isbn", "source_file",
+                        "bibliography_basis", "chapter_basis", "chapter_verified") if k in source})
 
 
 @app.post("/api/processing/decision", dependencies=[Depends(admin)])

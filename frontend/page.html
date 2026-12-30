@@ -91,11 +91,11 @@
         <article v-for="k in data.knowledge" :key="k.id">
           <small>{{k.label}}</small>
           <p>{{k.text}}</p>
-          <evidence :items="[k.source]" />
+          <evidence :items="[k.source]" :en="en" />
         </article>
       </details>
       <h3>{{t('教材证据','Sources')}}</h3>
-      <notes :record="data" /><evidence :items="data.sources" />
+      <notes :record="data" :en="en" /><evidence :items="data.sources" :en="en" />
       <p v-if="!data.sources.length">{{t('暂未收录','Unavailable')}}</p>
       <p v-for="e in data.node.entries">
         <small>中老电力工程技术应用词典 · PDF {{e.pdf_page}} / #{{e.id}}</small>
@@ -146,7 +146,7 @@
           {{t('生成未启用，仅显示检索结果。','Generation offline. Retrieved material only.')}}
         </p>
         <chat-sources :references="r.citations.references" :en="en" />
-        <notes :record="r" />
+        <notes :record="r" :en="en" />
         <button @click="q=r.question">{{t('重新提问','Retry')}}</button>
       </div>
     </article>
@@ -168,11 +168,25 @@
       </form>
     </div>
   </section>
-  <section v-if="page==='admin'">
-    <h2>知识管理</h2>
+  <section v-if="page==='admin'" class="manage">
+    <div class="row manage-title">
+      <h2>知识管理</h2>
+      <form @submit.prevent="enterPanel">
+        <input type="password" placeholder="管理员密钥" aria-label="管理员密钥" v-model.trim="token" autocomplete="off" />
+        <button class="primary" :disabled="!token">进入{{ ({expert:'复核', processing:'队列', records:'维护'})[adminPanel] }}</button>
+        <button type="button" v-if="token" @click="token=''">清除密钥</button>
+      </form>
+    </div>
+    <nav aria-label="管理模块" class="manage-tabs">
+      <button v-for="(name,k) in {expert:'专家复核',processing:'抽取与审核队列',records:'知识维护'}"
+        :class="{current:k===adminPanel}" :aria-pressed="k===adminPanel" @click="adminPanel=k">{{name}}</button>
+    </nav>
+    <expert-desk ref="desk" v-show="adminPanel==='expert'" :token="token" :api="api" @published="afterPublication" />
+    <processing ref="processing" v-show="adminPanel==='processing'" :api="api" :token="token" @review="openCandidate" />
+    <div v-show="adminPanel==='records'">
     <div class="row"><span v-for="(v,k) in stats">{{k}} {{v}}</span></div>
     <form @submit.prevent="load()">
-      <input type="password" placeholder="管理员密钥" v-model="token" /><select
+      <select
         v-model="kind"
         @change="list=[];edit='';preview=''"
       >
@@ -188,7 +202,6 @@
         查询
       </button>
     </form>
-    <processing :api="api" :token="token" />
     <p>
       导出有效三元组　<button
         v-for="f in ['csv','xlsx','json']"
@@ -242,6 +255,7 @@
         </div>
         <pre>{{preview}}</pre>
       </div>
+    </div>
     </div>
   </section>
 </main>

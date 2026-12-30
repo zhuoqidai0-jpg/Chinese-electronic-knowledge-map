@@ -1,8 +1,9 @@
 import { apiHeaders } from "./headers.js";
 import { Processing } from "./processing.js";
 import { graphStyle, networkMotion } from "./network.js";
-import { createApp, ref, nextTick } from "vue/dist/vue.esm-bundler.js";
-import { cite, CitedText, ChatSources } from "./citations.js";
+import { createApp, ref, nextTick, watch } from "vue/dist/vue.esm-bundler.js";
+import { cite, CitedText, ChatSources, SourceMetadata } from "./citations.js";
+import { ExpertDesk } from "./expert.js";
 import cytoscape from "cytoscape";
 import "./style.css";
 import template from "./page.html?raw";
@@ -27,6 +28,9 @@ createApp({
       language = ref("中文"),
       simple = ref(false);
     const token = ref(""),
+      adminPanel = ref("expert"),
+      desk = ref(null),
+      processing = ref(null),
       kind = ref("node"),
       filter = ref(""),
       list = ref([]),
@@ -65,15 +69,30 @@ createApp({
       session = 0;
     async function api(url, body, blob = false) {
       error.value = "";
+      const credentials = token.value;
       const res = await fetch("/api/" + url, {
         method: body ? "POST" : "GET",
-        headers: apiHeaders(url, token.value),
+        headers: apiHeaders(url, credentials),
+        cache: "no-store",
         body: body ? JSON.stringify(body) : undefined,
       });
-      if (!res.ok) throw Error((await res.json()).detail || res.statusText);
+      if (!res.ok) {
+        const { detail } = await res.json().catch(() => ({}));
+        if ([401, 403].includes(res.status) && apiHeaders(url, credentials).Authorization) {
+          if (credentials === token.value) {
+            token.value = "";
+            error.value = "管理员身份验证失败，请重新输入有效的管理密钥。";
+          }
+          throw Error("身份验证失败");
+        }
+        throw Error(typeof detail === "string" ? detail :
+          res.status === 422 ? "请核对必填字段及内容长度。" : "请求失败，请稍后重试。");
+      }
       return blob ? res.blob() : res.json();
     }
     async function go(name) {
+      if (page.value === "admin" && name !== "admin" && desk.value && !desk.value.canLeave()) return;
+      if (name !== "admin") token.value = "";
       page.value = name;
       error.value = "";
       stats.value = await api("stats");
@@ -212,9 +231,37 @@ createApp({
         if (turn === session) busy.value = false;
       }
     }
+    watch(token, () => {
+      list.value = [];
+      edit.value = preview.value = reason.value = target.value = "";
+    });
+    function enterPanel() {
+      if (adminPanel.value === "expert") return desk.value.refresh();
+      if (adminPanel.value === "processing") return processing.value.load();
+      return load();
+    }
+    async function openCandidate(id) {
+      if (!desk.value.canLeave()) return;
+      adminPanel.value = "expert";
+      await desk.value.findCandidate(id);
+    }
+    async function afterPublication() {
+      // Discard stale citations, including any in-flight answer.
+      session++;
+      chats.value = [];
+      busy.value = false;
+      if (center.value) {
+        cy?.destroy();
+        center.value = "";
+        data.value = null;
+        history.value = [];
+      }
+      stats.value = await api("stats");
+    }
     async function load(start = 0) {
+      const currentToken = token.value;
       offset.value = start;
-      list.value = await api(
+      const records = await api(
         "admin/" +
           kind.value +
           "?q=" +
@@ -222,8 +269,10 @@ createApp({
           "&offset=" +
           start,
       );
+      if (token.value === currentToken) list.value = records;
     }
     async function save(check) {
+      const currentToken = token.value;
       let records = JSON.parse(edit.value);
       if (!Array.isArray(records)) records = [records];
       const r = await api("admin", {
@@ -232,6 +281,7 @@ createApp({
         reason: reason.value,
         preview: check,
       });
+      if (currentToken !== token.value) return;
       preview.value = check
         ? JSON.stringify(r, null, 2)
         : "已保存 " + r.changed + " 条";
@@ -249,6 +299,7 @@ createApp({
     }
     const target = ref("");
     async function merge() {
+      const currentToken = token.value;
       const body = {
         source: JSON.parse(edit.value).id,
         target: target.value,
@@ -256,6 +307,7 @@ createApp({
         preview: true,
       };
       const plan = await api("merge", body);
+      if (currentToken !== token.value) return;
       if (
         confirm(
           plan.source +
@@ -309,6 +361,12 @@ createApp({
       language,
       simple,
       token,
+      adminPanel,
+      desk,
+      processing,
+      enterPanel,
+      openCandidate,
+      afterPublication,
       kind,
       filter,
       list,
@@ -336,10 +394,12 @@ createApp({
   },
 })
   .component("processing", Processing)
+  .component("expert-desk", ExpertDesk)
+  .component("source-metadata", SourceMetadata)
   .component("cited-text", CitedText)
   .component("chat-sources", ChatSources)
   .component("notes", {
-    props:["record"],
+    props:["record","en"],
     template:`<section>
       <details v-for="(p,i) in record.figures" :key="p.slug" :open="i===0">
         <summary>{{p.title}} · PDF {{p.page}}</summary>
@@ -348,14 +408,14 @@ createApp({
         <p>{{p.note}}</p><p v-if="p.extra">{{p.extra}}</p>
       </details>
       <details v-if="record.exercises?.length"><summary>附加习题 · 不作为知识结论</summary>
-        <evidence :items="Array.from(new Map(record.exercises.flatMap(x=>x.sources).map(s=>[s.id,s])).values())"/>
+        <evidence :items="Array.from(new Map(record.exercises.flatMap(x=>x.sources).map(s=>[s.id,s])).values())" :en="en"/>
       </details>
     </section>`
   })
   .component("evidence", {
-    props: ["items"],
+    props: ["items","en"],
     template:
-      '<details v-for="s in items" :key="s.id"><summary>{{s.book}} · PDF {{s.page}} · {{s.chapter}}</summary><small>{{s.presentation||"OCR"}}</small><p>{{s.text}}</p></details>',
+      '<details v-for="s in items" :key="s.id"><summary>{{s.book}} · PDF {{s.page}} · {{s.chapter}}</summary><source-metadata :source="s" :en="en"/><small>{{s.presentation||"OCR"}}</small><p>{{s.text}}</p></details>',
   })
   .use({
     install(app) {

@@ -23,6 +23,7 @@ create table if not exists jobs (
 create index if not exists status_idx on jobs(state,expires);
 create table if not exists sources (
  id text primary key, book text, page integer, job text, exercise integer);
+create index if not exists source_jobs on sources(job);
 create index if not exists source_idx on sources(job);
 create table if not exists items (
  id text primary key, body text, state text default 'pending', note text, decided real);
@@ -35,6 +36,12 @@ create table if not exists machine_reviews (
  reviewed_at real not null);
 create table if not exists decisions (
  item text, state text, note text, at real);
+create table if not exists expert_issues (
+ id text primary key, item text not null, body text not null);
+create index if not exists expert_by_item on expert_issues(item);
+create table if not exists expert_reviews (
+ item text, at real, statement text not null, source text not null,
+ basis_hash text not null, reviewer text not null, primary key(item,at));
 """
 
 
@@ -210,7 +217,9 @@ def decide(db, key, state, note):
         raise ValueError("decision and reason required")
     at = time.time()
     if not db.execute(f"""update items as i set state=?,note=?,decided=?
-        where id=? and state='pending' and {ACTIVE}""",(state,note,at,key)).rowcount:
+        where id=? and state='pending' and {ACTIVE}
+        and not exists(select 1 from expert_issues x where x.item=i.id)""",
+        (state,note,at,key)).rowcount:
         raise ValueError("stale review")
     db.execute("insert into decisions values(?,?,?,?)",(key,state,note,at))
 

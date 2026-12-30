@@ -1,5 +1,8 @@
 """Run from a private directory. Preserve each response before acknowledging a lease."""
 import argparse
+import base64
+import hashlib
+import io
 import json
 import os
 from pathlib import Path
@@ -68,10 +71,75 @@ def complete(root, path):
     log("finished",path.stem, "review",len(alerts),"capped",len(capped))
 
 
-def run(root):
+def transfer(module, payload):
+    command = ("sudo -n -u electrolingua sh -c 'cd /opt/electrolingua/backend && "
+               "ELECTRO_DATA=/opt/electrolingua/data/out "
+               f"/opt/electrolingua/venv/bin/python -m app.{module}'")
+    subprocess.run(
+        ["ssh", "-F", "none", "-o", "BatchMode=yes", "-o", "StrictHostKeyChecking=yes",
+         "-o", "ConnectTimeout=12", os.environ["ELECTRO_SSH"], command],
+        input=json.dumps(payload).encode(), timeout=120, check=True)
+
+
+def expert_pages(entries):
+    """Render only referred pages from their exact PDF, outside the public assets."""
+    import pypdfium2 as pdfium
+    root = Path(os.environ["ELECTRO_PDFS"])
+    pages = {}
+    for e in entries:
+        book = e["book"]
+        if Path(book).name != book or not book.lower().endswith(".pdf"):
+            raise ValueError("invalid PDF name")
+        pages.setdefault(book, set()).add(e["page"])
+    for book, numbers in pages.items():
+        path = root/book
+        with path.open("rb") as f:
+            sha = hashlib.file_digest(f, "sha256").hexdigest()
+        with pdfium.PdfDocument(path) as pdf:
+            for page in sorted(numbers):
+                if not 1 <= page <= len(pdf):
+                    raise ValueError("invalid PDF page")
+                source = pdf[page-1]
+                buf = io.BytesIO()
+                try:
+                    bitmap = source.render(scale=1950/source.get_height())
+                    bitmap.to_pil().convert("RGB").save(buf, format="JPEG", quality=89)
+                    bitmap.close()
+                finally:
+                    source.close()
+                yield dict(book=book, page=page, sha256=sha,
+                           jpeg=base64.b64encode(buf.getvalue()).decode("ascii"))
+
+
+def sync_experts(root, force=False):
+    # Sync only open referrals. Never submit a decision on behalf of a reviewer.
+    if not force and not (root/"SYNC_EXPERT").is_file():
+        return
+    from triage import referrals
+    progress = root/"expert-sync.json"
+    known = set(read(progress)) if progress.exists() and not force else set()
+    entries = {hashlib.sha256(json.dumps(e,sort_keys=True).encode()).hexdigest():e
+               for e in referrals(root)}
+    pending = [k for k in entries if k not in known]
+    for start in range(0, len(pending), 50):
+        keys = pending[start:start+50]
+        group = [entries[k] for k in keys]
+        transfer("expert", dict(entries=group))
+        if os.getenv("ELECTRO_PDFS"):
+            pages = list(expert_pages(group))
+            for i in range(0, len(pages), 5):
+                transfer("expert_pages", pages[i:i+5])
+            known.update(keys)
+            write(progress, sorted(known))
+        log("expert referrals synchronized", len(keys))
+
+
+def run(root, include_baseline=False):
     books = read(root/"books.json")
     if len(set(books)) != 25 or len(books) != 25:
         raise ValueError("expected 25 unique books")
+    if include_baseline and "电路与磁路(第三版).pdf" not in books:
+        books.append("电路与磁路(第三版).pdf")
     if not set(books).issubset(server("books")):
         raise ValueError("unrecognized book")
     for name in ["results","review","capped"]:
@@ -90,12 +158,18 @@ def run(root):
             log("screening deferred",path.name,type(exc).__name__,str(exc)[-200:])
             with (root/"deferred.log").open("a",encoding="utf8") as f:
                 print(path.name,type(exc).__name__,file=f)
+    def sync():
+        try:
+            sync_experts(root)
+        except (OSError, subprocess.SubprocessError, ValueError, RuntimeError) as exc:
+            log("expert sync deferred", type(exc).__name__)
     if os.getenv("ELECTRO_PDFS"):
         for path in sorted((root/"review").glob("*.json"),key=lambda p:p.stat().st_mtime):
             if (root/"PAUSE").exists():
                 return
             if not (root/"screened"/path.name).exists():
                 screen_one(path)
+        sync()
     for book in books:
         while not (root/"PAUSE").exists():
             lease = server("claim",book=book)
@@ -124,20 +198,45 @@ def run(root):
             review = root/"review"/path.name
             if os.getenv("ELECTRO_PDFS") and review.exists():
                 screen_one(review)
+                sync()
         if (root/"PAUSE").exists():
             log("paused")
             return
+    sync()
     log("completed",server("status",books=books))
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("directory",type=Path)
-    root = parser.parse_args().directory.resolve()
+    parser.add_argument("--include-baseline", action="store_true")
+    parser.add_argument("--sync-experts", action="store_true")
+    parser.add_argument("--resume", action="store_true", help="retry transient worker outages with backoff")
+    options = parser.parse_args()
+    root = options.directory.resolve()
     sys.stdout.reconfigure(encoding="utf8")
     sys.stderr.reconfigure(encoding="utf8")
     try:
-        run(root)
+        if options.sync_experts:
+            sync_experts(root, force=True)
+        else:
+            attempts = 0
+            while True:
+                before = (root/"status.json").stat().st_mtime_ns if (root/"status.json").exists() else 0
+                try:
+                    run(root, options.include_baseline)
+                    break
+                except (RuntimeError, subprocess.SubprocessError, json.JSONDecodeError) as exc:
+                    if not options.resume or (root/"PAUSE").exists():
+                        raise
+                    if (root/"status.json").exists() and (root/"status.json").stat().st_mtime_ns != before:
+                        attempts = 0
+                    attempts += 1
+                    delay = min(1800, 30 * 2**min(attempts-1, 6))
+                    log("retry after",delay,"seconds",type(exc).__name__)
+                    time.sleep(delay)
+                    if (root/"PAUSE").exists():
+                        break
     except Exception as exc:
         log("STOP", type(exc).__name__, str(exc)[-400:])
         raise

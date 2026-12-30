@@ -1,0 +1,191 @@
+<section class="expert-desk" aria-label="专家复核">
+  <div class="row desk-heading">
+    <div>
+      <h3>专家复核与发布</h3>
+      <small>对照教材核定结论。保存终稿后，仍需选择并确认发布。</small>
+    </div>
+    <button v-if="page" :disabled="busy" @click="refresh">{{busy ? '请稍候…' : '刷新'}}</button>
+  </div>
+  <div v-if="error && !modal" role="alert" class="alert">{{error}}</div>
+  <div v-if="feedback" role="status" class="desk-notice">
+    {{feedback}}
+    <button v-if="batches || query.state !== 'ready'" @click="browse({state:'ready',book:'',q:''})" :disabled="busy">查看待发布</button>
+  </div>
+  <div v-if="!page" class="box desk-empty">
+    <strong>{{ busy ? '正在读取复核记录…' : '核对原图初核后仍有争议的教材内容' }}</strong>
+    <p>可查阅初核意见、原始语段和审核记录，也可以从抽取队列进入指定候选。</p>
+    <button class="primary" @click="refresh" :disabled="busy || !token">查看专家待办</button>
+  </div>
+  <template v-else>
+    <div class="desk-states" aria-label="按复核状态筛选">
+      <button v-for="(name,k) in states" :disabled="busy"
+        :class="{current: !batches && query.state===k}" :aria-pressed="!batches && query.state===k"
+        @click="browse({...query,state:k})">{{name}} <span v-if="!batches">{{counts[k]}}</span></button>
+      <button :class="{current:batches}" :aria-pressed="batches" :disabled="busy"
+        @click="browse(query,0,true)">发布批次与撤回</button>
+    </div>
+    <form v-if="!batches" @submit.prevent="browse(filters)" class="desk-filters">
+      <select v-model="filters.book" :disabled="busy" aria-label="按教材筛选">
+        <option value="">全部教材</option>
+        <option v-for="book in books" :value="book">{{book}}</option>
+      </select>
+      <input v-model.trim="filters.q" :disabled="busy" type="search" maxlength="256" aria-label="检索候选" placeholder="输入术语或候选编号">
+      <button class="primary" :disabled="busy">检索</button>
+      <button type="button" :disabled="busy" @click="browse({state:query.state,book:'',q:''})">重置筛选</button>
+    </form>
+    <div class="row desk-pager">
+      <div>
+        <strong>{{batches ? '当前发布批次' : states[query.state]}} · {{page.total}}</strong>
+        <small v-if="page.total">　显示第 {{page.offset+1}}–{{page.offset+page.items.length}} {{batches ? '批' : '条'}}</small>
+      </div>
+      <div class="desk-actions">
+        <button v-if="!batches && query.state==='ready'" class="green" @click="preview()" :disabled="busy||!selected.length">
+          预览发布（{{selected.length}}）</button>
+        <button @click="browse(query,page.offset-page.limit,batches)" :disabled="busy||!page.offset">上一页</button>
+        <button @click="browse(query,page.offset+page.limit,batches)"
+          :disabled="busy||page.offset+page.limit>=page.total">下一页</button>
+      </div>
+    </div>
+    <div v-if="!page.total" class="box desk-empty">
+      {{batches ? '当前没有可撤回的批次。' : '未找到符合条件的候选，请切换状态或重置筛选。'}}
+    </div>
+    <div v-else-if="batches" class="box">
+      <article class="row desk-batch" v-for="row in page.items" :key="row.batch">
+        <div>
+          <b>{{row.books.join('、')}} · {{row.count}} 条</b>
+          <small>{{time(row.at)}}　批次 {{row.batch}}</small>
+        </div>
+        <button class="danger" :disabled="busy" @click="preview(row.batch)">预览整批撤回</button>
+      </article>
+    </div>
+    <div v-else class="desk-columns">
+      <div class="box desk-list" aria-label="候选列表">
+        <small v-if="query.state==='ready'">勾选本页终稿后预览，换页或筛选会清空勾选。</small>
+        <div v-for="row in page.items" :key="row.id" class="desk-row" :class="{chosen:current?.id===row.id}">
+          <input v-if="query.state==='ready'" :disabled="busy||!row.ready" type="checkbox" v-model="selected" :value="row.id"
+            :aria-label="'选择发布 '+row.subject">
+          <button :disabled="busy" @click="openItem(row)" :aria-pressed="current?.id===row.id">
+            <span class="row"><strong>{{row.subject}}</strong><small>{{label(row)}}</small></span>
+            <span class="excerpt">{{row.expert?.[0]?.question || row.statement || row.value}}</span>
+            <small v-if="row.sources.length">{{row.sources[0].book}} · PDF {{row.sources[0].page}}</small>
+          </button>
+        </div>
+      </div>
+      <article class="box desk-detail" ref="detail" v-if="current" :key="current.id">
+        <div class="row">
+          <h3>{{current.subject}}</h3>
+          <small>{{current.kind}} · {{label(current)}}</small>
+        </div>
+        <small class="desk-id">候选 {{current.id}}</small>
+        <div v-for="issue in current.expert" class="desk-question">
+          <b>待核问题　{{issue.question}}</b>
+          <p>初核意见　{{issue.answer}}</p>
+          <small>{{issue.book}} · PDF {{issue.page}}　{{issue.basis}}</small>
+        </div>
+        <p><b>原始候选　</b>{{current.subject}} {{current.predicate}} {{current.value}}</p>
+        <p v-if="current.condition">适用条件　{{current.condition}}</p>
+        <div v-if="current.machine" class="desk-machine">
+          <strong>机器建议 · {{current.machine.verdict}}</strong>
+          <p>{{current.machine.statement}}</p><small>{{current.machine.basis}}</small>
+        </div>
+        <h4>教材证据 · {{current.sources.length}}</h4>
+        <small v-if="!current.sources.length">没有对应的语段，暂不能保存终稿。</small>
+        <div v-for="(s, i) in current.sources" :key="s.id+'-'+i" class="desk-source" :class="{chosen:s.id===(current.published?.ref||draft.source)}">
+          <label>
+            <input v-if="!current.published" :disabled="busy||!s.valid" type="radio" v-model="draft.source" :value="s.id" name="primaryEvidence">
+            <span>{{s.book}} · PDF {{s.page}}　{{s.chapter}}</span>
+            <small v-if="!s.valid">当前不可用</small>
+            <small v-else-if="s.id===(current.published?.ref||draft.source)">主出处</small>
+          </label>
+          <p>{{s.quote}}</p>
+          <button v-if="s.has_image" :disabled="busy" class="page-image-link" @click="showImage(s)">查看教材原页</button>
+          <details>
+            <summary>查看完整语段与书目信息</summary>
+            <source-metadata :source="s"/>
+            <p>{{s.text}}</p>
+          </details>
+        </div>
+        <div v-if="current.published" class="desk-machine">
+          <b>已发布语句</b>
+          <p>{{current.published.text}}</p>
+          <small>批次 {{current.published.batch}}</small>
+          <p>修改前请先撤回本条语句。整批操作请前往“发布批次与撤回”。</p>
+          <button class="danger" :disabled="busy" @click="preview(current.published.batch,current.id)">预览撤回本条</button>
+        </div>
+        <template v-else>
+          <p class="alert" v-if="current.stale">出处有变动，请重新核对后保存。</p>
+          <label class="desk-field">复核终稿
+            <textarea v-model="draft.statement" rows="4" maxlength="3000" :disabled="busy"
+              placeholder="写出有教材证据支持的完整结论。请保留适用条件和单位。"></textarea>
+          </label>
+          <div class="desk-actions">
+            <button v-if="current.machine?.statement" :disabled="busy" @click="draft.statement=current.machine.statement">填入机器建议</button>
+            <button v-if="current.expert?.length===1" :disabled="busy" @click="draft.statement=current.expert[0].answer">填入初核意见</button>
+          </div>
+          <label class="desk-field">复核理由（必填）
+            <textarea v-model="draft.note" rows="2" maxlength="1000" :disabled="busy"
+              placeholder="记录判定依据、校正原因或驳回理由。"></textarea>
+          </label>
+          <label class="desk-field">复核人署名（选填）
+            <input v-model="draft.reviewer" :disabled="busy" maxlength="60" placeholder="选填署名，仅作记录，不单独验证个人身份">
+          </label>
+          <small>通过或校正须选择有效的主出处并填写终稿。驳回只需填写理由。</small>
+          <div class="desk-actions decisions">
+            <button class="primary" :disabled="busy||!validSource||!draft.statement.trim()||!draft.note.trim()" @click="decide('corrected')">保存校正终稿</button>
+            <button :disabled="busy||!validSource||!draft.statement.trim()||!draft.note.trim()" @click="decide('approved')">通过并保存终稿</button>
+            <button class="danger" :disabled="busy||!draft.note.trim()" @click="decide('rejected')">驳回候选</button>
+          </div>
+        </template>
+        <details v-if="current.history?.length">
+          <summary>人工复核记录 · {{current.history.length}}</summary>
+          <article v-for="h in current.history">
+            <b>{{decisions[h.state]}}　{{h.reviewer}}</b><small>　{{time(h.at)}}</small>
+            <p v-if="h.statement">{{h.statement}}</p>
+            <p>理由　{{h.note}}</p><small v-if="h.source">出处 {{h.source}}</small>
+          </article>
+        </details>
+        <p v-else-if="current.note">历史意见　{{current.note}}</p>
+      </article>
+    </div>
+  </template>
+
+  <dialog ref="imageViewer" class="page-image" aria-label="教材原页" @cancel.prevent="closeImage">
+    <template v-if="image">
+      <div class="row">
+        <b>{{image.source.book}} · PDF {{image.source.page}}</b>
+        <div class="desk-actions">
+          <button @click="image.expanded=!image.expanded">{{image.expanded ? '适应窗口' : '查看原尺寸'}}</button>
+          <button @click="closeImage">关闭</button>
+        </div>
+      </div>
+      <div class="page-scan"><img :src="image.url" :class="{expanded:image.expanded}" alt="教材原始页面"></div>
+    </template>
+  </dialog>
+  <dialog ref="confirmation" aria-labelledby="confirm-title" @cancel.prevent="!busy && closeModal()">
+    <template v-if="modal">
+      <h3 id="confirm-title">{{modal.op==='publish' ? '确认发布终稿' : modal.request.key ? '确认撤回本条' : '确认整批撤回'}} · {{modal.count}} 条</h3>
+      <small>批次 {{modal.batch}}</small>
+      <p v-if="modal.op==='withdraw'" class="alert">撤回后，{{modal.request.key ? '仅此条语句' : '本批全部语句'}}将退出前台检索。原始教材和审核记录仍保留。</p>
+      <p v-else>确认后，所列终稿将进入正式知识库，供图谱和问答检索。</p>
+      <input v-if="modal.count>10" type="search" v-model="batchFilter" aria-label="查找预览内容" placeholder="在预览内查找，不改变本次范围">
+      <div class="preview-items">
+        <div v-for="row in visiblePreview" :key="row.id">
+          <small>{{row.category}} · {{row.book}} · PDF {{row.page}}　{{row.ref}}</small>
+          <p>{{row.text}}</p>
+        </div>
+        <p v-if="!visiblePreview.length">没有匹配的记录。</p>
+      </div>
+      <label class="desk-field" v-if="modal.op==='withdraw'">撤回理由（必填）
+        <input v-model="reason" :disabled="busy" maxlength="1000">
+      </label>
+      <div role="alert" class="alert" v-if="error">{{error}}</div>
+      <div class="desk-actions decisions">
+        <button :disabled="busy" @click="closeModal">取消</button>
+        <button :class="modal.op==='publish' ? 'green' : 'danger'" @click="commit"
+          :disabled="busy||!!error||!modal.count||(modal.op==='withdraw'&&!reason.trim())">
+          {{modal.op==='publish'?'确认发布':'确认撤回'}} {{modal.count}} 条
+        </button>
+      </div>
+    </template>
+  </dialog>
+</section>

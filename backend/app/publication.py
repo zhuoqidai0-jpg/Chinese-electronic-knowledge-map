@@ -21,14 +21,27 @@ def active_records(run, sources):
             yield item
 
 
-def prepare(db, book, sources):
+def withdrawn_ids(run):
+    # After an explicit withdrawal, only a fresh expert preview may republish.
+    return {key.partition("/")[2] for (key,) in run(
+        "select id from records where kind='knowledge_archive'")}
+
+
+def prepare(db, book, sources, run=None):
+    # Expert referrals and online sign-offs require a separate explicit selection.
+    # A whole-book CLI publication must never bypass the expert workflow.
+    withdrawn = withdrawn_ids(run) if run else set()
     result = []
     for r in db.execute("""
         select i.*,m.verdict,m.statement,m.basis,m.source,m.evidence_hash
         from items i left join machine_reviews m on i.id=m.item
-        where exists(select 1 from evidence e join sources s using(job)
+        where not exists(select 1 from expert_issues x where x.item=i.id)
+          and not exists(select 1 from expert_reviews h where h.item=i.id)
+          and exists(select 1 from evidence e join sources s using(job)
                      where e.item=i.id and s.book=?) order by i.id""", (book,)):
         key = r["id"]
+        if key in withdrawn:
+            continue
         human = r["state"] != "pending"
         if human:
             if r["state"] not in ("approved", "corrected"):
@@ -72,8 +85,11 @@ def publish(run, records, apply=None):
         return
     if apply != batch or not records:
         raise ValueError("preview mismatch")
+    withdrawn = withdrawn_ids(run)
     inserted = 0
     for record in records:
+        if record["id"] in withdrawn and not record.get("approval"):
+            raise ValueError("withdrawn item requires expert review " + record["id"])
         item = dict(record, batch=batch)
         old = fetch(run, "knowledge", item["id"])
         if old:
@@ -86,18 +102,27 @@ def publish(run, records, apply=None):
         audit(run, batch, inserted)
 
 
-def audit(run, batch, delta):
-    add(run, "audit", dict(id=datetime.now(timezone.utc).isoformat(), kind="knowledge",
-                           reason="publish" if delta > 0 else "withdraw", batch=batch, delta=delta))
+def audit(run, batch, delta, **details):
+    event = datetime.now(timezone.utc).isoformat()
+    add(run, "audit", dict(id=event, kind="knowledge",
+                           reason="publish" if delta > 0 else "withdraw", batch=batch,
+                           delta=delta, **details))
+    return event
 
 
-def withdraw(run, batch):
-    selected = [r for r in rows(run, "knowledge") if r["batch"] == batch]
+def withdraw(run, batch, note="", key=None):
+    selected = [r for r in rows(run, "knowledge")
+                if r["batch"] == batch and (key is None or r["id"] == key)]
     if not selected:
         raise ValueError("unknown batch")
+    event = audit(run, batch, -len(selected), note=note, item=key,
+                  archive_kind="knowledge_archive")
+    # Avoid putting thousands of statements into an audit row returned in lists.
+    # Archive and deletion share one transaction. Readers only load 'knowledge'.
     for r in selected:
+        archive = dict(id=event + "/" + r["id"], event=event, item=r["id"], previous=r)
+        run("insert into records values(?,?,?)", ("knowledge_archive", archive["id"], dump(archive)))
         run("delete from records where kind='knowledge' and id=?", (r["id"],))
-    audit(run, batch, -len(selected))
 
 
 def catalog(run, sources, nodes):
@@ -156,7 +181,8 @@ def main():
         if args.withdraw:
             withdraw(run, args.withdraw)
         elif args.book:
-            publish(run, prepare(db, args.book, {s["id"]: s for s in rows(run, "source")}), args.apply)
+            prepared = prepare(db, args.book, {s["id"]: s for s in rows(run, "source")}, run)
+            publish(run, prepared, args.apply)
         else:
             parser.error("specify --book or --withdraw")
 

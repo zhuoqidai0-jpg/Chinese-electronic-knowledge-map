@@ -48,6 +48,26 @@ export const CitedText = {
     :aria-label="label(part)" @click.prevent="jump($event, part)">{{part.number}}</a></template></p>`,
 }
 
+export const SourceMetadata = {
+  props: ["source", "en"],
+  computed: {
+    imprint() {
+      const s = this.source
+      return [s.title, s.edition, s.authors, s.publisher, s.year, s.isbn && "ISBN " + s.isbn]
+        .filter(Boolean).join(" · ")
+    },
+  },
+  template: `<div class="source-meta">
+    <div v-if="imprint">{{imprint}}</div>
+      <div v-if="source.bibliography_basis">{{en ? "Bibliographic reference · " : "书目依据 · "}}{{source.bibliography_basis}}</div>
+    <div v-if="source.printed_page != null">{{en ? "Printed page " : "印刷页 "}}{{source.printed_page}}</div>
+    <div v-if="source.chapter_verified === false">{{en ? "Chapter pending verification" : "章节归属待核实"}}</div>
+    <div v-if="source.chapter_basis">{{en ? "Chapter reference · " : "章节依据 · "}}{{source.chapter_basis}}</div>
+    <div v-if="source.source_file && source.source_file !== source.book">{{en ? "File · " : "原文件 · "}}{{source.source_file}}</div>
+    <div v-if="source.id">{{en ? "Passage " : "语段 "}}<code>{{source.id}}</code></div>
+  </div>`,
+}
+
 export const ChatSources = {
   props: ["references", "en"],
   methods: {
@@ -77,6 +97,7 @@ export const ChatSources = {
       <template v-else>{{en ? 'Textbook excerpt' : '教材原文'}}</template>
     </summary>
     <template v-if="ref.source">
+      <source-metadata :source="ref.source" :en="en"/>
       <small>{{ref.source.presentation || 'OCR'}}</small>
       <p>{{ref.source.text}}</p>
     </template>

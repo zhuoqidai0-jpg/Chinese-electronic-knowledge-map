@@ -74,6 +74,20 @@ def screen(root, path, write):
     write(target, dict(book=book, model=MODEL, entries=out))
 
 
+def referrals(root):
+    """Return the original provenance needed to match an unresolved queue item."""
+    resolved = root/"resolved.json"
+    prior = json.loads(resolved.read_text("utf8")) if resolved.exists() else []
+    seen = {(d["job"],d["subject"],d["quote"]) for d in prior if d["reason"].strip()}
+    for path in sorted((root/"screened").glob("*.json"), key=lambda p:p.stat().st_mtime):
+        data = json.loads(path.read_text("utf8"))
+        for e in data["entries"]:
+            key = (e["job"],e["item"]["subject"],e["item"]["quote"])
+            if e["review"]["status"] == "专家复核" and key not in seen:
+                seen.add(key)
+                yield dict(e, book=data["book"])
+
+
 def expert_snapshot(root):
     """Read only completed review batches. Both exports share the same decisions."""
     issues = []

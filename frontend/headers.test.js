@@ -11,7 +11,7 @@ test("reader requests preserve browser authentication even after admin use", () 
 });
 
 test("admin requests send a Bearer header only with a token", () => {
-  for (const path of ["admin", "admin/node", "processing?state=pending", "processing/decision", "merge", "import", "export/csv"]) {
+  for (const path of ["admin", "admin/node", "processing?state=pending", "processing/decision", "processing/expert?state=expert", "processing/expert/publish", "merge", "import", "export/csv"]) {
     assert.equal(apiHeaders(path, "test").Authorization, "Bearer test");
     assert.equal("Authorization" in apiHeaders(path, ""), false);
   }

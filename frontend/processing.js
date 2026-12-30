@@ -1,10 +1,11 @@
 export const Processing = {
   props: ["api", "token"],
+  emits: ["review"],
   data() {
     return { result: null, offset: 0, state: "unclear", busy: false, message: "" }
   },
   watch: {
-    token() { this.result = null; this.offset = 0 },
+    token() { this.result = null; this.offset = 0; this.message = "" },
   },
   methods: {
     async load(offset = 0, decision = null) {
@@ -20,7 +21,7 @@ export const Processing = {
           this.offset = offset
         }
       } catch (err) {
-        this.message = err.message
+        if (token === this.token) this.message = err.message
       } finally {
         this.busy = false
       }
@@ -58,7 +59,8 @@ export const Processing = {
         <a v-if="x.subject==='阳极伏安特性' && x.sources.some(s=>s.id==='2b95c6510fa6d916-20-280')" href="/api/figures/scr-curve.jpg" target="_blank" rel="noopener">
           <img loading="lazy" style="max-width:100%;width:680px" src="/api/figures/scr-curve.jpg" alt="图 1-9 晶闸管阳极伏安特性曲线">
         </a>
-        <blockquote v-for="s in x.sources"><small>原始 OCR　</small>{{s.quote}}<br><small>{{s.book}} · PDF {{s.page}}</small></blockquote>
+        <blockquote v-for="s in x.sources"><small>原始 OCR　</small>{{s.quote}}<br><small>{{s.book}} · PDF {{s.page}}　{{s.chapter}}</small><source-metadata :source="s"/></blockquote>
+        <button @click="$emit('review', x.id)" :disabled="busy">在专家复核中查看与校正</button>
         <div v-if="!['corrected','approved','rejected'].includes(state)" class="row">
           <input v-model.trim="x.note" placeholder="审核理由或修订建议" maxlength="500">
           <button v-for="(name,k) in {approved:'通过原候选',rejected:'驳回原候选'}"
