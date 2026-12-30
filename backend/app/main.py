@@ -4,6 +4,7 @@ import time
 from .exercises import problem
 from .pronunciation import fill
 from .publication import catalog, select
+from .expert import expert_router
 from . import data_processing as processing
 from typing import Literal
 from .review import available_figures, annotation, ROOT as REVIEW, FIGURES
@@ -44,6 +45,9 @@ def admin(authorization: str = Header("")):
         authorization.encode(), f"Bearer {key}".encode()
     ):
         raise HTTPException(403, "请检查管理员密钥")
+
+
+app.include_router(expert_router(admin, lock))
 
 
 def live(r):
@@ -197,6 +201,21 @@ def graph(key: str, offset: int = 0):
     )
 
 
+@app.get("/api/graph/{key}/sources")
+def graph_sources(key: str, offset: int = 0):
+    with connect() as run:
+        nodes, edges, src, _ = state(run)
+    if key not in nodes:
+        raise HTTPException(404, "概念不存在")
+    n = nodes[key]
+    ids = dict.fromkeys(n["refs"] + n.get("collapsed_refs", []) +
+                        [r for e in edges if key in (e["a"], e["b"]) for r in e["refs"]])
+    keys = sorted((i for i in ids if i in src),
+                  key=lambda i: (src[i]["book"], src[i]["page"], src[i].get("offset", 0)))
+    start = max(0, offset)
+    return dict(total=len(keys), items=[annotation(src[i]) for i in keys[start:start+30]])
+
+
 @app.get("/api/knowledge")
 def knowledge_search(q: str = "", offset: int = 0):
     with connect() as run:
@@ -240,6 +259,9 @@ def stats():
         有英文=sum(bool(n["en"]) for n in core),
         已核验核心=sum(n["verified"] for n in core),
         语段=len(src),
+        有章节出处=sum(bool(s.get("chapter")) and "待核" not in s["chapter"] and
+                 s.get("chapter_verified", True) for s in src.values()),
+        版次待核=sum(not s.get("edition") or "待核" in s["edition"] for s in src.values()),
         习题关联=sum(e["rel"] == "习题关联" for e in edges),
         专业关系=sum(e["rel"] not in ("指称", "习题关联") for e in edges),
         指称=sum(e["rel"] == "指称" for e in edges),
@@ -634,7 +656,20 @@ class ProcessingDecision(BaseModel):
 @app.get("/api/processing", dependencies=[Depends(admin)])
 def processing_review(state: Literal["pending", "unclear", "suggest_keep", "suggest_edit", "suggest_skip", "approved", "corrected", "rejected"] = "pending", offset: int = 0):
     with processing.queue() as db:
-        return processing.review(db, state, max(0, offset))
+        result = processing.review(db, state, max(0, offset))
+    add_source_metadata(result["items"])
+    return result
+
+
+def add_source_metadata(items):
+    with connect() as run:
+        sources = state(run)[2]
+    for item in items:
+        for ref in item["sources"]:
+            source = sources.get(ref["id"], {})
+            ref.update({k: source[k] for k in ("title", "edition", "chapter", "printed_page",
+                        "authors", "publisher", "year", "isbn", "source_file",
+                        "bibliography_basis", "chapter_basis", "chapter_verified") if k in source})
 
 
 @app.post("/api/processing/decision", dependencies=[Depends(admin)])
@@ -700,51 +735,17 @@ def merge(m: Merge):
             live(n) and not n.get("lexical") for n in (a, b)
         ):
             raise HTTPException(422, "请选择两个不同的有效概念")
-        changes = []
-
-        def record(kind, old, **values):
-            n = {**old, **values, "version": old.get("version", 0) + 1}
-            changes.append((kind, old, n))
-
-        record("node", a, active=False, merged_into=b["id"])
-        aliases = list(
-            dict.fromkeys(
-                filter(
-                    None,
-                    [
-                        *b["aliases"].split("|"),
-                        a["name"],
-                        a["en"],
-                        *a["aliases"].split("|"),
-                    ],
-                )
-            )
-        )
-        record(
-            "node",
-            b,
-            aliases="|".join(aliases),
-            refs=list(dict.fromkeys(b["refs"] + a["refs"])),
-            entries=b["entries"] + a["entries"],
-        )
-        seen = {}
-        for e in sorted(rows(run, "edge"), key=lambda e: m.source in (e["a"], e["b"])):
-            if not live(e):
-                continue
-            x, y = [m.target if k == m.source else k for k in (e["a"], e["b"])]
-            key = (x, e["rel"], y, e["condition"])
-            if (x, y) != (e["a"], e["b"]):
-                if key in seen or x == y or e["rel"] == "指称":
-                    record("edge", e, active=False)
-                else:
-                    record("edge", e, a=x, b=y)
-            seen[key] = e
+        from .consolidate import plan
+        changes = plan(a, b, rows(run, "edge"))
         if not m.preview:
             for kind, old, n in changes:
-                run(
-                    "update records set body=? where kind=? and id=?",
-                    (dump(n), kind, n["id"]),
-                )
+                raw = run("select body from records where kind=? and id=?",
+                          (kind, n["id"])).fetchone()
+                if not raw or json.loads(raw[0]) != old or run(
+                    "update records set body=? where kind=? and id=? and body=?",
+                    (dump(n), kind, n["id"], raw[0]),
+                ).rowcount != 1:
+                    raise HTTPException(409, "记录已变更，请重新预览")
                 add(
                     run,
                     "audit",
@@ -762,6 +763,9 @@ def merge(m: Merge):
             source=a["name"],
             target=b["name"],
             affected=[n["id"] for _, _, n in changes],
+            evidence=[dict(id=n["id"], refs=n["refs"], merged_into=n.get("merged_into"),
+                           collapsed_into=n.get("collapsed_into"))
+                      for kind, _, n in changes if kind == "edge"],
         )
 
 
@@ -778,8 +782,9 @@ def change(c: Change):
         raise HTTPException(422, "类型错误")
     with lock, connect() as run:
         changes = []
+        from .consolidate import signature, union
         triples = {
-            (e["a"], e["rel"], e["b"], e["condition"]): e["id"]
+            signature(e): e
             for e in rows(run, "edge")
             if live(e)
         }
@@ -790,6 +795,12 @@ def change(c: Change):
                 if old and old.get("lexical"):
                     raise HTTPException(422, "请通过指称关系的目标概念维护术语")
                 if old and all(old.get(k) == v for k, v in r.items()):
+                    continue
+                # A replay of an unversioned import may predate later citations.
+                if (c.kind == "edge" and old and live(old) and "version" not in r
+                        and isinstance(r.get("refs"), list) and r["refs"]
+                        and all(i in old["refs"] for i in r["refs"])
+                        and all(old.get(k) == v for k, v in r.items() if k != "refs")):
                     continue
                 if old and old.get("version", 0) != r.get("version", 0):
                     raise HTTPException(409, "版本已变更，请重新载入")
@@ -852,18 +863,28 @@ def change(c: Change):
                         fill(n)
                     elif n["active"]:
                         n.setdefault("condition", "")
-                        t = (n["a"], n["rel"], n["b"], n["condition"])
+                        t = signature(n)
+                        existing = triples.get(t)
+                        if existing and existing["id"] != key:
+                            if old or not n["refs"]:
+                                raise ValueError()
+                            # Duplicate imports may add evidence, never overwrite metadata.
+                            key, old = existing["id"], existing
+                            n = dict(old, refs=union(old["refs"], n["refs"]))
                         if (
                             not n["refs"]
                             or not n["rel"].strip()
                             or n["a"] == n["b"]
-                            or triples.get(t, key) != key
                             or not all(
                                 live(fetch(run, "node", n[k])) for k in ("a", "b")
                             )
                         ):
                             raise ValueError()
-                        triples[t] = key
+                        if old and signature(old) != t:
+                            triples.pop(signature(old), None)
+                        triples[t] = n
+                    elif old and live(old):
+                        triples.pop(signature(old), None)
                 if old == n:
                     continue
                 n["version"] = n.get("version", 0) + 1

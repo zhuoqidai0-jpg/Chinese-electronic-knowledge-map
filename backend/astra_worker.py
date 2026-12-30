@@ -35,23 +35,31 @@ def extract(passages):
     string = {"type":"string"}
     item = obj(kind=dict(type="string",enum=["定义","译名","关系","疑点"]),
                subject=string,predicate=string,value=string,condition=string,quote=string)
-    schema = obj(**{str(i):dict(type="array",items=item) for i in range(len(passages))})
+    schema = obj(**{str(i):dict(type="array",items=item,maxItems=5) for i in range(len(passages))})
     prompt = PROMPT + json.dumps({i:p["passage"] for i,p in enumerate(passages)},ensure_ascii=False)
+    data = invoke(schema, prompt)
+    return {p["id"]:data[str(i)] for i,p in enumerate(passages)}
+
+
+def invoke(schema, prompt, images=()):
     with tempfile.TemporaryDirectory() as tmp:
         folder = Path(tmp)
         (folder/"schema.json").write_text(json.dumps(schema),encoding="utf8")
         binary = shutil.which("codex.exe" if os.name=="nt" else "codex")
         if not binary:
             raise FileNotFoundError("Codex CLI")
-        run = subprocess.run([binary,"exec","--ephemeral","--skip-git-repo-check",
+        # The unattended, schema-only worker does not need desktop MCP servers.
+        isolated = ["--ignore-user-config"] if os.getenv("ELECTRO_ISOLATED_CLI") == "1" else []
+        run = subprocess.run([binary,"exec","--ephemeral",*isolated,"--skip-git-repo-check",
                               "--sandbox","read-only","-m",MODEL,"--output-schema","schema.json",
-                              "--output-last-message","result.json","-"],cwd=folder,
+                              "--output-last-message","result.json",
+                              *(arg for path in images for arg in ("-i",path)), "--", "-"],cwd=folder,
                              input=prompt.encode(),stdout=subprocess.DEVNULL,stderr=subprocess.PIPE,
                              timeout=720)
         if run.returncode:
             raise RuntimeError(run.stderr.decode(errors="replace")[-450:])
         data = json.loads((folder/"result.json").read_text(encoding="utf8"))
-    return {p["id"]:data[str(i)] for i,p in enumerate(passages)}
+    return data
 
 
 def main():
