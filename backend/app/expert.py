@@ -283,14 +283,6 @@ def withdraw(run, change):
     return result
 
 
-def guard_records(run):
-    # Hold publication and source metadata stable from validation until commit.
-    if os.getenv("DATABASE_URL"):
-        run("lock table records in share row exclusive mode")
-    else:
-        run("begin immediate")
-
-
 def expert_router(admin, lock):
     def authorize(authorization: str = Header(""), x_expert_key: str = Header("")):
         # Keep the browser's HTTP Basic header intact behind the reader gateway.
@@ -313,7 +305,7 @@ def expert_router(admin, lock):
     @router.post("/decision")
     def expert_decision(change: Decision):
         with lock, dp.queue() as db, connect() as run:
-            guard_records(run)
+            publication.guard_records(run)
             return decide(db, run, change)
 
     @router.get("/{key}/page/{source_id}")
@@ -331,7 +323,7 @@ def expert_router(admin, lock):
     @router.post("/publish")
     def expert_publish(change: Publish):
         with lock, dp.queue() as db, connect() as run:
-            guard_records(run)
+            publication.guard_records(run)
             return publish(db, run, change)
 
     @router.get("/batches")
@@ -342,7 +334,7 @@ def expert_router(admin, lock):
     @router.post("/withdraw")
     def expert_withdraw(change: Withdraw):
         with lock, connect() as run:
-            guard_records(run)
+            publication.guard_records(run)
             return withdraw(run, change)
 
     return router

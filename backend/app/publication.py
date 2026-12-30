@@ -1,11 +1,20 @@
 """Publish final statements as a separate, reversible layer over immutable passages."""
 import argparse
+import os
 from collections import Counter
 from datetime import datetime, timezone
 
 from .corpus import add, connect, dump, fetch, json, rows
 from .data_processing import VERSION, digest, evidence_hash, queue
 from .exercises import problem
+
+
+def guard_records(run):
+    # Hold publication and source metadata stable from validation until commit.
+    if os.getenv("DATABASE_URL"):
+        run("lock table records in share row exclusive mode")
+    else:
+        run("begin immediate")
 
 
 def fingerprint(source):
@@ -178,6 +187,8 @@ def main():
     group.add_argument("--withdraw")
     args = parser.parse_args()
     with queue() as db, connect() as run:
+        if args.apply or args.withdraw:
+            guard_records(run)
         if args.withdraw:
             withdraw(run, args.withdraw)
         elif args.book:
