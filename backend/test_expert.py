@@ -10,7 +10,7 @@ from fastapi import FastAPI
 from fastapi.testclient import TestClient
 
 from app import corpus, data_processing as dp, expert, expert_pages, publication
-from app.main import admin
+from app.main import admin, app as service
 
 
 class ExpertAPI(TestCase):
@@ -71,6 +71,24 @@ class ExpertAPI(TestCase):
                        source=self.source["id"], reviewer="审读人甲")
         self.post("decision", payload | changes)
         return self.detail(key)
+
+    def test_standalone_expert_key_is_limited_to_expert_routes(self):
+        secret = "ex_fixture"
+        self.auth = {"X-Expert-Key": secret}
+        with mock.patch.dict(os.environ, EXPERT_TOKEN="", ADMIN_TOKEN=""):
+            self.assertEqual(self.client.get(self.url, headers=self.auth).status_code, 403)
+        with mock.patch.dict(os.environ, EXPERT_TOKEN=secret, ADMIN_TOKEN=""):
+            self.assertEqual(self.client.get(self.url, headers={"X-Expert-Key": "ex_wrong"}).status_code, 403)
+            self.assertEqual(self.client.get(self.url, headers={"Authorization": "Bearer " + secret}).status_code, 403)
+            self.assertEqual(self.get()["counts"]["expert"], 1)
+            self.assertTrue(self.sign()["ready"])
+            preview = self.post("publish", dict(keys=[self.key]))
+            self.assertEqual(preview["count"], 1)
+            # Do not start the production lifespan or its optional index clients.
+            client = TestClient(service)
+            self.addCleanup(client.close)
+            for route in ("/api/admin/source", "/api/processing", "/api/export/csv"):
+                self.assertEqual(client.get(route, headers=self.auth).status_code, 403)
 
     def test_admin_and_idempotent_import(self):
         for endpoint in ("", "/batches"):
@@ -159,11 +177,21 @@ class ExpertAPI(TestCase):
                 (corpus.dump(dict(self.source, active=False)), source))
         self.assertEqual(self.client.get(path, headers=self.auth).status_code, 404)
 
+    def test_later_referral_survives_a_legacy_rejection_or_publication(self):
+        with dp.queue() as db:
+            db.execute("update items set state='rejected' where id=?", (self.key,))
+        self.assertEqual(self.get()["total"], 1)
+        with corpus.connect() as run:
+            corpus.add(run, "knowledge", dict(id=self.key, batch="a" * 64))
+        self.assertEqual(self.get()["total"], 1)
+        self.assertEqual(self.get()["counts"]["published"], 1)
+
     def test_publish_selected_only_and_guard_whole_batch_withdraw(self):
         self.sign()
         self.sign(self.normal, state="approved")
         one = dict(keys=[self.key])
         two = dict(keys=[self.normal, self.key])
+        solo = self.post("publish", one)
         preview = self.post("publish", two)
         self.assertFalse(preview["applied"])
         self.assertEqual(preview["count"], 2)
@@ -186,6 +214,7 @@ class ExpertAPI(TestCase):
         request.update(confirm=undo["token"])
         self.post("withdraw", request, 422)
         self.assertTrue(self.post("withdraw", request | dict(note="有待修订"))["applied"])
+        self.post("publish", one | dict(confirm=solo["token"]), 409)
         self.assertEqual(self.get("?state=ready")["total"], 2)
         with corpus.connect() as run:
             audit = corpus.rows(run, "audit")

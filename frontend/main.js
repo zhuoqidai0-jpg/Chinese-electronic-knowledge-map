@@ -70,18 +70,19 @@ createApp({
     async function api(url, body, blob = false) {
       error.value = "";
       const credentials = token.value;
+        const headers = apiHeaders(url, credentials);
       const res = await fetch("/api/" + url, {
         method: body ? "POST" : "GET",
-        headers: apiHeaders(url, credentials),
+          headers,
         cache: "no-store",
         body: body ? JSON.stringify(body) : undefined,
       });
       if (!res.ok) {
         const { detail } = await res.json().catch(() => ({}));
-        if ([401, 403].includes(res.status) && apiHeaders(url, credentials).Authorization) {
+          if ([401, 403].includes(res.status) && (headers.Authorization || headers["X-Expert-Key"])) {
           if (credentials === token.value) {
             token.value = "";
-            error.value = "管理员身份验证失败，请重新输入有效的管理密钥。";
+              error.value = "身份验证失败，请重新输入有效的密钥。";
           }
           throw Error("身份验证失败");
         }
@@ -97,7 +98,7 @@ createApp({
       error.value = "";
       stats.value = await api("stats");
     }
-    go("home").catch((e) => (error.value = e.message));
+      go(location.hash === "#expert" ? "admin" : "home").catch((e) => (error.value = e.message));
     async function search() {
       if (!q.value.trim())
         return (error.value = t("请输入术语", "Enter a term"));
@@ -232,6 +233,7 @@ createApp({
       }
     }
     watch(token, () => {
+        if (token.value.startsWith("ex_")) adminPanel.value = "expert";
       list.value = [];
       edit.value = preview.value = reason.value = target.value = "";
     });

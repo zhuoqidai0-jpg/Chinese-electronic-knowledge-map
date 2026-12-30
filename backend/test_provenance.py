@@ -78,6 +78,9 @@ class SourceCatalog(unittest.TestCase):
             self.assertEqual(reconcile(self.run_sql,self.manifest,pdf_dir=Path(d))["changed"],1)
 
     def test_no_guessed_printed_page(self):
+        with self.db:
+            reconcile(self.run_sql,self.manifest,reconcile(self.run_sql,self.manifest)["token"])
+        self.assertEqual(self.source()["printed_page"],2)
         del self.span["printed_start"]
         self.span["verified"]=False
         plan = reconcile(self.run_sql,self.manifest)

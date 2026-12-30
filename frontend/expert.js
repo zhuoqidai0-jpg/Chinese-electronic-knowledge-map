@@ -103,7 +103,7 @@ export const ExpertDesk = {
       if (this.busy) return
       this.error = this.feedback = ""
       if (!this.token) {
-        this.error = "请先输入管理员密钥。"
+        this.error = "请先输入专家密钥或管理员密钥。"
         return
       }
       const revision = ++this.revision

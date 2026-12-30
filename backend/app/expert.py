@@ -1,14 +1,15 @@
-"""Private, administrator-only expert review. Import never decides or publishes."""
+"""Private expert review. Import never decides or publishes."""
 import json
 import os
 import re
+import secrets
 import sys
 import time
 from collections import defaultdict
 from datetime import datetime
 from typing import Annotated, Literal
 
-from fastapi import APIRouter, Depends, HTTPException, Query
+from fastapi import APIRouter, Depends, Header, HTTPException, Query
 from fastapi.responses import FileResponse
 from pydantic import BaseModel, Field
 
@@ -182,7 +183,8 @@ def listing(db, run, state="expert", book="", q="", offset=0):
             stage = "ready"
         else:
             stage = "pending"
-        waiting = bool(r["expert"] and (stage == "pending" or stale))
+        # A later referral still needs an expert, even for a legacy publication.
+        waiting = bool(r["expert"] and (not r["basis_hash"] or stale))
         counts[stage] += 1
         counts["all"] += 1
         counts["expert"] += int(waiting)
@@ -236,7 +238,10 @@ def batches(run, offset=0):
 def confirmation(run, action, batch, records, confirm):
     # Include the audit generation so a withdrawn/re-published batch cannot be
     # changed with an old preview even when all published text is identical.
-    token = dp.digest(dump([action, batch, event_times(run).get(batch), records]))
+    events = event_times(run)
+    # Another reviewer can publish and withdraw the same item in a different batch.
+    generation = max(events.values(), default=None) if action == "publish" else events.get(batch)
+    token = dp.digest(dump([action, batch, generation, records]))
     if confirm is not None and token != confirm:
         raise HTTPException(409, "预览已过期，请重新核对明细和数量")
     return dict(token=token, batch=batch, count=len(records), items=records, applied=confirm is not None)
@@ -287,7 +292,17 @@ def guard_records(run):
 
 
 def expert_router(admin, lock):
-    router = APIRouter(prefix="/api/processing/expert", dependencies=[Depends(admin)])
+    def authorize(authorization: str = Header(""), x_expert_key: str = Header("")):
+        # Keep the browser's HTTP Basic header intact behind the reader gateway.
+        # The separate key is accepted on this router only, never on admin APIs.
+        if not x_expert_key:
+            return admin(authorization)
+        key = os.getenv("EXPERT_TOKEN", "")
+        if not key.startswith("ex_") or not secrets.compare_digest(
+                key.encode(), x_expert_key.encode()):
+            raise HTTPException(403, "请检查专家密钥")
+
+    router = APIRouter(prefix="/api/processing/expert", dependencies=[Depends(authorize)])
 
     @router.get("")
     def experts(state: Stage = "expert", book: str = Query("", max_length=256),

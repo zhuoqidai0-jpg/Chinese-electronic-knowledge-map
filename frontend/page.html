@@ -172,12 +172,12 @@
     <div class="row manage-title">
       <h2>知识管理</h2>
       <form @submit.prevent="enterPanel">
-        <input type="password" placeholder="管理员密钥" aria-label="管理员密钥" v-model.trim="token" autocomplete="off" />
+          <input type="password" placeholder="专家密钥或管理员密钥" aria-label="专家密钥或管理员密钥" v-model.trim="token" autocomplete="off" />
         <button class="primary" :disabled="!token">进入{{ ({expert:'复核', processing:'队列', records:'维护'})[adminPanel] }}</button>
         <button type="button" v-if="token" @click="token=''">清除密钥</button>
       </form>
     </div>
-    <nav aria-label="管理模块" class="manage-tabs">
+    <nav v-show="!token.startsWith('ex_')" aria-label="管理模块" class="manage-tabs">
       <button v-for="(name,k) in {expert:'专家复核',processing:'抽取与审核队列',records:'知识维护'}"
         :class="{current:k===adminPanel}" :aria-pressed="k===adminPanel" @click="adminPanel=k">{{name}}</button>
     </nav>

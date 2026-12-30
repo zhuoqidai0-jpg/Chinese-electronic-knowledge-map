@@ -73,7 +73,10 @@ def enrich(source, index):
     if len(prefix) == 10 and source.get("chapter") and "待核" not in source["chapter"]:
         mapped = dict(mapped, chapter=source["chapter"], chapter_verified=True,
                       chapter_basis="基准教材原章节表 corpus.CHAPTERS")
-    return {**source, **fields, **mapped}
+    result = {**source, **fields, **mapped}
+    if "printed_page" not in mapped:
+        result.pop("printed_page", None)
+    return result
 
 
 def reconcile(run, manifest, apply=None, pdf_dir=None):
